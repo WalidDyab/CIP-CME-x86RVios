@@ -1,0 +1,1857 @@
+{
+  "engine_version": "0.2-poc",
+  "status": "ok",
+  "request": {
+    "course_code": "EE 322",
+    "clo_numbers": [
+      2.1,
+      2.2
+    ],
+    "method": "Design Project Assignment",
+    "classification": "Group",
+    "sos": [
+      "SO2"
+    ],
+    "pis": [
+      "PI21"
+    ]
+  },
+  "errors": [],
+  "warnings": [],
+  "validation": {
+    "methods": {
+      "per_clo": {
+        "2.1": [
+          "Laboratory Practical Assessment",
+          "Laboratory Reports",
+          "Design Project Assignment",
+          "Homework and Classwork Assignments",
+          "Major and Final Exams"
+        ],
+        "2.2": [
+          "Laboratory Practical Assessment",
+          "Laboratory Reports",
+          "Design Project Assignment",
+          "Homework and Classwork Assignments",
+          "Major and Final Exams"
+        ]
+      },
+      "intersection": [
+        "Design Project Assignment",
+        "Homework and Classwork Assignments",
+        "Laboratory Practical Assessment",
+        "Laboratory Reports",
+        "Major and Final Exams"
+      ],
+      "selected": "Design Project Assignment",
+      "family": "design_project",
+      "rule_group": "project"
+    },
+    "pis": [
+      {
+        "pi": "PI21",
+        "so": "SO2",
+        "linked_clos": [
+          2.1,
+          2.2
+        ]
+      }
+    ],
+    "cycle": {
+      "active_term": "T261",
+      "so_status": {
+        "SO2": "A"
+      },
+      "course_selected_for_so": {
+        "SO2": true
+      }
+    }
+  },
+  "instructor_framework": {
+    "title": "Design Project Assignment: design of arithmetic, logic and timing components and FSM-based control design",
+    "objective": "Demonstrate that you can design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits; and design control units and sequential systems using finite state machines for system control applications.",
+    "course_code": "EE 322",
+    "method": "Design Project Assignment",
+    "classification": "Group",
+    "parts": [
+      {
+        "part_id": "A",
+        "title": "design of arithmetic, logic and timing components and FSM-based control design",
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "integration": {
+          "integrated": true,
+          "shared_subject": "the datapath-and-controller design",
+          "justification": [
+            "Datapath components (CLO 2.1) are sequenced by a finite-state-machine controller (CLO 2.2)."
+          ],
+          "recommended_by_bank": true,
+          "optional": true
+        },
+        "tasks": [
+          {
+            "task_id": "T1",
+            "group": "define",
+            "title": "Define the problem and requirements",
+            "questions": [
+              {
+                "q_id": "T1",
+                "text": "Define the need that the datapath-and-controller design must satisfy, the requirements, and the stakeholders or other parts of the system that depend on it.",
+                "optional": false,
+                "deliverable": "problem and requirements definition",
+                "considerations": [
+                  {
+                    "topic": "requirements_kind",
+                    "label": "Requirements",
+                    "optional": true,
+                    "items": [
+                      {
+                        "clo": 2.1,
+                        "text": "function, operand width, speed or timing, and resource use"
+                      },
+                      {
+                        "clo": 2.2,
+                        "text": "inputs, outputs, sequencing and reset or safe-state behaviour"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "task_id": "T2",
+            "group": "design",
+            "title": "Design",
+            "questions": [
+              {
+                "q_id": "T2.a",
+                "text": "Design the arithmetic, logic and timing components of the system in the scenario to meet the specification. Present the design in [[DESIGN_FORM_1: schematic, logic diagram, HDL or another form; the CLO does not fix one]] and show how its parts achieve the required behaviour.",
+                "optional": false,
+                "deliverable": "component design",
+                "considerations": []
+              },
+              {
+                "q_id": "T2.b",
+                "text": "Design the control unit of the system in the scenario using a finite state machine. Present the state diagram or state table (states, transitions and outputs) and show how it produces the required control behaviour.",
+                "optional": false,
+                "deliverable": "finite-state-machine controller design",
+                "considerations": []
+              }
+            ]
+          },
+          {
+            "task_id": "T3",
+            "group": "analyse",
+            "title": "Alternatives, principles and analysis",
+            "questions": [
+              {
+                "q_id": "T3.a",
+                "text": "Describe the alternatives that you considered, compare them, and justify your selection.",
+                "optional": false,
+                "deliverable": "alternatives and justification",
+                "considerations": [
+                  {
+                    "topic": "alternatives_kind",
+                    "label": "Alternatives",
+                    "optional": true,
+                    "items": [
+                      {
+                        "clo": 2.1,
+                        "text": "alternative circuit structures, such as different adder or counter organisations"
+                      },
+                      {
+                        "clo": 2.2,
+                        "text": "different state encodings or Moore and Mealy formulations"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q_id": "T3.b",
+                "text": "Identify the engineering, science and mathematics principles that you applied and show where their results support a design decision.",
+                "optional": false,
+                "deliverable": "principles, working and links to decisions",
+                "considerations": [
+                  {
+                    "topic": "principles_kind",
+                    "label": "Principles",
+                    "optional": true,
+                    "items": [
+                      {
+                        "clo": 2.1,
+                        "text": "Boolean algebra, number representation, propagation-delay and clock-period reasoning"
+                      },
+                      {
+                        "clo": 2.2,
+                        "text": "state-machine reasoning and state-transition analysis"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q_id": "T3.c",
+                "text": "Analyse the datapath-and-controller design and show how its main elements work together.",
+                "optional": false,
+                "deliverable": "analysis and integration",
+                "considerations": [
+                  {
+                    "topic": "analysis_kind",
+                    "label": "Analysis focus",
+                    "optional": true,
+                    "items": [
+                      {
+                        "clo": 2.1,
+                        "text": "delay paths and the interaction of sub-blocks"
+                      },
+                      {
+                        "clo": 2.2,
+                        "text": "state transitions and the interaction between the controller and what it controls"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "task_id": "T4",
+            "group": "verify",
+            "title": "Verify and evaluate",
+            "questions": [
+              {
+                "q_id": "T4",
+                "text": "Evaluate the datapath-and-controller design against each requirement that you stated, reporting the results and any limitation or unmet requirement.",
+                "optional": false,
+                "deliverable": "requirement-by-requirement evaluation",
+                "considerations": [
+                  {
+                    "topic": "evaluation_basis",
+                    "label": "Evaluation basis",
+                    "optional": true,
+                    "items": [
+                      {
+                        "clo": 2.1,
+                        "text": "functional correctness and the timing requirement"
+                      },
+                      {
+                        "clo": 2.2,
+                        "text": "the required output sequence"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "task_id": "T5",
+            "group": "reflect",
+            "title": "Risks, trade-offs and improvement",
+            "questions": [
+              {
+                "q_id": "T5.a",
+                "text": "Identify the relevant risks and explain the important trade-offs and how they influenced your decisions.",
+                "optional": false,
+                "deliverable": "risks and trade-offs",
+                "considerations": [
+                  {
+                    "topic": "risk_kind",
+                    "label": "Risks",
+                    "optional": true,
+                    "items": [
+                      {
+                        "clo": 2.1,
+                        "text": "worst-case delay, overflow, glitches or metastability"
+                      },
+                      {
+                        "clo": 2.2,
+                        "text": "deadlock or unreachable states, incomplete transitions and behaviour on reset or fault"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "q_id": "T5.b",
+                "text": "Describe a change that you made to the datapath-and-controller design as a result of evaluation, testing or feedback, and justify it.",
+                "optional": false,
+                "deliverable": "design iteration record",
+                "considerations": [
+                  {
+                    "topic": "iteration_trigger",
+                    "label": "Reasons for design change",
+                    "optional": true,
+                    "items": [
+                      {
+                        "clo": 2.1,
+                        "text": "a requirement found unmet during analysis"
+                      },
+                      {
+                        "clo": 2.2,
+                        "text": "an unspecified transition or incorrect output sequence found during checking"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "optional_questions": [],
+        "scenario": "System: [[SYSTEM_1: the single system or problem for this part, giving the datapath-and-controller design]]. Specification: [[SPEC_1: the specification (function, interfaces and any timing or other requirements) that the work must meet]]. Control application: [[APPLICATION_1: the system control application; the CLO names none]]."
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "D1",
+        "title": "Project report with the sections requested above",
+        "per": "team",
+        "contents": [
+          "problem and requirements definition",
+          "component design",
+          "finite-state-machine controller design",
+          "alternatives and justification",
+          "principles, working and links to decisions",
+          "analysis and integration",
+          "requirement-by-requirement evaluation",
+          "risks and trade-offs",
+          "design iteration record"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "D2",
+        "title": "Contribution record (who produced which part)",
+        "per": "team",
+        "contents": [],
+        "mandatory": true
+      },
+      {
+        "id": "D3",
+        "title": "Individual explanation (one per student)",
+        "per": "student",
+        "contents": [
+          "I1",
+          "I2"
+        ],
+        "mandatory": true
+      }
+    ],
+    "classification_instructions": {
+      "classification": "Group",
+      "text": [
+        "The team produces one shared deliverable. Each member is assigned an identified part and keeps a short contribution record; the instructor states how the parts are integrated.",
+        "Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]]."
+      ],
+      "shared_mark_warning": "A shared group mark does not establish an individual student's PI attainment. Each student therefore also provides individual evidence for every selected rubric criterion (see the individual explanation); one activity may support several criteria.",
+      "individual_evidence": {
+        "recommended_mechanism": {
+          "id": "individual_explanation",
+          "title": "Individual explanation (written, or oral at the instructor's choice)",
+          "recommended": true,
+          "evidence_value": "direct",
+          "description": "Each student answers the short walkthrough activities listed for the selected criteria, in their own words.",
+          "limitation": "Needs the instructor to choose written or oral delivery and a time allowance."
+        },
+        "activities": [
+          {
+            "activity_id": "I1",
+            "kind": "decision",
+            "title": "Walkthrough of a key decision",
+            "prompt": "Walk through one important decision in your team's work: what it was and why it was chosen. Include (i) the requirement behind it; (ii) the alternative you rejected and why; (iii) the principle or analysis that supported it.",
+            "mandatory": true,
+            "supports": [
+              {
+                "criterion_id": "PI21.C2",
+                "pi": "PI21"
+              },
+              {
+                "criterion_id": "PI21.C1",
+                "pi": "PI21"
+              },
+              {
+                "criterion_id": "PI21.C3",
+                "pi": "PI21"
+              },
+              {
+                "criterion_id": "PI21.C4",
+                "pi": "PI21"
+              }
+            ],
+            "underlying_qac_derived_prompts": [
+              {
+                "criterion_id": "PI21.C2",
+                "prompt": "Explain one important design decision in your team's work and why it was selected."
+              },
+              {
+                "criterion_id": "PI21.C1",
+                "prompt": "Explain the main problem in your team's work and identify one key requirement that influenced the design."
+              },
+              {
+                "criterion_id": "PI21.C3",
+                "prompt": "Identify one alternative considered for your team's work and explain why it was not selected."
+              },
+              {
+                "criterion_id": "PI21.C4",
+                "prompt": "Explain one principle used in the design for your team's work and how it supported a design decision."
+              }
+            ]
+          },
+          {
+            "activity_id": "I2",
+            "kind": "evaluation",
+            "title": "Walkthrough of checking and improvement",
+            "prompt": "Describe how your team's work was checked and improved. Include (i) how one part of the design affects another; (ii) one requirement and how the design was evaluated against it; (iii) one risk or trade-off and its effect on the design; (iv) one change made and why.",
+            "mandatory": true,
+            "supports": [
+              {
+                "criterion_id": "PI21.C5",
+                "pi": "PI21"
+              },
+              {
+                "criterion_id": "PI21.C6",
+                "pi": "PI21"
+              },
+              {
+                "criterion_id": "PI21.C7",
+                "pi": "PI21"
+              },
+              {
+                "criterion_id": "PI21.C8",
+                "pi": "PI21"
+              }
+            ],
+            "underlying_qac_derived_prompts": [
+              {
+                "criterion_id": "PI21.C5",
+                "prompt": "Explain how one part of the design for your team's work interacts with or affects another part."
+              },
+              {
+                "criterion_id": "PI21.C6",
+                "prompt": "Identify one requirement and explain how the design for your team's work was evaluated against it."
+              },
+              {
+                "criterion_id": "PI21.C7",
+                "prompt": "Identify one risk or trade-off in your team's work and explain how it affected the design."
+              },
+              {
+                "criterion_id": "PI21.C8",
+                "prompt": "Describe one change made to the design for your team's work and explain why it was made."
+              }
+            ]
+          }
+        ],
+        "contribution_record": {
+          "id": "contribution_record",
+          "title": "Contribution record",
+          "recommended": true,
+          "required_with": "any mechanism",
+          "evidence_value": "attribution only",
+          "description": "A record of who produced which part, kept with the shared deliverable.",
+          "limitation": "Shows who did what but does not by itself show that a student attained a criterion."
+        },
+        "alternative_mechanisms": [
+          {
+            "id": "individually_evaluated_section",
+            "title": "Individually evaluated section of the team report",
+            "recommended": false,
+            "evidence_value": "direct for the criteria evidenced in the assigned section",
+            "description": "Each student is assigned a section of the shared deliverable that is evaluated for that student alone.",
+            "limitation": "Every selected criterion must appear in at least one assigned section; sections must be of comparable demand."
+          },
+          {
+            "id": "individual_demonstration",
+            "title": "Individual demonstration with questions",
+            "recommended": false,
+            "evidence_value": "direct",
+            "description": "Each student demonstrates their part and answers questions on it.",
+            "limitation": "Requires scheduled time per student."
+          }
+        ],
+        "note": "One activity may support several criteria; every supported criterion is listed. The instructor may replace the recommended mechanism by an alternative that still evidences each listed criterion for each student."
+      }
+    },
+    "optional_considerations": {
+      "optional": true,
+      "resources": {
+        "optional": true,
+        "note": "Optional supporting resources read from existing CIP libraries; none is a requirement of a CLO, PI or rubric criterion.",
+        "standards": [
+          {
+            "ref": "IEEE|1076-2019",
+            "title": "1076-2019 - IEEE Standard for VHDL Language Reference Manual",
+            "access_type": "Subscription / purchase",
+            "optional": true,
+            "reasons": [
+              {
+                "clo": 2.1,
+                "why": "Reference if the design is captured in VHDL."
+              },
+              {
+                "clo": 2.2,
+                "why": "Reference if the FSM is described in VHDL."
+              }
+            ]
+          },
+          {
+            "ref": "IEEE|754-2019",
+            "title": "754-2019 - IEEE Standard for Floating-Point Arithmetic",
+            "access_type": "Subscription / purchase",
+            "optional": true,
+            "reasons": [
+              {
+                "clo": 2.1,
+                "why": "Optional arithmetic-representation context for ALU design (library priority is advanced)."
+              }
+            ]
+          }
+        ],
+        "ethical_codes": [],
+        "design_context_factors": [
+          {
+            "dimension": "Safety",
+            "entry": {
+              "dimension": "Safety",
+              "consideration": "A processor hang or incorrect output can affect a controlled device.",
+              "implication": "Define watchdog, reset, and safe-output behavior where needed.",
+              "standards": [
+                "IEEE|1500-2022"
+              ],
+              "example": "A frozen microcontroller leaves a valve command active.",
+              "teachingIdea": "Inject a watchdog timeout into an embedded-system example.",
+              "assessmentPrompt": "You may ask students to design a safe output state for a controller hang and specify a fault-injection test."
+            },
+            "optional": true,
+            "for_pis": []
+          },
+          {
+            "dimension": "Welfare",
+            "entry": {
+              "dimension": "Welfare",
+              "consideration": "Timing or interface faults reduce service dependability.",
+              "implication": "State timing bounds and recovery behavior.",
+              "standards": [
+                "IEEE|1451.0-2024"
+              ],
+              "example": "Sensor timestamps drift and a monitoring system acts on stale data.",
+              "teachingIdea": "Compare a trace with synchronized and unsynchronized measurements.",
+              "assessmentPrompt": "You may ask students to set a maximum sensor-data age and explain its consequence for the system user."
+            },
+            "optional": true,
+            "for_pis": []
+          }
+        ],
+        "stakeholders": [
+          {
+            "entry": {
+              "name": "Embedded-system users",
+              "need": "Predictable responses and understandable errors",
+              "why": "They experience a wrong or delayed response from the embedded device."
+            },
+            "optional": true,
+            "for_pis": []
+          },
+          {
+            "entry": {
+              "name": "Firmware developers",
+              "need": "Clear hardware interfaces and timing assumptions",
+              "why": "They must implement the timing and interface assumptions set by the hardware."
+            },
+            "optional": true,
+            "for_pis": []
+          }
+        ]
+      },
+      "illustrative_examples": [
+        {
+          "id": "x1",
+          "text": "An n-bit adder/ALU slice, a register with load/enable, or a modulo-N counter.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 5
+          },
+          "optional": true,
+          "clo": 2.1
+        },
+        {
+          "id": "x2",
+          "text": "A clock divider or timing generator for a given clock frequency.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 6
+          },
+          "optional": true,
+          "clo": 2.1
+        },
+        {
+          "id": "x3",
+          "text": "Floating-point representation as an optional advanced arithmetic context.",
+          "basis": {
+            "type": "standard",
+            "ref": "IEEE|754-2019"
+          },
+          "optional": true,
+          "clo": 2.1
+        },
+        {
+          "id": "x1",
+          "text": "A processor control unit sequencing datapath operations.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 8
+          },
+          "optional": true,
+          "clo": 2.2
+        },
+        {
+          "id": "x2",
+          "text": "A small controller such as a traffic-light, vending or handshake controller.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "optional": true,
+          "clo": 2.2
+        },
+        {
+          "id": "x3",
+          "text": "A controller with a defined safe state on fault or reset, as in the EE 322 safety factor of the design-context library.",
+          "basis": {
+            "type": "design_context",
+            "ref": "EE 322|Safety"
+          },
+          "optional": true,
+          "clo": 2.2
+        }
+      ]
+    },
+    "instructor_placeholders": [
+      {
+        "id": "APPLICATION_1",
+        "description": "the system control application; the CLO names none",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "DESIGN_FORM_1",
+        "description": "schematic, logic diagram, HDL or another form; the CLO does not fix one",
+        "used_in": [
+          "T2.a"
+        ],
+        "required": true
+      },
+      {
+        "id": "NEEDS",
+        "description": "the needs or requirements the design must meet",
+        "used_in": [
+          "precondition:design_task"
+        ],
+        "required": true
+      },
+      {
+        "id": "PART_ALLOCATION",
+        "description": "how identified parts are allocated",
+        "used_in": [
+          "group_instructions"
+        ],
+        "required": true
+      },
+      {
+        "id": "SPEC_1",
+        "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "SYSTEM_1",
+        "description": "the single system or problem for this part, giving the datapath-and-controller design",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "TEAM_SIZE",
+        "description": "team size",
+        "used_in": [
+          "group_instructions"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "requirements_record": {
+    "selected": {
+      "course_code": "EE 322",
+      "method": "Design Project Assignment",
+      "method_family": "design_project",
+      "classification": "Group",
+      "clos": [
+        {
+          "clo_number": 2.1,
+          "clo_text": "Design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits.",
+          "mapped_sos": [
+            "SO2",
+            "SO4",
+            "SO5",
+            "SO6",
+            "SO7"
+          ],
+          "profile_id": "EE322-CLO-2.1",
+          "profile_staleness": "current",
+          "bank_component": "TC-EE322-2.1"
+        },
+        {
+          "clo_number": 2.2,
+          "clo_text": "Design control units and sequential systems using finite state machines for system control applications.",
+          "mapped_sos": [
+            "SO2",
+            "SO4",
+            "SO5",
+            "SO6",
+            "SO7"
+          ],
+          "profile_id": "EE322-CLO-2.2",
+          "profile_staleness": "current",
+          "bank_component": "TC-EE322-2.2"
+        }
+      ],
+      "sos": [
+        "SO2"
+      ],
+      "pis": [
+        "PI21"
+      ]
+    },
+    "integration": {
+      "mode": "recommended",
+      "note": "The shared-system relationship is an optional recommendation; the instructor may integrate the tasks or keep them separate.",
+      "recommended_parts": [
+        [
+          2.1,
+          2.2
+        ]
+      ],
+      "used_parts": [
+        {
+          "part": "A",
+          "clos": [
+            2.1,
+            2.2
+          ],
+          "integrated": true,
+          "recommended_by_bank": true,
+          "justification": [
+            "Datapath components (CLO 2.1) are sequenced by a finite-state-machine controller (CLO 2.2)."
+          ]
+        }
+      ]
+    },
+    "individual_evidence_trace": [
+      {
+        "activity_id": "I1",
+        "title": "Walkthrough of a key decision",
+        "supports": [
+          {
+            "criterion_id": "PI21.C2",
+            "pi": "PI21"
+          },
+          {
+            "criterion_id": "PI21.C1",
+            "pi": "PI21"
+          },
+          {
+            "criterion_id": "PI21.C3",
+            "pi": "PI21"
+          },
+          {
+            "criterion_id": "PI21.C4",
+            "pi": "PI21"
+          }
+        ],
+        "underlying_qac_derived_prompts": [
+          {
+            "criterion_id": "PI21.C2",
+            "prompt": "Explain one important design decision in your team's work and why it was selected."
+          },
+          {
+            "criterion_id": "PI21.C1",
+            "prompt": "Explain the main problem in your team's work and identify one key requirement that influenced the design."
+          },
+          {
+            "criterion_id": "PI21.C3",
+            "prompt": "Identify one alternative considered for your team's work and explain why it was not selected."
+          },
+          {
+            "criterion_id": "PI21.C4",
+            "prompt": "Explain one principle used in the design for your team's work and how it supported a design decision."
+          }
+        ],
+        "mandatory": true
+      },
+      {
+        "activity_id": "I2",
+        "title": "Walkthrough of checking and improvement",
+        "supports": [
+          {
+            "criterion_id": "PI21.C5",
+            "pi": "PI21"
+          },
+          {
+            "criterion_id": "PI21.C6",
+            "pi": "PI21"
+          },
+          {
+            "criterion_id": "PI21.C7",
+            "pi": "PI21"
+          },
+          {
+            "criterion_id": "PI21.C8",
+            "pi": "PI21"
+          }
+        ],
+        "underlying_qac_derived_prompts": [
+          {
+            "criterion_id": "PI21.C5",
+            "prompt": "Explain how one part of the design for your team's work interacts with or affects another part."
+          },
+          {
+            "criterion_id": "PI21.C6",
+            "prompt": "Identify one requirement and explain how the design for your team's work was evaluated against it."
+          },
+          {
+            "criterion_id": "PI21.C7",
+            "prompt": "Identify one risk or trade-off in your team's work and explain how it affected the design."
+          },
+          {
+            "criterion_id": "PI21.C8",
+            "prompt": "Describe one change made to the design for your team's work and explain why it was made."
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "qac_reference": [
+      {
+        "criterion_id": "PI21.C1",
+        "pi": "PI21",
+        "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+        "template_id": "qac-so2-ver02-group",
+        "sheet": "SO2-PI21 Rubric",
+        "label": "1. Problem, Needs & Requirements",
+        "label_cell": "A4",
+        "descriptor_cells": [
+          "B4",
+          "C4",
+          "D4",
+          "E4"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F4",
+            "text": "Team assessment (Report):\n• Is the problem clearly defined?\n• Are the needs, requirements, and relevant stakeholders identified?\n\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F4",
+            "text": "Individual Assessment:\n• Explain the main problem and identify one key requirement that influenced the design."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI21.C2",
+        "pi": "PI21",
+        "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+        "template_id": "qac-so2-ver02-group",
+        "sheet": "SO2-PI21 Rubric",
+        "label": "2. System / Component / Process Design",
+        "label_cell": "A5",
+        "descriptor_cells": [
+          "B5",
+          "C5",
+          "D5",
+          "E5"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F5",
+            "text": "Team assessment (Report):\n• Is an appropriate system, component, or process designed?\n• Does the design address the specified requirements?\n\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F5",
+            "text": "Individual Assessment:\n• Explain one important design decision and why it was selected."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI21.C3",
+        "pi": "PI21",
+        "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+        "template_id": "qac-so2-ver02-group",
+        "sheet": "SO2-PI21 Rubric",
+        "label": "3. Alternatives & Creativity",
+        "label_cell": "A6",
+        "descriptor_cells": [
+          "B6",
+          "C6",
+          "D6",
+          "E6"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F6",
+            "text": "Team assessment (Report):\n• Are feasible alternatives considered and compared?\n• Is the selected solution justified?\n\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F6",
+            "text": "Individual Assessment:\n• Identify one alternative considered and explain why it was not selected."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI21.C4",
+        "pi": "PI21",
+        "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+        "template_id": "qac-so2-ver02-group",
+        "sheet": "SO2-PI21 Rubric",
+        "label": "4. Application of Engineering, Science & Mathematics",
+        "label_cell": "A7",
+        "descriptor_cells": [
+          "B7",
+          "C7",
+          "D7",
+          "E7"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F7",
+            "text": "Team assessment (Report):\n• Are relevant engineering, science, and mathematics principles correctly applied?\n• Are the results used to support the design?\n\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F7",
+            "text": "Individual Assessment (Oral Discussion):\n• Explain one principle used in the design and how it supported a design decision."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI21.C5",
+        "pi": "PI21",
+        "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+        "template_id": "qac-so2-ver02-group",
+        "sheet": "SO2-PI21 Rubric",
+        "label": "5. Analysis & System Integration",
+        "label_cell": "A8",
+        "descriptor_cells": [
+          "B8",
+          "C8",
+          "D8",
+          "E8"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F8",
+            "text": "Team assessment (Report):\n• Is appropriate analysis performed?\n• Is it clear how the main elements work together?\n\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F8",
+            "text": "Individual Assessment:\n• Explain how one part of the design interacts with or affects another part."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI21.C6",
+        "pi": "PI21",
+        "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+        "template_id": "qac-so2-ver02-group",
+        "sheet": "SO2-PI21 Rubric",
+        "label": "6. Evaluation Against Requirements",
+        "label_cell": "A9",
+        "descriptor_cells": [
+          "B9",
+          "C9",
+          "D9",
+          "E9"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F9",
+            "text": "Team assessment (Report):\n• Is the design evaluated against the specified requirements?\n• Are results or limitations discussed?\n\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F9",
+            "text": "Individual Assessment:\n• Identify one requirement and explain how the design was evaluated against it."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI21.C7",
+        "pi": "PI21",
+        "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+        "template_id": "qac-so2-ver02-group",
+        "sheet": "SO2-PI21 Rubric",
+        "label": "7. Risks & Trade-offs",
+        "label_cell": "A10",
+        "descriptor_cells": [
+          "B10",
+          "C10",
+          "D10",
+          "E10"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F10",
+            "text": "Team assessment (Report):\n• Are relevant risks identified?\n• Are important trade-offs considered in design decisions?\n\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F10",
+            "text": "Individual Assessment:\n• Identify one risk or trade-off and explain how it affected the design."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI21.C8",
+        "pi": "PI21",
+        "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+        "template_id": "qac-so2-ver02-group",
+        "sheet": "SO2-PI21 Rubric",
+        "label": "8. Iteration & Improvement",
+        "label_cell": "A11",
+        "descriptor_cells": [
+          "B11",
+          "C11",
+          "D11",
+          "E11"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F11",
+            "text": "Team assessment (Report):\n• Is the design improved based on evaluation, testing, or feedback?\n• Are the improvements justified?\n\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F11",
+            "text": "Individual Assessment:\n• Describe one change made to the design and explain why it was made."
+          }
+        ],
+        "official_qac_text": true
+      }
+    ],
+    "preconditions": [
+      {
+        "id": "design_task",
+        "text": "The task must be a design task with stated needs. State them: [[NEEDS: the needs or requirements the design must meet]].",
+        "pis": [
+          "PI21"
+        ]
+      }
+    ],
+    "required_evidence": [
+      {
+        "evidence_key": "PI21.C1.1",
+        "pi": "PI21",
+        "criterion_id": "PI21.C1",
+        "rule_id": "R-PI21-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Problem definition with needs, requirements and stakeholders.",
+        "covered_by": [
+          "T1"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI21.C2.2",
+        "pi": "PI21",
+        "criterion_id": "PI21.C2",
+        "rule_id": "R-PI21-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Design description or drawings mapped to the requirements.",
+        "covered_by": [
+          "T2.a",
+          "T2.b"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI21.C3.3",
+        "pi": "PI21",
+        "criterion_id": "PI21.C3",
+        "rule_id": "R-PI21-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Alternatives, a comparison and a justified selection.",
+        "covered_by": [
+          "T3.a"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI21.C4.4",
+        "pi": "PI21",
+        "criterion_id": "PI21.C4",
+        "rule_id": "R-PI21-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Named principles with calculations or results linked to design decisions.",
+        "covered_by": [
+          "T3.b"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI21.C5.5",
+        "pi": "PI21",
+        "criterion_id": "PI21.C5",
+        "rule_id": "R-PI21-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Analysis results and an integration description (for example interfaces or interactions between parts).",
+        "covered_by": [
+          "T3.c"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI21.C6.6",
+        "pi": "PI21",
+        "criterion_id": "PI21.C6",
+        "rule_id": "R-PI21-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Requirement-by-requirement evaluation with results and limitations.",
+        "covered_by": [
+          "T4"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI21.C7.7",
+        "pi": "PI21",
+        "criterion_id": "PI21.C7",
+        "rule_id": "R-PI21-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Risk list and explained trade-offs linked to decisions.",
+        "covered_by": [
+          "T5.a"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI21.C8.8",
+        "pi": "PI21",
+        "criterion_id": "PI21.C8",
+        "rule_id": "R-PI21-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Documented iteration: the change, the trigger and the justification.",
+        "covered_by": [
+          "T5.b"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      }
+    ],
+    "question_trace": [
+      {
+        "q_id": "T1",
+        "task_id": "T1",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "ds1",
+        "optional": false,
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C1"
+        ],
+        "evidence_keys": [
+          "PI21.C1.1"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "T2.a",
+        "task_id": "T2",
+        "part_id": "A",
+        "kind": "core",
+        "source_step": "c1",
+        "optional": false,
+        "clos": [
+          2.1
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C2"
+        ],
+        "evidence_keys": [
+          "PI21.C2.2"
+        ],
+        "component_id": "TC-EE322-2.1",
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "T2.b",
+        "task_id": "T2",
+        "part_id": "A",
+        "kind": "core",
+        "source_step": "c1",
+        "optional": false,
+        "clos": [
+          2.2
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C2"
+        ],
+        "evidence_keys": [
+          "PI21.C2.2"
+        ],
+        "component_id": "TC-EE322-2.2",
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "T3.a",
+        "task_id": "T3",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "ds3",
+        "optional": false,
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C3"
+        ],
+        "evidence_keys": [
+          "PI21.C3.3"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "T3.b",
+        "task_id": "T3",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "ds4",
+        "optional": false,
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C4"
+        ],
+        "evidence_keys": [
+          "PI21.C4.4"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "T3.c",
+        "task_id": "T3",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "ds5",
+        "optional": false,
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C5"
+        ],
+        "evidence_keys": [
+          "PI21.C5.5"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "T4",
+        "task_id": "T4",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "ds6",
+        "optional": false,
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C6"
+        ],
+        "evidence_keys": [
+          "PI21.C6.6"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "T5.a",
+        "task_id": "T5",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "ds7",
+        "optional": false,
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C7"
+        ],
+        "evidence_keys": [
+          "PI21.C7.7"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "T5.b",
+        "task_id": "T5",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "ds8",
+        "optional": false,
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "criteria": [
+          "PI21.C8"
+        ],
+        "evidence_keys": [
+          "PI21.C8.8"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      }
+    ],
+    "traceability": {
+      "pi_to_questions": {
+        "PI21": [
+          "T1",
+          "T2.a",
+          "T2.b",
+          "T3.a",
+          "T3.b",
+          "T3.c",
+          "T4",
+          "T5.a",
+          "T5.b"
+        ]
+      },
+      "clo_to_questions": {
+        "2.1": [
+          "T1",
+          "T2.a",
+          "T3.a",
+          "T3.b",
+          "T3.c",
+          "T4",
+          "T5.a",
+          "T5.b"
+        ],
+        "2.2": [
+          "T1",
+          "T2.b",
+          "T3.a",
+          "T3.b",
+          "T3.c",
+          "T4",
+          "T5.a",
+          "T5.b"
+        ]
+      },
+      "criterion_to_questions": {
+        "PI21.C1": [
+          "T1"
+        ],
+        "PI21.C2": [
+          "T2.a",
+          "T2.b"
+        ],
+        "PI21.C3": [
+          "T3.a"
+        ],
+        "PI21.C4": [
+          "T3.b"
+        ],
+        "PI21.C5": [
+          "T3.c"
+        ],
+        "PI21.C6": [
+          "T4"
+        ],
+        "PI21.C7": [
+          "T5.a"
+        ],
+        "PI21.C8": [
+          "T5.b"
+        ]
+      },
+      "question_to_clos": {
+        "T1": [
+          2.1,
+          2.2
+        ],
+        "T2.a": [
+          2.1
+        ],
+        "T2.b": [
+          2.2
+        ],
+        "T3.a": [
+          2.1,
+          2.2
+        ],
+        "T3.b": [
+          2.1,
+          2.2
+        ],
+        "T3.c": [
+          2.1,
+          2.2
+        ],
+        "T4": [
+          2.1,
+          2.2
+        ],
+        "T5.a": [
+          2.1,
+          2.2
+        ],
+        "T5.b": [
+          2.1,
+          2.2
+        ]
+      },
+      "question_to_criteria": {
+        "T1": [
+          "PI21.C1"
+        ],
+        "T2.a": [
+          "PI21.C2"
+        ],
+        "T2.b": [
+          "PI21.C2"
+        ],
+        "T3.a": [
+          "PI21.C3"
+        ],
+        "T3.b": [
+          "PI21.C4"
+        ],
+        "T3.c": [
+          "PI21.C5"
+        ],
+        "T4": [
+          "PI21.C6"
+        ],
+        "T5.a": [
+          "PI21.C7"
+        ],
+        "T5.b": [
+          "PI21.C8"
+        ]
+      },
+      "question_to_pis": {
+        "T1": [
+          "PI21"
+        ],
+        "T2.a": [
+          "PI21"
+        ],
+        "T2.b": [
+          "PI21"
+        ],
+        "T3.a": [
+          "PI21"
+        ],
+        "T3.b": [
+          "PI21"
+        ],
+        "T3.c": [
+          "PI21"
+        ],
+        "T4": [
+          "PI21"
+        ],
+        "T5.a": [
+          "PI21"
+        ],
+        "T5.b": [
+          "PI21"
+        ]
+      }
+    },
+    "coverage": {
+      "required_evidence": 8,
+      "covered_required": 8,
+      "uncovered_required": [],
+      "generic_fallback": [],
+      "optional_guidance_included": [],
+      "optional_guidance_not_included": []
+    },
+    "missing_evidence": {
+      "uncovered_required": [],
+      "generic_fallback": []
+    },
+    "academic_warnings": [
+      {
+        "code": "open_profile_question",
+        "clo": 2.2,
+        "message": "Does \"using finite state machines\" qualify only \"sequential systems\" or both \"control units\" and \"sequential systems\"?"
+      }
+    ],
+    "qac_interpretation_questions": [
+      {
+        "id": "QAC-08",
+        "status": "open",
+        "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+      },
+      {
+        "id": "QAC-13",
+        "status": "partially_resolved",
+        "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+      },
+      {
+        "id": "QAC-LEVEL",
+        "status": "open",
+        "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+      }
+    ],
+    "instructor_inputs": [
+      {
+        "id": "APPLICATION_1",
+        "description": "the system control application; the CLO names none",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "DESIGN_FORM_1",
+        "description": "schematic, logic diagram, HDL or another form; the CLO does not fix one",
+        "used_in": [
+          "T2.a"
+        ],
+        "required": true
+      },
+      {
+        "id": "NEEDS",
+        "description": "the needs or requirements the design must meet",
+        "used_in": [
+          "precondition:design_task"
+        ],
+        "required": true
+      },
+      {
+        "id": "PART_ALLOCATION",
+        "description": "how identified parts are allocated",
+        "used_in": [
+          "group_instructions"
+        ],
+        "required": true
+      },
+      {
+        "id": "SPEC_1",
+        "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "SYSTEM_1",
+        "description": "the single system or problem for this part, giving the datapath-and-controller design",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "TEAM_SIZE",
+        "description": "team size",
+        "used_in": [
+          "group_instructions"
+        ],
+        "required": true
+      }
+    ],
+    "main_sheet_links": {},
+    "provenance": {
+      "rules": [
+        "R-PI21-project"
+      ],
+      "bank_components": [
+        "TC-EE322-2.1",
+        "TC-EE322-2.2"
+      ],
+      "profiles": [
+        "EE322-CLO-2.1",
+        "EE322-CLO-2.2"
+      ]
+    }
+  },
+  "traceability": {
+    "pi_to_questions": {
+      "PI21": [
+        "T1",
+        "T2.a",
+        "T2.b",
+        "T3.a",
+        "T3.b",
+        "T3.c",
+        "T4",
+        "T5.a",
+        "T5.b"
+      ]
+    },
+    "clo_to_questions": {
+      "2.1": [
+        "T1",
+        "T2.a",
+        "T3.a",
+        "T3.b",
+        "T3.c",
+        "T4",
+        "T5.a",
+        "T5.b"
+      ],
+      "2.2": [
+        "T1",
+        "T2.b",
+        "T3.a",
+        "T3.b",
+        "T3.c",
+        "T4",
+        "T5.a",
+        "T5.b"
+      ]
+    },
+    "criterion_to_questions": {
+      "PI21.C1": [
+        "T1"
+      ],
+      "PI21.C2": [
+        "T2.a",
+        "T2.b"
+      ],
+      "PI21.C3": [
+        "T3.a"
+      ],
+      "PI21.C4": [
+        "T3.b"
+      ],
+      "PI21.C5": [
+        "T3.c"
+      ],
+      "PI21.C6": [
+        "T4"
+      ],
+      "PI21.C7": [
+        "T5.a"
+      ],
+      "PI21.C8": [
+        "T5.b"
+      ]
+    },
+    "question_to_clos": {
+      "T1": [
+        2.1,
+        2.2
+      ],
+      "T2.a": [
+        2.1
+      ],
+      "T2.b": [
+        2.2
+      ],
+      "T3.a": [
+        2.1,
+        2.2
+      ],
+      "T3.b": [
+        2.1,
+        2.2
+      ],
+      "T3.c": [
+        2.1,
+        2.2
+      ],
+      "T4": [
+        2.1,
+        2.2
+      ],
+      "T5.a": [
+        2.1,
+        2.2
+      ],
+      "T5.b": [
+        2.1,
+        2.2
+      ]
+    },
+    "question_to_criteria": {
+      "T1": [
+        "PI21.C1"
+      ],
+      "T2.a": [
+        "PI21.C2"
+      ],
+      "T2.b": [
+        "PI21.C2"
+      ],
+      "T3.a": [
+        "PI21.C3"
+      ],
+      "T3.b": [
+        "PI21.C4"
+      ],
+      "T3.c": [
+        "PI21.C5"
+      ],
+      "T4": [
+        "PI21.C6"
+      ],
+      "T5.a": [
+        "PI21.C7"
+      ],
+      "T5.b": [
+        "PI21.C8"
+      ]
+    },
+    "question_to_pis": {
+      "T1": [
+        "PI21"
+      ],
+      "T2.a": [
+        "PI21"
+      ],
+      "T2.b": [
+        "PI21"
+      ],
+      "T3.a": [
+        "PI21"
+      ],
+      "T3.b": [
+        "PI21"
+      ],
+      "T3.c": [
+        "PI21"
+      ],
+      "T4": [
+        "PI21"
+      ],
+      "T5.a": [
+        "PI21"
+      ],
+      "T5.b": [
+        "PI21"
+      ]
+    }
+  },
+  "coverage": {
+    "required_evidence": 8,
+    "covered_required": 8,
+    "uncovered_required": [],
+    "generic_fallback": [],
+    "optional_guidance_included": [],
+    "optional_guidance_not_included": []
+  }
+}

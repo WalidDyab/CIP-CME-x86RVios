@@ -1,0 +1,1271 @@
+{
+  "engine_version": "0.1-poc",
+  "status": "ok",
+  "request": {
+    "course_code": "EE 322",
+    "clo_numbers": [
+      2.1,
+      2.2
+    ],
+    "method": "Design Project Assignment",
+    "classification": "Group",
+    "sos": [
+      "SO2"
+    ],
+    "pis": [
+      "PI21"
+    ]
+  },
+  "errors": [],
+  "warnings": [],
+  "validation": {
+    "methods": {
+      "per_clo": {
+        "2.1": [
+          "Laboratory Practical Assessment",
+          "Laboratory Reports",
+          "Design Project Assignment",
+          "Homework and Classwork Assignments",
+          "Major and Final Exams"
+        ],
+        "2.2": [
+          "Laboratory Practical Assessment",
+          "Laboratory Reports",
+          "Design Project Assignment",
+          "Homework and Classwork Assignments",
+          "Major and Final Exams"
+        ]
+      },
+      "intersection": [
+        "Design Project Assignment",
+        "Homework and Classwork Assignments",
+        "Laboratory Practical Assessment",
+        "Laboratory Reports",
+        "Major and Final Exams"
+      ],
+      "selected": "Design Project Assignment",
+      "family": "design_project",
+      "rule_group": "project"
+    },
+    "pis": [
+      {
+        "pi": "PI21",
+        "so": "SO2",
+        "linked_clos": [
+          2.1,
+          2.2
+        ]
+      }
+    ],
+    "cycle": {
+      "active_term": "T261",
+      "so_status": {
+        "SO2": "A"
+      },
+      "course_selected_for_so": {
+        "SO2": true
+      }
+    }
+  },
+  "inputs": {
+    "clos": [
+      {
+        "clo_number": 2.1,
+        "clo_text": "Design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits.",
+        "mapped_sos": [
+          "SO2",
+          "SO4",
+          "SO5",
+          "SO6",
+          "SO7"
+        ],
+        "pi_codes": [
+          "PI21",
+          "PI22",
+          "PI23",
+          "PI24",
+          "PI41",
+          "PI42",
+          "PI51",
+          "PI52",
+          "PI61",
+          "PI62",
+          "PI63",
+          "PI64",
+          "PI71",
+          "PI72"
+        ],
+        "approved_methods": [
+          "Laboratory Practical Assessment",
+          "Laboratory Reports",
+          "Design Project Assignment",
+          "Homework and Classwork Assignments",
+          "Major and Final Exams"
+        ],
+        "profile_id": "EE322-CLO-2.1",
+        "profile_staleness": "current"
+      },
+      {
+        "clo_number": 2.2,
+        "clo_text": "Design control units and sequential systems using finite state machines for system control applications.",
+        "mapped_sos": [
+          "SO2",
+          "SO4",
+          "SO5",
+          "SO6",
+          "SO7"
+        ],
+        "pi_codes": [
+          "PI21",
+          "PI22",
+          "PI23",
+          "PI24",
+          "PI41",
+          "PI42",
+          "PI51",
+          "PI52",
+          "PI61",
+          "PI62",
+          "PI63",
+          "PI64",
+          "PI71",
+          "PI72"
+        ],
+        "approved_methods": [
+          "Laboratory Practical Assessment",
+          "Laboratory Reports",
+          "Design Project Assignment",
+          "Homework and Classwork Assignments",
+          "Major and Final Exams"
+        ],
+        "profile_id": "EE322-CLO-2.2",
+        "profile_staleness": "current"
+      }
+    ],
+    "method_family": "design_project",
+    "method_note_from_cip": "Use criterion-level rubric rows so individual design indicators can be reported separately."
+  },
+  "title": "Design Project Assignment — EE 322, CLO 2.1, 2.2: designing arithmetic, logic, and timing components; designing control units, sequential systems",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "clo_number": 2.1,
+      "profile_id": "EE322-CLO-2.1",
+      "clo_text": "Design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits.",
+      "statement": "Design [[ARTEFACT_1: the specific item(s) to be assessed, within: arithmetic, logic, and timing components]]. Specification: [[SPEC_1: the specification or requirements the artefact must meet]].",
+      "subject": "arithmetic, logic, and timing components",
+      "activity": "designing",
+      "label": "designing arithmetic, logic, and timing components",
+      "mandatory_stated_conditions": [],
+      "expected_capability_advisory": "The student can produce a design of an arithmetic, logic or timing component that meets a functional (and, for timing components, timing) requirement supplied by the task.",
+      "interpretation_notes": [
+        "The CLO gives ALUs; registers; counters; clock/timing circuits as examples (\"such as\"); they are optional illustrations, not a closed list.",
+        "Physical or HDL implementation is not assumed to be mandatory; the design medium and depth are set by the assessment context. A specification is not stated in the CLO and would be supplied by the task."
+      ],
+      "not_stated_by_clo": [
+        "No design specification, performance target or constraint is stated.",
+        "No design medium (schematic, HDL, FPGA, discrete logic) or tool is stated.",
+        "No timing parameters (frequency, setup/hold, skew) are stated.",
+        "\"such as\" marks the listed components as examples, not as a closed list."
+      ],
+      "optional_suggestions": [
+        {
+          "id": "T1.x1",
+          "kind": "component",
+          "text": "An n-bit adder/ALU slice, a register with load/enable, or a modulo-N counter.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 5
+          },
+          "mandatory": false,
+          "source": "clo_profile_optional_example"
+        },
+        {
+          "id": "T1.x2",
+          "kind": "component",
+          "text": "A clock divider or timing generator for a given clock frequency.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 6
+          },
+          "mandatory": false,
+          "source": "clo_profile_optional_example"
+        },
+        {
+          "id": "T1.x3",
+          "kind": "scenario",
+          "text": "Floating-point representation as an optional advanced arithmetic context.",
+          "basis": {
+            "type": "standard",
+            "ref": "IEEE|754-2019"
+          },
+          "mandatory": false,
+          "source": "clo_profile_optional_example"
+        }
+      ],
+      "open_profile_questions": []
+    },
+    {
+      "task_id": "T2",
+      "clo_number": 2.2,
+      "profile_id": "EE322-CLO-2.2",
+      "clo_text": "Design control units and sequential systems using finite state machines for system control applications.",
+      "statement": "Design control units and sequential systems using finite state machines for system control applications. Scope: [[SCOPE_2: which of the topics the CLO names (control units; sequential systems) are assessed]]. Specification: [[SPEC_2: the specification or requirements the artefact must meet]]. Application: [[APPLICATION_2: the specific control application; the CLO names none]].",
+      "subject": "control units, sequential systems",
+      "activity": "designing",
+      "label": "designing control units, sequential systems",
+      "mandatory_stated_conditions": [
+        {
+          "text": "finite state machines",
+          "kind": "method",
+          "source": "clo_explicit"
+        },
+        {
+          "text": "system control applications",
+          "kind": "application",
+          "source": "clo_explicit"
+        }
+      ],
+      "expected_capability_advisory": "The student can derive finite-state-machine behaviour (states, transitions, outputs) for a control or sequential requirement and turn it into a control unit or sequential system.",
+      "interpretation_notes": [
+        "Finite state machines are the stated design approach. FPGA or other physical implementation is not assumed; the application context is \"system control\", which a processor control unit and other control problems both fit."
+      ],
+      "not_stated_by_clo": [
+        "FSM style (Moore or Mealy), state encoding and implementation medium are not stated.",
+        "The control application is not specified.",
+        "Whether \"using finite state machines\" applies to both control units and sequential systems is not stated by the grammar."
+      ],
+      "optional_suggestions": [
+        {
+          "id": "T2.x1",
+          "kind": "scenario",
+          "text": "A processor control unit sequencing datapath operations.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 8
+          },
+          "mandatory": false,
+          "source": "clo_profile_optional_example"
+        },
+        {
+          "id": "T2.x2",
+          "kind": "scenario",
+          "text": "A small controller such as a traffic-light, vending or handshake controller.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "mandatory": false,
+          "source": "clo_profile_optional_example"
+        },
+        {
+          "id": "T2.x3",
+          "kind": "scenario",
+          "text": "A controller with a defined safe state on fault or reset, as in the EE 322 safety factor of the design-context library.",
+          "basis": {
+            "type": "design_context",
+            "ref": "EE 322|Safety"
+          },
+          "mandatory": false,
+          "source": "clo_profile_optional_example"
+        }
+      ],
+      "open_profile_questions": [
+        "Does \"using finite state machines\" qualify only \"sequential systems\" or both \"control units\" and \"sequential systems\"?"
+      ]
+    }
+  ],
+  "integration": {
+    "shared_system_required": true,
+    "note": "All tasks concern one shared system; the instructor names it in the SYSTEM input."
+  },
+  "preconditions": [
+    {
+      "id": "design_task",
+      "text": "The task must be a design task with stated needs. State them: [[NEEDS: the needs or requirements the design must meet]].",
+      "pis": [
+        "PI21"
+      ],
+      "mandatory": true
+    }
+  ],
+  "required_components": [
+    {
+      "component_id": "R-PI21-project.1",
+      "pi": "PI21",
+      "criterion_id": "PI21.C1",
+      "rule_id": "R-PI21-project",
+      "statement": "Define the problem addressed in the shared system (T1, T2): state the need, the requirements (measurable where possible) and the relevant stakeholders.",
+      "expected_evidence": "Problem definition with needs, requirements and stakeholders.",
+      "mandatory": true,
+      "applies_to_tasks": [
+        "T1",
+        "T2"
+      ],
+      "applies_to_clos": [
+        2.1,
+        2.2
+      ],
+      "clo_stated_conditions_to_respect": {
+        "T2": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "context_note": "Evidence must respect the conditions the CLO states — T2: finite state machines, system control applications.",
+      "trace": {
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pi": "PI21",
+        "criterion": "PI21.C1",
+        "rule": "R-PI21-project"
+      }
+    },
+    {
+      "component_id": "R-PI21-project.2",
+      "pi": "PI21",
+      "criterion_id": "PI21.C2",
+      "rule_id": "R-PI21-project",
+      "statement": "Produce the design for the shared system (T1, T2): describe the system, component or process and show how its parts address the stated requirements.",
+      "expected_evidence": "Design description or drawings mapped to the requirements.",
+      "mandatory": true,
+      "applies_to_tasks": [
+        "T1",
+        "T2"
+      ],
+      "applies_to_clos": [
+        2.1,
+        2.2
+      ],
+      "clo_stated_conditions_to_respect": {
+        "T2": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "context_note": "Evidence must respect the conditions the CLO states — T2: finite state machines, system control applications.",
+      "trace": {
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pi": "PI21",
+        "criterion": "PI21.C2",
+        "rule": "R-PI21-project"
+      }
+    },
+    {
+      "component_id": "R-PI21-project.3",
+      "pi": "PI21",
+      "criterion_id": "PI21.C3",
+      "rule_id": "R-PI21-project",
+      "statement": "Develop at least [[PI21_N_ALTERNATIVES: number, e.g. two]] feasible alternatives for the shared system (T1, T2), compare them, and justify the one selected.",
+      "expected_evidence": "Alternatives, a comparison and a justified selection.",
+      "mandatory": true,
+      "applies_to_tasks": [
+        "T1",
+        "T2"
+      ],
+      "applies_to_clos": [
+        2.1,
+        2.2
+      ],
+      "clo_stated_conditions_to_respect": {
+        "T2": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "context_note": "Evidence must respect the conditions the CLO states — T2: finite state machines, system control applications.",
+      "trace": {
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pi": "PI21",
+        "criterion": "PI21.C3",
+        "rule": "R-PI21-project"
+      }
+    },
+    {
+      "component_id": "R-PI21-project.4",
+      "pi": "PI21",
+      "criterion_id": "PI21.C4",
+      "rule_id": "R-PI21-project",
+      "statement": "Identify the engineering, science and mathematics principles used in the shared system (T1, T2) and show where their results support a specific design decision.",
+      "expected_evidence": "Named principles with calculations or results linked to design decisions.",
+      "mandatory": true,
+      "applies_to_tasks": [
+        "T1",
+        "T2"
+      ],
+      "applies_to_clos": [
+        2.1,
+        2.2
+      ],
+      "clo_stated_conditions_to_respect": {
+        "T2": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "context_note": "Evidence must respect the conditions the CLO states — T2: finite state machines, system control applications.",
+      "trace": {
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pi": "PI21",
+        "criterion": "PI21.C4",
+        "rule": "R-PI21-project"
+      }
+    },
+    {
+      "component_id": "R-PI21-project.5",
+      "pi": "PI21",
+      "criterion_id": "PI21.C5",
+      "rule_id": "R-PI21-project",
+      "statement": "Analyse the design in the shared system (T1, T2) and show how its main elements work together as a system.",
+      "expected_evidence": "Analysis results and an integration description (for example interfaces or interactions between parts).",
+      "mandatory": true,
+      "applies_to_tasks": [
+        "T1",
+        "T2"
+      ],
+      "applies_to_clos": [
+        2.1,
+        2.2
+      ],
+      "clo_stated_conditions_to_respect": {
+        "T2": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "context_note": "Evidence must respect the conditions the CLO states — T2: finite state machines, system control applications.",
+      "trace": {
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pi": "PI21",
+        "criterion": "PI21.C5",
+        "rule": "R-PI21-project"
+      }
+    },
+    {
+      "component_id": "R-PI21-project.6",
+      "pi": "PI21",
+      "criterion_id": "PI21.C6",
+      "rule_id": "R-PI21-project",
+      "statement": "Evaluate the design in the shared system (T1, T2) against each stated requirement and report the results, including any limitation or unmet requirement.",
+      "expected_evidence": "Requirement-by-requirement evaluation with results and limitations.",
+      "mandatory": true,
+      "applies_to_tasks": [
+        "T1",
+        "T2"
+      ],
+      "applies_to_clos": [
+        2.1,
+        2.2
+      ],
+      "clo_stated_conditions_to_respect": {
+        "T2": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "context_note": "Evidence must respect the conditions the CLO states — T2: finite state machines, system control applications.",
+      "trace": {
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pi": "PI21",
+        "criterion": "PI21.C6",
+        "rule": "R-PI21-project"
+      }
+    },
+    {
+      "component_id": "R-PI21-project.7",
+      "pi": "PI21",
+      "criterion_id": "PI21.C7",
+      "rule_id": "R-PI21-project",
+      "statement": "Identify the relevant risks in the shared system (T1, T2) and explain at least [[PI21_N_TRADEOFFS: number, e.g. two]] trade-offs and how they influenced design decisions.",
+      "expected_evidence": "Risk list and explained trade-offs linked to decisions.",
+      "mandatory": true,
+      "applies_to_tasks": [
+        "T1",
+        "T2"
+      ],
+      "applies_to_clos": [
+        2.1,
+        2.2
+      ],
+      "clo_stated_conditions_to_respect": {
+        "T2": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "context_note": "Evidence must respect the conditions the CLO states — T2: finite state machines, system control applications.",
+      "trace": {
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pi": "PI21",
+        "criterion": "PI21.C7",
+        "rule": "R-PI21-project"
+      }
+    },
+    {
+      "component_id": "R-PI21-project.8",
+      "pi": "PI21",
+      "criterion_id": "PI21.C8",
+      "rule_id": "R-PI21-project",
+      "statement": "Record at least one design change made in the shared system (T1, T2) as a result of evaluation, testing or feedback, and justify it.",
+      "expected_evidence": "Documented iteration: the change, the trigger and the justification.",
+      "mandatory": true,
+      "applies_to_tasks": [
+        "T1",
+        "T2"
+      ],
+      "applies_to_clos": [
+        2.1,
+        2.2
+      ],
+      "clo_stated_conditions_to_respect": {
+        "T2": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "context_note": "Evidence must respect the conditions the CLO states — T2: finite state machines, system control applications.",
+      "trace": {
+        "clos": [
+          2.1,
+          2.2
+        ],
+        "pi": "PI21",
+        "criterion": "PI21.C8",
+        "rule": "R-PI21-project"
+      }
+    }
+  ],
+  "classification": {
+    "classification": "Group",
+    "policy": {
+      "collaboration": "The team produces one shared deliverable. Each member is assigned an identified part and keeps a short contribution record; the instructor states how the parts are integrated.",
+      "individual_contribution": "A shared group mark does not establish an individual student's PI attainment. For every criterion, each student also provides the individual verification evidence listed for that criterion (QAC \"Individual Assessment\" checklist items).",
+      "qac_checklist_use": "Team-evidence checklist questions apply to the shared deliverable; individual-verification checklist questions apply to each student separately. No QAC scoring rule is added here."
+    },
+    "group_task_guidance": [
+      "The team produces one shared deliverable. Each member is assigned an identified part and keeps a short contribution record; the instructor states how the parts are integrated.",
+      "[[TEAM_SIZE: team size]]",
+      "[[PART_ALLOCATION: how identified parts are allocated to members]]"
+    ],
+    "individual_verification_items": [
+      {
+        "item_id": "PI21.C1.IV",
+        "pi": "PI21",
+        "criterion_id": "PI21.C1",
+        "prompt": "Explain the main problem in the shared system (T1, T2) and identify one key requirement that influenced the design.",
+        "mandatory": true,
+        "rule_id": "R-PI21-project",
+        "applies_to_tasks": [
+          "T1",
+          "T2"
+        ]
+      },
+      {
+        "item_id": "PI21.C2.IV",
+        "pi": "PI21",
+        "criterion_id": "PI21.C2",
+        "prompt": "Explain one important design decision in the shared system (T1, T2) and why it was selected.",
+        "mandatory": true,
+        "rule_id": "R-PI21-project",
+        "applies_to_tasks": [
+          "T1",
+          "T2"
+        ]
+      },
+      {
+        "item_id": "PI21.C3.IV",
+        "pi": "PI21",
+        "criterion_id": "PI21.C3",
+        "prompt": "Identify one alternative considered for the shared system (T1, T2) and explain why it was not selected.",
+        "mandatory": true,
+        "rule_id": "R-PI21-project",
+        "applies_to_tasks": [
+          "T1",
+          "T2"
+        ]
+      },
+      {
+        "item_id": "PI21.C4.IV",
+        "pi": "PI21",
+        "criterion_id": "PI21.C4",
+        "prompt": "Explain one principle used in the design for the shared system (T1, T2) and how it supported a design decision.",
+        "mandatory": true,
+        "rule_id": "R-PI21-project",
+        "applies_to_tasks": [
+          "T1",
+          "T2"
+        ]
+      },
+      {
+        "item_id": "PI21.C5.IV",
+        "pi": "PI21",
+        "criterion_id": "PI21.C5",
+        "prompt": "Explain how one part of the design for the shared system (T1, T2) interacts with or affects another part.",
+        "mandatory": true,
+        "rule_id": "R-PI21-project",
+        "applies_to_tasks": [
+          "T1",
+          "T2"
+        ]
+      },
+      {
+        "item_id": "PI21.C6.IV",
+        "pi": "PI21",
+        "criterion_id": "PI21.C6",
+        "prompt": "Identify one requirement and explain how the design for the shared system (T1, T2) was evaluated against it.",
+        "mandatory": true,
+        "rule_id": "R-PI21-project",
+        "applies_to_tasks": [
+          "T1",
+          "T2"
+        ]
+      },
+      {
+        "item_id": "PI21.C7.IV",
+        "pi": "PI21",
+        "criterion_id": "PI21.C7",
+        "prompt": "Identify one risk or trade-off in the shared system (T1, T2) and explain how it affected the design.",
+        "mandatory": true,
+        "rule_id": "R-PI21-project",
+        "applies_to_tasks": [
+          "T1",
+          "T2"
+        ]
+      },
+      {
+        "item_id": "PI21.C8.IV",
+        "pi": "PI21",
+        "criterion_id": "PI21.C8",
+        "prompt": "Describe one change made to the design for the shared system (T1, T2) and explain why it was made.",
+        "mandatory": true,
+        "rule_id": "R-PI21-project",
+        "applies_to_tasks": [
+          "T1",
+          "T2"
+        ]
+      }
+    ],
+    "shared_mark_warning": "A shared group mark does not establish an individual student's PI attainment. For every criterion, each student also provides the individual verification evidence listed for that criterion (QAC \"Individual Assessment\" checklist items)."
+  },
+  "deliverables": [
+    {
+      "id": "D1",
+      "title": "Project report with the required sections and design/model artefacts",
+      "per": "team",
+      "carries": [
+        "R-PI21-project.1",
+        "R-PI21-project.2",
+        "R-PI21-project.3",
+        "R-PI21-project.4",
+        "R-PI21-project.5",
+        "R-PI21-project.6",
+        "R-PI21-project.7",
+        "R-PI21-project.8"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "D2",
+      "title": "Contribution record (who produced which part)",
+      "per": "team",
+      "carries": [],
+      "mandatory": true
+    },
+    {
+      "id": "D3",
+      "title": "Individual verification responses (one set per student)",
+      "per": "student",
+      "carries": [
+        "PI21.C1.IV",
+        "PI21.C2.IV",
+        "PI21.C3.IV",
+        "PI21.C4.IV",
+        "PI21.C5.IV",
+        "PI21.C6.IV",
+        "PI21.C7.IV",
+        "PI21.C8.IV"
+      ],
+      "mandatory": true
+    }
+  ],
+  "optional_resources": {
+    "optional": true,
+    "note": "Optional supporting resources read from existing CIP libraries; none is a requirement of a CLO, PI or rubric criterion.",
+    "standards": [
+      {
+        "ref": "IEEE|1076-2019",
+        "title": "1076-2019 - IEEE Standard for VHDL Language Reference Manual",
+        "access_type": "Subscription / purchase",
+        "optional": true,
+        "reasons": [
+          {
+            "clo": 2.1,
+            "why": "Reference if the design is captured in VHDL."
+          },
+          {
+            "clo": 2.2,
+            "why": "Reference if the FSM is described in VHDL."
+          }
+        ]
+      },
+      {
+        "ref": "IEEE|754-2019",
+        "title": "754-2019 - IEEE Standard for Floating-Point Arithmetic",
+        "access_type": "Subscription / purchase",
+        "optional": true,
+        "reasons": [
+          {
+            "clo": 2.1,
+            "why": "Optional arithmetic-representation context for ALU design (library priority is advanced)."
+          }
+        ]
+      }
+    ],
+    "ethical_codes": [],
+    "design_context_factors": [
+      {
+        "dimension": "Safety",
+        "entry": {
+          "dimension": "Safety",
+          "consideration": "A processor hang or incorrect output can affect a controlled device.",
+          "implication": "Define watchdog, reset, and safe-output behavior where needed.",
+          "standards": [
+            "IEEE|1500-2022"
+          ],
+          "example": "A frozen microcontroller leaves a valve command active.",
+          "teachingIdea": "Inject a watchdog timeout into an embedded-system example.",
+          "assessmentPrompt": "You may ask students to design a safe output state for a controller hang and specify a fault-injection test."
+        },
+        "optional": true,
+        "for_pis": []
+      },
+      {
+        "dimension": "Welfare",
+        "entry": {
+          "dimension": "Welfare",
+          "consideration": "Timing or interface faults reduce service dependability.",
+          "implication": "State timing bounds and recovery behavior.",
+          "standards": [
+            "IEEE|1451.0-2024"
+          ],
+          "example": "Sensor timestamps drift and a monitoring system acts on stale data.",
+          "teachingIdea": "Compare a trace with synchronized and unsynchronized measurements.",
+          "assessmentPrompt": "You may ask students to set a maximum sensor-data age and explain its consequence for the system user."
+        },
+        "optional": true,
+        "for_pis": []
+      }
+    ],
+    "stakeholders": [
+      {
+        "entry": {
+          "name": "Embedded-system users",
+          "need": "Predictable responses and understandable errors",
+          "why": "They experience a wrong or delayed response from the embedded device."
+        },
+        "optional": true,
+        "for_pis": [
+          "PI21"
+        ]
+      },
+      {
+        "entry": {
+          "name": "Firmware developers",
+          "need": "Clear hardware interfaces and timing assumptions",
+          "why": "They must implement the timing and interface assumptions set by the hardware."
+        },
+        "optional": true,
+        "for_pis": [
+          "PI21"
+        ]
+      },
+      {
+        "entry": {
+          "name": "Maintenance engineers",
+          "need": "Diagnostics and update paths",
+          "why": "They need diagnostics and update access after deployment."
+        },
+        "optional": true,
+        "for_pis": [
+          "PI21"
+        ]
+      },
+      {
+        "entry": {
+          "name": "Sensor-data users",
+          "need": "Measurements with known accuracy",
+          "why": "They make decisions from sensor values and need accuracy and timing context."
+        },
+        "optional": true,
+        "for_pis": [
+          "PI21"
+        ]
+      },
+      {
+        "entry": {
+          "name": "System integrators",
+          "need": "Compatible reusable blocks",
+          "why": "They combine components and need compatible, documented interfaces."
+        },
+        "optional": true,
+        "for_pis": [
+          "PI21"
+        ]
+      }
+    ]
+  },
+  "qac_reference": [
+    {
+      "criterion_id": "PI21.C1",
+      "pi": "PI21",
+      "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+      "template_id": "qac-so2-ver02-group",
+      "sheet": "SO2-PI21 Rubric",
+      "label": "1. Problem, Needs & Requirements",
+      "label_cell": "A4",
+      "descriptor_cells": [
+        "B4",
+        "C4",
+        "D4",
+        "E4"
+      ],
+      "checklist": [
+        {
+          "context": "team_evidence",
+          "cell": "F4",
+          "text": "Team assessment (Report):\n• Is the problem clearly defined?\n• Are the needs, requirements, and relevant stakeholders identified?\n\n"
+        },
+        {
+          "context": "individual_verification",
+          "cell": "F4",
+          "text": "Individual Assessment:\n• Explain the main problem and identify one key requirement that influenced the design."
+        }
+      ],
+      "official_qac_text": true
+    },
+    {
+      "criterion_id": "PI21.C2",
+      "pi": "PI21",
+      "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+      "template_id": "qac-so2-ver02-group",
+      "sheet": "SO2-PI21 Rubric",
+      "label": "2. System / Component / Process Design",
+      "label_cell": "A5",
+      "descriptor_cells": [
+        "B5",
+        "C5",
+        "D5",
+        "E5"
+      ],
+      "checklist": [
+        {
+          "context": "team_evidence",
+          "cell": "F5",
+          "text": "Team assessment (Report):\n• Is an appropriate system, component, or process designed?\n• Does the design address the specified requirements?\n\n"
+        },
+        {
+          "context": "individual_verification",
+          "cell": "F5",
+          "text": "Individual Assessment:\n• Explain one important design decision and why it was selected."
+        }
+      ],
+      "official_qac_text": true
+    },
+    {
+      "criterion_id": "PI21.C3",
+      "pi": "PI21",
+      "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+      "template_id": "qac-so2-ver02-group",
+      "sheet": "SO2-PI21 Rubric",
+      "label": "3. Alternatives & Creativity",
+      "label_cell": "A6",
+      "descriptor_cells": [
+        "B6",
+        "C6",
+        "D6",
+        "E6"
+      ],
+      "checklist": [
+        {
+          "context": "team_evidence",
+          "cell": "F6",
+          "text": "Team assessment (Report):\n• Are feasible alternatives considered and compared?\n• Is the selected solution justified?\n\n"
+        },
+        {
+          "context": "individual_verification",
+          "cell": "F6",
+          "text": "Individual Assessment:\n• Identify one alternative considered and explain why it was not selected."
+        }
+      ],
+      "official_qac_text": true
+    },
+    {
+      "criterion_id": "PI21.C4",
+      "pi": "PI21",
+      "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+      "template_id": "qac-so2-ver02-group",
+      "sheet": "SO2-PI21 Rubric",
+      "label": "4. Application of Engineering, Science & Mathematics",
+      "label_cell": "A7",
+      "descriptor_cells": [
+        "B7",
+        "C7",
+        "D7",
+        "E7"
+      ],
+      "checklist": [
+        {
+          "context": "team_evidence",
+          "cell": "F7",
+          "text": "Team assessment (Report):\n• Are relevant engineering, science, and mathematics principles correctly applied?\n• Are the results used to support the design?\n\n"
+        },
+        {
+          "context": "individual_verification",
+          "cell": "F7",
+          "text": "Individual Assessment (Oral Discussion):\n• Explain one principle used in the design and how it supported a design decision."
+        }
+      ],
+      "official_qac_text": true
+    },
+    {
+      "criterion_id": "PI21.C5",
+      "pi": "PI21",
+      "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+      "template_id": "qac-so2-ver02-group",
+      "sheet": "SO2-PI21 Rubric",
+      "label": "5. Analysis & System Integration",
+      "label_cell": "A8",
+      "descriptor_cells": [
+        "B8",
+        "C8",
+        "D8",
+        "E8"
+      ],
+      "checklist": [
+        {
+          "context": "team_evidence",
+          "cell": "F8",
+          "text": "Team assessment (Report):\n• Is appropriate analysis performed?\n• Is it clear how the main elements work together?\n\n"
+        },
+        {
+          "context": "individual_verification",
+          "cell": "F8",
+          "text": "Individual Assessment:\n• Explain how one part of the design interacts with or affects another part."
+        }
+      ],
+      "official_qac_text": true
+    },
+    {
+      "criterion_id": "PI21.C6",
+      "pi": "PI21",
+      "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+      "template_id": "qac-so2-ver02-group",
+      "sheet": "SO2-PI21 Rubric",
+      "label": "6. Evaluation Against Requirements",
+      "label_cell": "A9",
+      "descriptor_cells": [
+        "B9",
+        "C9",
+        "D9",
+        "E9"
+      ],
+      "checklist": [
+        {
+          "context": "team_evidence",
+          "cell": "F9",
+          "text": "Team assessment (Report):\n• Is the design evaluated against the specified requirements?\n• Are results or limitations discussed?\n\n"
+        },
+        {
+          "context": "individual_verification",
+          "cell": "F9",
+          "text": "Individual Assessment:\n• Identify one requirement and explain how the design was evaluated against it."
+        }
+      ],
+      "official_qac_text": true
+    },
+    {
+      "criterion_id": "PI21.C7",
+      "pi": "PI21",
+      "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+      "template_id": "qac-so2-ver02-group",
+      "sheet": "SO2-PI21 Rubric",
+      "label": "7. Risks & Trade-offs",
+      "label_cell": "A10",
+      "descriptor_cells": [
+        "B10",
+        "C10",
+        "D10",
+        "E10"
+      ],
+      "checklist": [
+        {
+          "context": "team_evidence",
+          "cell": "F10",
+          "text": "Team assessment (Report):\n• Are relevant risks identified?\n• Are important trade-offs considered in design decisions?\n\n"
+        },
+        {
+          "context": "individual_verification",
+          "cell": "F10",
+          "text": "Individual Assessment:\n• Identify one risk or trade-off and explain how it affected the design."
+        }
+      ],
+      "official_qac_text": true
+    },
+    {
+      "criterion_id": "PI21.C8",
+      "pi": "PI21",
+      "rubric_id": "qac-so2-ver02-group-so2-pi21-rubric",
+      "template_id": "qac-so2-ver02-group",
+      "sheet": "SO2-PI21 Rubric",
+      "label": "8. Iteration & Improvement",
+      "label_cell": "A11",
+      "descriptor_cells": [
+        "B11",
+        "C11",
+        "D11",
+        "E11"
+      ],
+      "checklist": [
+        {
+          "context": "team_evidence",
+          "cell": "F11",
+          "text": "Team assessment (Report):\n• Is the design improved based on evaluation, testing, or feedback?\n• Are the improvements justified?\n\n"
+        },
+        {
+          "context": "individual_verification",
+          "cell": "F11",
+          "text": "Individual Assessment:\n• Describe one change made to the design and explain why it was made."
+        }
+      ],
+      "official_qac_text": true
+    }
+  ],
+  "instructor_inputs": [
+    {
+      "id": "APPLICATION_2",
+      "description": "the specific control application; the CLO names none",
+      "used_in": [
+        "T2"
+      ],
+      "required": true
+    },
+    {
+      "id": "ARTEFACT_1",
+      "description": "the specific item(s) to be assessed, within: arithmetic, logic, and timing components",
+      "used_in": [
+        "T1"
+      ],
+      "required": true
+    },
+    {
+      "id": "NEEDS",
+      "description": "the needs or requirements the design must meet",
+      "used_in": [
+        "precondition:PI21"
+      ],
+      "required": true
+    },
+    {
+      "id": "PART_ALLOCATION",
+      "description": "how identified parts are allocated to members",
+      "used_in": [
+        "group"
+      ],
+      "required": true
+    },
+    {
+      "id": "PI21_N_ALTERNATIVES",
+      "description": "number, e.g. two",
+      "used_in": [
+        "R-PI21-project.3"
+      ],
+      "required": true
+    },
+    {
+      "id": "PI21_N_TRADEOFFS",
+      "description": "number, e.g. two",
+      "used_in": [
+        "R-PI21-project.7"
+      ],
+      "required": true
+    },
+    {
+      "id": "SCOPE_2",
+      "description": "which of the topics the CLO names (control units; sequential systems) are assessed",
+      "used_in": [
+        "T2"
+      ],
+      "required": true
+    },
+    {
+      "id": "SPEC_1",
+      "description": "the specification or requirements the artefact must meet",
+      "used_in": [
+        "T1"
+      ],
+      "required": true
+    },
+    {
+      "id": "SPEC_2",
+      "description": "the specification or requirements the artefact must meet",
+      "used_in": [
+        "T2"
+      ],
+      "required": true
+    },
+    {
+      "id": "SYSTEM",
+      "description": "the single shared system or problem that all tasks concern, so that the CLO evidence is coherent",
+      "used_in": [
+        "integration"
+      ],
+      "required": true
+    },
+    {
+      "id": "TEAM_SIZE",
+      "description": "team size",
+      "used_in": [
+        "group"
+      ],
+      "required": true
+    }
+  ],
+  "main_sheet_links": {},
+  "traceability": {
+    "pi_to_components": {
+      "PI21": [
+        "R-PI21-project.1",
+        "R-PI21-project.2",
+        "R-PI21-project.3",
+        "R-PI21-project.4",
+        "R-PI21-project.5",
+        "R-PI21-project.6",
+        "R-PI21-project.7",
+        "R-PI21-project.8"
+      ]
+    },
+    "criterion_to_components": {
+      "PI21.C1": [
+        "R-PI21-project.1"
+      ],
+      "PI21.C2": [
+        "R-PI21-project.2"
+      ],
+      "PI21.C3": [
+        "R-PI21-project.3"
+      ],
+      "PI21.C4": [
+        "R-PI21-project.4"
+      ],
+      "PI21.C5": [
+        "R-PI21-project.5"
+      ],
+      "PI21.C6": [
+        "R-PI21-project.6"
+      ],
+      "PI21.C7": [
+        "R-PI21-project.7"
+      ],
+      "PI21.C8": [
+        "R-PI21-project.8"
+      ]
+    },
+    "clo_to_tasks": {
+      "2.1": [
+        "T1"
+      ],
+      "2.2": [
+        "T2"
+      ]
+    },
+    "task_to_pis": {
+      "T1": [
+        "PI21"
+      ],
+      "T2": [
+        "PI21"
+      ]
+    },
+    "component_to_clos": {
+      "R-PI21-project.1": [
+        2.1,
+        2.2
+      ],
+      "R-PI21-project.2": [
+        2.1,
+        2.2
+      ],
+      "R-PI21-project.3": [
+        2.1,
+        2.2
+      ],
+      "R-PI21-project.4": [
+        2.1,
+        2.2
+      ],
+      "R-PI21-project.5": [
+        2.1,
+        2.2
+      ],
+      "R-PI21-project.6": [
+        2.1,
+        2.2
+      ],
+      "R-PI21-project.7": [
+        2.1,
+        2.2
+      ],
+      "R-PI21-project.8": [
+        2.1,
+        2.2
+      ]
+    }
+  },
+  "coverage": {
+    "criteria_required": [
+      "PI21.C1",
+      "PI21.C2",
+      "PI21.C3",
+      "PI21.C4",
+      "PI21.C5",
+      "PI21.C6",
+      "PI21.C7",
+      "PI21.C8"
+    ],
+    "criteria_covered": [
+      "PI21.C1",
+      "PI21.C2",
+      "PI21.C3",
+      "PI21.C4",
+      "PI21.C5",
+      "PI21.C6",
+      "PI21.C7",
+      "PI21.C8"
+    ],
+    "uncovered": []
+  },
+  "notes": [
+    "Required components come from the evidence the QAC rubric criteria call for; suggestions and resources are optional.",
+    "No scoring, grading or attainment calculation is performed."
+  ]
+}

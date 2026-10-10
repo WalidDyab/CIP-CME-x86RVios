@@ -1,0 +1,55 @@
+# Requirements and traceability record
+
+| Item | Value |
+|---|---|
+| Course / method | EE 322 — Simulation/Computational Assignments (family simulation_assignment) |
+| Classification | Individual |
+| SOs / PIs | SO1 / PI11, PI12, PI13 |
+| Approved-method intersection | Design Project Assignment; Homework and Classwork Assignments; Quizzes; Simulation/Computational Assignments |
+
+## Selected CLOs
+- **CLO 1.3** (EE322-CLO-1.3, bank component TC-EE322-1.3): Model digital components of microprocessor-based systems using HDL at the RTL level.
+
+## Integration decisions
+- Part A (CLOs 1.3): separate
+
+## Applicable QAC rubric criteria (official)
+- `PI11.C1` PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem (qac-so1-ver01-rubric, sheet "Rubric")
+- `PI12.C1` PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships. (qac-so1-ver01-rubric, sheet "Rubric")
+- `PI13.C1` PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods. (qac-so1-ver01-rubric, sheet "Rubric")
+
+## Required evidence components
+| Evidence key | Status | Basis | Expected student evidence | Carried by | Coverage |
+|---|---|---|---|---|---|
+| PI11.C1.a | required | meet_descriptor, checklist | Labelled list or table of requirements, variables and technical issues tied to the stated problem. | Q1 | technical_step |
+| PI11.C1.b | required | meet_descriptor, checklist | Explanation naming the important interactions and their effect on the solution. | Q2 | technical_step |
+| PI12.C1.a | required | meet_descriptor, checklist | Model description with assumptions, parameters and governing relationships stated explicitly. | Q3 | technical_step |
+| PI12.C1.b | optional_guidance | above_descriptor | Justification of key modelling choices and a statement of model scope. | E1 | technical_step |
+| PI13.C1.a | required | meet_descriptor, checklist | Worked solution or recorded procedure with the principles and method named. | Q4 | technical_step |
+| PI13.C1.b | optional_guidance | above_descriptor | Interpretation of the result and the stated basis for judging it correct and complete. | E2 | technical_step |
+
+## Student task to CLO / PI / criterion mapping
+| Question | Part | Kind | CLOs | PIs | Criteria | Evidence keys |
+|---|---|---|---|---|---|---|
+| Q1 | A | skeleton | 1.3 | PI11 | PI11.C1 | PI11.C1.a |
+| Q2 | A | skeleton | 1.3 | PI11 | PI11.C1 | PI11.C1.b |
+| E1 (optional) | A | skeleton | 1.3 | PI12 | PI12.C1 | PI12.C1.b |
+| Q3 | A | core | 1.3 | PI12 | PI12.C1 | PI12.C1.a |
+| E2 (optional) | A | skeleton | 1.3 | PI13 | PI13.C1 | PI13.C1.b |
+| Q4 | A | core | 1.3 | PI13 | PI13.C1 | PI13.C1.a |
+
+## Coverage
+- Required evidence components: 4; covered: 4; uncovered: none
+- Generic fallback used for: none
+- Optional guidance included: PI12.C1.b, PI13.C1.b; not included: none
+
+## Preconditions on the set problem
+- (PI11, PI12, PI13) The problem set by the instructor must be a complex engineering problem. List the complex-problem characteristics it involves: [[COMPLEX_CHARACTERISTICS: characteristics that apply, as used on the QAC Main sheet]].
+
+## Academic warnings
+- **none**: none
+
+## Unresolved QAC interpretation questions
+- QAC-08 (open): How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved.
+- QAC-13 (partially_resolved): How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment.
+- QAC-LEVEL (open): Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated.

@@ -1,0 +1,1217 @@
+{
+  "engine_version": "0.2-poc",
+  "status": "ok",
+  "request": {
+    "course_code": "EE 322",
+    "clo_numbers": [
+      1.1,
+      1.3
+    ],
+    "method": "Design Project Assignment",
+    "classification": "Group",
+    "sos": [
+      "SO1"
+    ],
+    "pis": [
+      "PI11",
+      "PI12",
+      "PI13"
+    ]
+  },
+  "errors": [],
+  "warnings": [],
+  "validation": {
+    "methods": {
+      "per_clo": {
+        "1.1": [
+          "Oral Technical Presentation",
+          "Homework and Classwork Assignments",
+          "Design Project Assignment",
+          "Prototype/System Demonstration"
+        ],
+        "1.3": [
+          "Simulation/Computational Assignments",
+          "Design Project Assignment",
+          "Quizzes",
+          "Homework and Classwork Assignments"
+        ]
+      },
+      "intersection": [
+        "Design Project Assignment",
+        "Homework and Classwork Assignments"
+      ],
+      "selected": "Design Project Assignment",
+      "family": "design_project",
+      "rule_group": "project"
+    },
+    "pis": [
+      {
+        "pi": "PI11",
+        "so": "SO1",
+        "linked_clos": [
+          1.1,
+          1.3
+        ]
+      },
+      {
+        "pi": "PI12",
+        "so": "SO1",
+        "linked_clos": [
+          1.1,
+          1.3
+        ]
+      },
+      {
+        "pi": "PI13",
+        "so": "SO1",
+        "linked_clos": [
+          1.1,
+          1.3
+        ]
+      }
+    ],
+    "cycle": {
+      "active_term": "T261",
+      "so_status": {
+        "SO1": "A"
+      },
+      "course_selected_for_so": {
+        "SO1": true
+      }
+    }
+  },
+  "instructor_framework": {
+    "title": "Design Project Assignment: processor component organization and operation and RTL modelling of a digital component",
+    "objective": "Demonstrate that you can explain the functional organization and operation of microprocessor components including datapath, control unit, registers, ALU, and buses; and model digital components of microprocessor-based systems using HDL at the RTL level.",
+    "course_code": "EE 322",
+    "method": "Design Project Assignment",
+    "classification": "Group",
+    "parts": [
+      {
+        "part_id": "A",
+        "title": "processor component organization and operation and RTL modelling of a digital component",
+        "clos": [
+          1.1,
+          1.3
+        ],
+        "integration": {
+          "integrated": true,
+          "shared_subject": "the processor component that is explained and modelled",
+          "justification": [
+            "CLO 1.3 models digital components of microprocessor-based systems and CLO 1.1 explains the organization and operation of microprocessor components, so one component can be both explained and modelled."
+          ]
+        },
+        "questions": [
+          {
+            "q_id": "Q1",
+            "text": "For the problem defined by the scenario above, identify the key requirements, the interacting variables (for example data paths, register contents, control signals and bus transfers; inputs, outputs, register contents and control conditions) and the technical issues (for example conflicts for shared resources or the sequencing of control signals; clocking and reset behaviour, bit widths or concurrent register updates) that it involves.",
+            "optional": false,
+            "deliverable": "problem identification"
+          },
+          {
+            "q_id": "Q2",
+            "text": "Explain why these items matter and how the important variables interact (for example how control signals determine data movement through the datapath; how register updates and control conditions combine in each clock cycle).",
+            "optional": false,
+            "deliverable": "explanation of significance and interactions"
+          },
+          {
+            "q_id": "E1",
+            "text": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+            "optional": true,
+            "deliverable": "justification of modelling choices"
+          },
+          {
+            "q_id": "Q3",
+            "text": "Explain the functional organization of the processor components of the system in the scenario: the role of each component and how the components are connected. Support your explanation with an annotated block diagram and say what the diagram shows.",
+            "optional": false,
+            "deliverable": "annotated block diagram and explanation of organization"
+          },
+          {
+            "q_id": "Q4",
+            "text": "Explain the operation of the processor components of the system in the scenario working together: describe how the components cooperate to carry out the operation named in the scenario, and justify your explanation from the control and data behaviour involved.",
+            "optional": false,
+            "deliverable": "explanation of operation"
+          },
+          {
+            "q_id": "Q5",
+            "text": "Model the digital components of the system in the scenario using HDL at the RTL level. State the assumptions, parameters and governing relationships on which your description rests (for example clocking, reset and bit-width assumptions and the register-transfer rules), and submit the HDL source.",
+            "optional": false,
+            "deliverable": "RTL model and statement of its basis"
+          },
+          {
+            "q_id": "E2",
+            "text": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+            "optional": true,
+            "deliverable": "interpretation of the solution"
+          },
+          {
+            "q_id": "Q6",
+            "text": "Show that your RTL description produces the behaviour required by the specification, using [[EVIDENCE_METHOD_1: reasoned trace, test cases, simulation or another method; the CLO does not mandate one]]. Name the principles and method that you apply, show the working, and say what the outcome shows.",
+            "optional": false,
+            "deliverable": "evidence that the model meets the specification"
+          }
+        ],
+        "scenario": "System: [[SYSTEM_1: the single system or problem for this part, giving the processor component that is explained and modelled]]. Reference processor: [[PROCESSOR_1: the processor or processor subset used as the reference]]. Operation to explain: [[OPERATION_FOCUS_1: the operation to be explained; the CLO does not define \"operation\"]]. Problem: [[PROBLEM_1: a complex engineering problem concerning the interaction of the assessed components]]. Specification: [[SPEC_1: the specification (function, interfaces and any timing or other requirements) that the work must meet]]. Language and tools: [[HDL_CHOICE_1: which HDL and tools; the CLO names none]]."
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "D1",
+        "title": "Project report with the sections requested above",
+        "per": "team",
+        "contents": [
+          "problem identification",
+          "explanation of significance and interactions",
+          "annotated block diagram and explanation of organization",
+          "explanation of operation",
+          "RTL model and statement of its basis",
+          "evidence that the model meets the specification"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "D2",
+        "title": "Contribution record (who produced which part)",
+        "per": "team",
+        "contents": [],
+        "mandatory": true
+      },
+      {
+        "id": "D3",
+        "title": "Individual responses (one set per student)",
+        "per": "student",
+        "contents": [
+          "PI11.C1.IV",
+          "PI12.C1.IV",
+          "PI13.C1.IV"
+        ],
+        "mandatory": true
+      }
+    ],
+    "classification_instructions": {
+      "classification": "Group",
+      "text": [
+        "The team produces one shared deliverable. Each member is assigned an identified part and keeps a short contribution record; the instructor states how the parts are integrated.",
+        "Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]]."
+      ],
+      "individual_responses": [
+        {
+          "item_id": "PI11.C1.IV",
+          "pi": "PI11",
+          "criterion_id": "PI11.C1",
+          "prompt": "Identify one important interaction between variables and one key technical issue in your team's work and explain their significance.",
+          "mandatory": true
+        },
+        {
+          "item_id": "PI12.C1.IV",
+          "pi": "PI12",
+          "criterion_id": "PI12.C1",
+          "prompt": "Explain one important assumption, parameter or governing relationship in the model for your team's work and why it is appropriate.",
+          "mandatory": true
+        },
+        {
+          "item_id": "PI13.C1.IV",
+          "pi": "PI13",
+          "criterion_id": "PI13.C1",
+          "prompt": "Explain the method used to solve the problem in your team's work, why it was appropriate, and one important step in obtaining the solution.",
+          "mandatory": true
+        }
+      ],
+      "shared_mark_warning": "A shared group mark does not establish an individual student's PI attainment. For every criterion, each student also provides the individual verification evidence listed for that criterion (QAC \"Individual Assessment\" checklist items)."
+    },
+    "optional_considerations": {
+      "optional": true,
+      "resources": {
+        "optional": true,
+        "note": "Optional supporting resources read from existing CIP libraries; none is a requirement of a CLO, PI or rubric criterion.",
+        "standards": [
+          {
+            "ref": "IEEE|1076-2019",
+            "title": "1076-2019 - IEEE Standard for VHDL Language Reference Manual",
+            "access_type": "Subscription / purchase",
+            "optional": true,
+            "reasons": [
+              {
+                "clo": 1.3,
+                "why": "Reference language definition if VHDL is chosen for RTL modeling."
+              }
+            ]
+          },
+          {
+            "ref": "IEEE|1800-2023",
+            "title": "1800-2023 - IEEE Standard for SystemVerilog--Unified Hardware Design, Specification, and Verification Language",
+            "access_type": "Free — IEEE GET",
+            "optional": true,
+            "reasons": [
+              {
+                "clo": 1.3,
+                "why": "Reference language definition if SystemVerilog is chosen."
+              }
+            ]
+          }
+        ],
+        "ethical_codes": [],
+        "design_context_factors": [],
+        "stakeholders": []
+      },
+      "illustrative_examples": [
+        {
+          "id": "x1",
+          "text": "A simple single-cycle or multicycle processor block diagram used as the reference architecture (the CLO does not fix an architecture).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 8
+          },
+          "optional": true,
+          "clo": 1.1
+        },
+        {
+          "id": "x2",
+          "text": "Following one instruction through the datapath while identifying the role of the control unit and register file.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "optional": true,
+          "clo": 1.1
+        },
+        {
+          "id": "x3",
+          "text": "The selected microcontroller of the course as the reference processor.",
+          "basis": {
+            "type": "course_description",
+            "ref": "course_description"
+          },
+          "optional": true,
+          "clo": 1.1
+        },
+        {
+          "id": "x1",
+          "text": "An ALU, register file, counter or simple memory block described in VHDL or Verilog at RTL.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 4
+          },
+          "optional": true,
+          "clo": 1.3
+        },
+        {
+          "id": "x2",
+          "text": "If the instructor wishes to include simulation: a simulator or tool flow covered by course topic 4 (optional).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 4
+          },
+          "optional": true,
+          "clo": 1.3
+        },
+        {
+          "id": "x3",
+          "text": "VHDL as the language, using the standard that the CIP standards library lists for this course.",
+          "basis": {
+            "type": "standard",
+            "ref": "IEEE|1076-2019"
+          },
+          "optional": true,
+          "clo": 1.3
+        }
+      ]
+    },
+    "instructor_placeholders": [
+      {
+        "id": "COMPLEX_CHARACTERISTICS",
+        "description": "characteristics that apply, as used on the QAC Main sheet",
+        "used_in": [
+          "precondition:complex_problem"
+        ],
+        "required": true
+      },
+      {
+        "id": "EVIDENCE_METHOD_1",
+        "description": "reasoned trace, test cases, simulation or another method; the CLO does not mandate one",
+        "used_in": [
+          "Q6"
+        ],
+        "required": true
+      },
+      {
+        "id": "HDL_CHOICE_1",
+        "description": "which HDL and tools; the CLO names none",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "OPERATION_FOCUS_1",
+        "description": "the operation to be explained; the CLO does not define \"operation\"",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "PART_ALLOCATION",
+        "description": "how identified parts are allocated",
+        "used_in": [
+          "group_instructions"
+        ],
+        "required": true
+      },
+      {
+        "id": "PROBLEM_1",
+        "description": "a complex engineering problem concerning the interaction of the assessed components",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "PROCESSOR_1",
+        "description": "the processor or processor subset used as the reference",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "SPEC_1",
+        "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "SYSTEM_1",
+        "description": "the single system or problem for this part, giving the processor component that is explained and modelled",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "TEAM_SIZE",
+        "description": "team size",
+        "used_in": [
+          "group_instructions"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "requirements_record": {
+    "selected": {
+      "course_code": "EE 322",
+      "method": "Design Project Assignment",
+      "method_family": "design_project",
+      "classification": "Group",
+      "clos": [
+        {
+          "clo_number": 1.1,
+          "clo_text": "Explain the functional organization and operation of microprocessor components including datapath, control unit, registers, ALU, and buses.",
+          "mapped_sos": [
+            "SO1",
+            "SO3"
+          ],
+          "profile_id": "EE322-CLO-1.1",
+          "profile_staleness": "current",
+          "bank_component": "TC-EE322-1.1"
+        },
+        {
+          "clo_number": 1.3,
+          "clo_text": "Model digital components of microprocessor-based systems using HDL at the RTL level.",
+          "mapped_sos": [
+            "SO1",
+            "SO2"
+          ],
+          "profile_id": "EE322-CLO-1.3",
+          "profile_staleness": "current",
+          "bank_component": "TC-EE322-1.3"
+        }
+      ],
+      "sos": [
+        "SO1"
+      ],
+      "pis": [
+        "PI11",
+        "PI12",
+        "PI13"
+      ]
+    },
+    "integration": [
+      {
+        "part": "A",
+        "clos": [
+          1.1,
+          1.3
+        ],
+        "integrated": true,
+        "justification": [
+          "CLO 1.3 models digital components of microprocessor-based systems and CLO 1.1 explains the organization and operation of microprocessor components, so one component can be both explained and modelled."
+        ],
+        "rule": "integrated only when every CLO pair is listed as integrated in the component bank"
+      }
+    ],
+    "qac_reference": [
+      {
+        "criterion_id": "PI11.C1",
+        "pi": "PI11",
+        "rubric_id": "qac-so1-ver01-rubric",
+        "template_id": "qac-so1-ver01",
+        "sheet": "Rubric",
+        "label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem",
+        "label_cell": "A4",
+        "descriptor_cells": [
+          "B4",
+          "C4",
+          "D4",
+          "E4"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F4",
+            "text": "Team assessment (Report):\n• Are the key requirements, interacting variables, and relevant technical issues identified?\n• Are important interactions between variables explained?\n• Are the identified technical issues relevant to the engineering problem?\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F4",
+            "text": "Individual Assessment:\n• Identify one important interaction between variables and one key technical issue, and explain their significance to the problem."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI12.C1",
+        "pi": "PI12",
+        "rubric_id": "qac-so1-ver01-rubric",
+        "template_id": "qac-so1-ver01",
+        "sheet": "Rubric",
+        "label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.",
+        "label_cell": "A5",
+        "descriptor_cells": [
+          "B5",
+          "C5",
+          "D5",
+          "E5"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F5",
+            "text": "Team assessment (Report):\n• Is an appropriate engineering or mathematical model formulated?\n• Are the important assumptions, parameters, and governing relationships identified?\n• Do the governing relationships represent the important behavior/interactions in the problem?\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F5",
+            "text": "Individual Assessment:\n• Explain one important assumption, parameter, or governing relationship in the model and why it is appropriate."
+          }
+        ],
+        "official_qac_text": true
+      },
+      {
+        "criterion_id": "PI13.C1",
+        "pi": "PI13",
+        "rubric_id": "qac-so1-ver01-rubric",
+        "template_id": "qac-so1-ver01",
+        "sheet": "Rubric",
+        "label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+        "label_cell": "A6",
+        "descriptor_cells": [
+          "B6",
+          "C6",
+          "D6",
+          "E6"
+        ],
+        "checklist": [
+          {
+            "context": "team_evidence",
+            "cell": "F6",
+            "text": "Team assessment (Report):\n• Are appropriate engineering, science, and mathematics principles applied?\n• Is a suitable analytical, computational, or experimental method used?\n• Is the solution technically correct and sufficiently complete?\n"
+          },
+          {
+            "context": "individual_verification",
+            "cell": "F6",
+            "text": "Individual Assessment:\n• Explain the method used to solve the problem, why it was appropriate, and one important step in obtaining the solution."
+          }
+        ],
+        "official_qac_text": true
+      }
+    ],
+    "preconditions": [
+      {
+        "id": "complex_problem",
+        "text": "The problem set by the instructor must be a complex engineering problem. List the complex-problem characteristics it involves: [[COMPLEX_CHARACTERISTICS: characteristics that apply, as used on the QAC Main sheet]].",
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13"
+        ]
+      }
+    ],
+    "required_evidence": [
+      {
+        "evidence_key": "PI11.C1.a",
+        "pi": "PI11",
+        "criterion_id": "PI11.C1",
+        "rule_id": "R-PI11-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Labelled list or table of requirements, variables and technical issues tied to the stated problem.",
+        "covered_by": [
+          "Q1"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI11.C1.b",
+        "pi": "PI11",
+        "criterion_id": "PI11.C1",
+        "rule_id": "R-PI11-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Explanation naming the important interactions and their effect on the solution.",
+        "covered_by": [
+          "Q2"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI12.C1.a",
+        "pi": "PI12",
+        "criterion_id": "PI12.C1",
+        "rule_id": "R-PI12-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Model description with assumptions, parameters and governing relationships stated explicitly.",
+        "covered_by": [
+          "Q5"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI12.C1.b",
+        "pi": "PI12",
+        "criterion_id": "PI12.C1",
+        "rule_id": "R-PI12-project",
+        "requirement_status": "optional_guidance",
+        "official_basis_levels": [
+          "above_descriptor"
+        ],
+        "expected_evidence": "Justification of key modelling choices and a statement of model scope.",
+        "covered_by": [
+          "E1"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI13.C1.a",
+        "pi": "PI13",
+        "criterion_id": "PI13.C1",
+        "rule_id": "R-PI13-project",
+        "requirement_status": "required",
+        "official_basis_levels": [
+          "meet_descriptor",
+          "checklist"
+        ],
+        "expected_evidence": "Worked solution or recorded procedure with the principles and method named.",
+        "covered_by": [
+          "Q6"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      },
+      {
+        "evidence_key": "PI13.C1.b",
+        "pi": "PI13",
+        "criterion_id": "PI13.C1",
+        "rule_id": "R-PI13-project",
+        "requirement_status": "optional_guidance",
+        "official_basis_levels": [
+          "above_descriptor"
+        ],
+        "expected_evidence": "Interpretation of the result and the stated basis for judging it correct and complete.",
+        "covered_by": [
+          "E2"
+        ],
+        "coverage": "technical_step",
+        "included_in_assessment": true
+      }
+    ],
+    "question_trace": [
+      {
+        "q_id": "Q1",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "an1",
+        "optional": false,
+        "clos": [
+          1.1,
+          1.3
+        ],
+        "pis": [
+          "PI11"
+        ],
+        "criteria": [
+          "PI11.C1"
+        ],
+        "evidence_keys": [
+          "PI11.C1.a"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "Q2",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "an2",
+        "optional": false,
+        "clos": [
+          1.1,
+          1.3
+        ],
+        "pis": [
+          "PI11"
+        ],
+        "criteria": [
+          "PI11.C1"
+        ],
+        "evidence_keys": [
+          "PI11.C1.b"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "E1",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "an4",
+        "optional": true,
+        "clos": [
+          1.1,
+          1.3
+        ],
+        "pis": [
+          "PI12"
+        ],
+        "criteria": [
+          "PI12.C1"
+        ],
+        "evidence_keys": [
+          "PI12.C1.b"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "Q3",
+        "part_id": "A",
+        "kind": "core",
+        "source_step": "c1",
+        "optional": false,
+        "clos": [
+          1.1
+        ],
+        "pis": [],
+        "criteria": [],
+        "evidence_keys": [],
+        "component_id": "TC-EE322-1.1",
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "Q4",
+        "part_id": "A",
+        "kind": "core",
+        "source_step": "c2",
+        "optional": false,
+        "clos": [
+          1.1
+        ],
+        "pis": [],
+        "criteria": [],
+        "evidence_keys": [],
+        "component_id": "TC-EE322-1.1",
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "Q5",
+        "part_id": "A",
+        "kind": "core",
+        "source_step": "c1",
+        "optional": false,
+        "clos": [
+          1.3
+        ],
+        "pis": [
+          "PI12"
+        ],
+        "criteria": [
+          "PI12.C1"
+        ],
+        "evidence_keys": [
+          "PI12.C1.a"
+        ],
+        "component_id": "TC-EE322-1.3",
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "E2",
+        "part_id": "A",
+        "kind": "skeleton",
+        "source_step": "an6",
+        "optional": true,
+        "clos": [
+          1.1,
+          1.3
+        ],
+        "pis": [
+          "PI13"
+        ],
+        "criteria": [
+          "PI13.C1"
+        ],
+        "evidence_keys": [
+          "PI13.C1.b"
+        ],
+        "component_id": null,
+        "absorbed_steps": []
+      },
+      {
+        "q_id": "Q6",
+        "part_id": "A",
+        "kind": "core",
+        "source_step": "c2",
+        "optional": false,
+        "clos": [
+          1.3
+        ],
+        "pis": [
+          "PI13"
+        ],
+        "criteria": [
+          "PI13.C1"
+        ],
+        "evidence_keys": [
+          "PI13.C1.a"
+        ],
+        "component_id": "TC-EE322-1.3",
+        "absorbed_steps": []
+      }
+    ],
+    "traceability": {
+      "pi_to_questions": {
+        "PI11": [
+          "Q1",
+          "Q2"
+        ],
+        "PI12": [
+          "E1",
+          "Q5"
+        ],
+        "PI13": [
+          "E2",
+          "Q6"
+        ]
+      },
+      "clo_to_questions": {
+        "1.1": [
+          "Q1",
+          "Q2",
+          "E1",
+          "Q3",
+          "Q4",
+          "E2"
+        ],
+        "1.3": [
+          "Q1",
+          "Q2",
+          "E1",
+          "Q5",
+          "E2",
+          "Q6"
+        ]
+      },
+      "criterion_to_questions": {
+        "PI11.C1": [
+          "Q1",
+          "Q2"
+        ],
+        "PI12.C1": [
+          "E1",
+          "Q5"
+        ],
+        "PI13.C1": [
+          "E2",
+          "Q6"
+        ]
+      },
+      "question_to_clos": {
+        "Q1": [
+          1.1,
+          1.3
+        ],
+        "Q2": [
+          1.1,
+          1.3
+        ],
+        "E1": [
+          1.1,
+          1.3
+        ],
+        "Q3": [
+          1.1
+        ],
+        "Q4": [
+          1.1
+        ],
+        "Q5": [
+          1.3
+        ],
+        "E2": [
+          1.1,
+          1.3
+        ],
+        "Q6": [
+          1.3
+        ]
+      },
+      "question_to_criteria": {
+        "Q1": [
+          "PI11.C1"
+        ],
+        "Q2": [
+          "PI11.C1"
+        ],
+        "E1": [
+          "PI12.C1"
+        ],
+        "Q3": [],
+        "Q4": [],
+        "Q5": [
+          "PI12.C1"
+        ],
+        "E2": [
+          "PI13.C1"
+        ],
+        "Q6": [
+          "PI13.C1"
+        ]
+      },
+      "question_to_pis": {
+        "Q1": [
+          "PI11"
+        ],
+        "Q2": [
+          "PI11"
+        ],
+        "E1": [
+          "PI12"
+        ],
+        "Q3": [],
+        "Q4": [],
+        "Q5": [
+          "PI12"
+        ],
+        "E2": [
+          "PI13"
+        ],
+        "Q6": [
+          "PI13"
+        ]
+      }
+    },
+    "coverage": {
+      "required_evidence": 4,
+      "covered_required": 4,
+      "uncovered_required": [],
+      "generic_fallback": [],
+      "optional_guidance_included": [
+        "PI12.C1.b",
+        "PI13.C1.b"
+      ],
+      "optional_guidance_not_included": []
+    },
+    "missing_evidence": {
+      "uncovered_required": [],
+      "generic_fallback": []
+    },
+    "academic_warnings": [
+      {
+        "code": "verb_pi_tension",
+        "clo": 1.1,
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13"
+        ],
+        "message": "The CLO verb \"Explain\" asks for understanding of component organization and operation. Identifying a complex problem, formulating a model and solving it (PI11-PI13) is not what the verb itself asks; the problem-based questions give the explanation a problem context. Review whether the approved mapping is intended to be this broad."
+      }
+    ],
+    "qac_interpretation_questions": [
+      {
+        "id": "QAC-08",
+        "status": "open",
+        "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+      },
+      {
+        "id": "QAC-13",
+        "status": "partially_resolved",
+        "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+      },
+      {
+        "id": "QAC-LEVEL",
+        "status": "open",
+        "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+      }
+    ],
+    "instructor_inputs": [
+      {
+        "id": "COMPLEX_CHARACTERISTICS",
+        "description": "characteristics that apply, as used on the QAC Main sheet",
+        "used_in": [
+          "precondition:complex_problem"
+        ],
+        "required": true
+      },
+      {
+        "id": "EVIDENCE_METHOD_1",
+        "description": "reasoned trace, test cases, simulation or another method; the CLO does not mandate one",
+        "used_in": [
+          "Q6"
+        ],
+        "required": true
+      },
+      {
+        "id": "HDL_CHOICE_1",
+        "description": "which HDL and tools; the CLO names none",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "OPERATION_FOCUS_1",
+        "description": "the operation to be explained; the CLO does not define \"operation\"",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "PART_ALLOCATION",
+        "description": "how identified parts are allocated",
+        "used_in": [
+          "group_instructions"
+        ],
+        "required": true
+      },
+      {
+        "id": "PROBLEM_1",
+        "description": "a complex engineering problem concerning the interaction of the assessed components",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "PROCESSOR_1",
+        "description": "the processor or processor subset used as the reference",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "SPEC_1",
+        "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "SYSTEM_1",
+        "description": "the single system or problem for this part, giving the processor component that is explained and modelled",
+        "used_in": [
+          "part:A"
+        ],
+        "required": true
+      },
+      {
+        "id": "TEAM_SIZE",
+        "description": "team size",
+        "used_in": [
+          "group_instructions"
+        ],
+        "required": true
+      }
+    ],
+    "main_sheet_links": {
+      "COMPLEX_CHARACTERISTICS": "complex_problem_characteristics"
+    },
+    "provenance": {
+      "rules": [
+        "R-PI11-project",
+        "R-PI12-project",
+        "R-PI13-project"
+      ],
+      "bank_components": [
+        "TC-EE322-1.1",
+        "TC-EE322-1.3"
+      ],
+      "profiles": [
+        "EE322-CLO-1.1",
+        "EE322-CLO-1.3"
+      ]
+    }
+  },
+  "traceability": {
+    "pi_to_questions": {
+      "PI11": [
+        "Q1",
+        "Q2"
+      ],
+      "PI12": [
+        "E1",
+        "Q5"
+      ],
+      "PI13": [
+        "E2",
+        "Q6"
+      ]
+    },
+    "clo_to_questions": {
+      "1.1": [
+        "Q1",
+        "Q2",
+        "E1",
+        "Q3",
+        "Q4",
+        "E2"
+      ],
+      "1.3": [
+        "Q1",
+        "Q2",
+        "E1",
+        "Q5",
+        "E2",
+        "Q6"
+      ]
+    },
+    "criterion_to_questions": {
+      "PI11.C1": [
+        "Q1",
+        "Q2"
+      ],
+      "PI12.C1": [
+        "E1",
+        "Q5"
+      ],
+      "PI13.C1": [
+        "E2",
+        "Q6"
+      ]
+    },
+    "question_to_clos": {
+      "Q1": [
+        1.1,
+        1.3
+      ],
+      "Q2": [
+        1.1,
+        1.3
+      ],
+      "E1": [
+        1.1,
+        1.3
+      ],
+      "Q3": [
+        1.1
+      ],
+      "Q4": [
+        1.1
+      ],
+      "Q5": [
+        1.3
+      ],
+      "E2": [
+        1.1,
+        1.3
+      ],
+      "Q6": [
+        1.3
+      ]
+    },
+    "question_to_criteria": {
+      "Q1": [
+        "PI11.C1"
+      ],
+      "Q2": [
+        "PI11.C1"
+      ],
+      "E1": [
+        "PI12.C1"
+      ],
+      "Q3": [],
+      "Q4": [],
+      "Q5": [
+        "PI12.C1"
+      ],
+      "E2": [
+        "PI13.C1"
+      ],
+      "Q6": [
+        "PI13.C1"
+      ]
+    },
+    "question_to_pis": {
+      "Q1": [
+        "PI11"
+      ],
+      "Q2": [
+        "PI11"
+      ],
+      "E1": [
+        "PI12"
+      ],
+      "Q3": [],
+      "Q4": [],
+      "Q5": [
+        "PI12"
+      ],
+      "E2": [
+        "PI13"
+      ],
+      "Q6": [
+        "PI13"
+      ]
+    }
+  },
+  "coverage": {
+    "required_evidence": 4,
+    "covered_required": 4,
+    "uncovered_required": [],
+    "generic_fallback": [],
+    "optional_guidance_included": [
+      "PI12.C1.b",
+      "PI13.C1.b"
+    ],
+    "optional_guidance_not_included": []
+  }
+}

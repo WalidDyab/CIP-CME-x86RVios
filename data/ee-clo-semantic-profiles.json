@@ -1,0 +1,1494 @@
+{
+  "schema_version": "1.0",
+  "scope": {
+    "program": "Electrical Engineering",
+    "course_code": "EE 322",
+    "pilot": true
+  },
+  "description": "Deterministic semantic profiles for the approved CLOs of EE 322, input to the rule-based assessment preparation engine. Profiles reference course and CLO identifiers and carry fingerprints; the approved CLO wording, SO/PI mappings and assessment methods remain in ee_curriculum.json.",
+  "curriculum_reference": {
+    "file": "data/ee_curriculum.json",
+    "course_code": "EE 322"
+  },
+  "layers": {
+    "explicit": "Phrases that literally occur in the approved CLO text, each with verified character offsets.",
+    "interpretation": "Reasoned reading of the explicit content; proposals for academic review, each tied to explicit ids.",
+    "optional_examples": "Illustrative contexts an instructor may choose; never CLO requirements."
+  },
+  "usage_rules": [
+    "Treat only the explicit layer as what the CLO states.",
+    "Interpretation is advisory until academic review marks it approved.",
+    "Optional examples must not be presented as requirements of the CLO.",
+    "Do not use a profile whose staleness status is not \"current\" without re-review.",
+    "Resources (standards, design contexts, stakeholders) are optional references into existing CIP libraries; never present them as CLO requirements.",
+    "Apply the interpretation principles P1-P9 when reading a profile."
+  ],
+  "fingerprint": {
+    "text": "sha256:nfc+collapse-whitespace:utf-8:v1",
+    "mapping": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1"
+  },
+  "resource_libraries": {
+    "standards": "data/ee-standards.json (reference \"organization|identifier\")",
+    "design_context": "data/ee-design-context.json (reference course code + factor dimension / stakeholder name)",
+    "ethical_codes": "data/ee-standards.json (IEEE Code of Ethics entry); associated only with EE 490 and EE 492 in the library",
+    "demonstration_families": "data/ee_alignment_evidence.json#demonstration_families"
+  },
+  "course_level_observations": [
+    {
+      "id": "course-1",
+      "observation": "The approved course description, objectives and topic 9 refer to embedded systems, microcontrollers, firmware, interfacing and 8051 assembly programming, but none of the six CLOs mentions programming, assembly, microcontrollers, interfacing or peripherals. No profile adds such requirements.",
+      "status": "open_for_academic_review"
+    },
+    {
+      "id": "course-2",
+      "observation": "CIP has no CLO-to-topic mapping. The course_topic_correspondence entries are title-based proposals and are not approved mappings.",
+      "status": "open_for_academic_review"
+    },
+    {
+      "id": "course-3",
+      "observation": "The CIP ethical-code resource (IEEE Code of Ethics) is associated in the standards library with EE 490 and EE 492 only. No EE 322 profile is associated with an ethical code.",
+      "status": "informational"
+    }
+  ],
+  "review_status": {
+    "state": "provisionally_approved",
+    "note": "Provisionally approved after the final academic consistency pass; open uncertainties and course-level observations remain for the academic reviewer."
+  },
+  "interpretation_principles": [
+    {
+      "id": "P1",
+      "principle": "CLO 1.1: preserve the stated processor-component scope; add no compulsory components; do not narrow the meaning of \"operation\"."
+    },
+    {
+      "id": "P2",
+      "principle": "CLO 1.2: do not automatically require memory sizing, implementation or a specific processor architecture."
+    },
+    {
+      "id": "P3",
+      "principle": "CLO 1.3: do not mandate an HDL, a simulation tool or simulation evidence unless explicitly required."
+    },
+    {
+      "id": "P4",
+      "principle": "CLO 2.1: do not assume physical or HDL implementation is mandatory."
+    },
+    {
+      "id": "P5",
+      "principle": "CLO 2.2: treat FSMs as the stated design approach without assuming FPGA implementation."
+    },
+    {
+      "id": "P6",
+      "principle": "CLO 3.1: treat verification as evidence of meeting stated requirements; the exact procedure is set by the assessment context."
+    },
+    {
+      "id": "P7",
+      "principle": "Approved NQF classifications are left unchanged and are not queried by the profiles."
+    },
+    {
+      "id": "P8",
+      "principle": "Do not introduce 8051 assembly or embedded programming into a CLO unless its wording supports it."
+    },
+    {
+      "id": "P9",
+      "principle": "Referenced IEEE standards, design contexts and stakeholders are optional resources, never mandatory CLO requirements."
+    }
+  ],
+  "profiles": [
+    {
+      "profile_id": "EE322-CLO-1.1",
+      "course": {
+        "course_code": "EE 322",
+        "course_id": 18
+      },
+      "clo": {
+        "clo_number": 1.1,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 322].clos[clo_number=1.1]"
+      },
+      "source": {
+        "clo_text_snapshot": "Explain the functional organization and operation of microprocessor components including datapath, control unit, registers, ALU, and buses.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "6aa3c571cd21238caccb38324b23f1ca887ad80ec69373340045ca5f76289201"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "40c6029f6ffa166f08374c0e980c2bb8437af085eea20ac7774593f9493d94f1"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Explain",
+            "start": 0,
+            "end": 7
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "microprocessor components",
+            "start": 53,
+            "end": 78
+          },
+          {
+            "id": "o2",
+            "role": "listed_component",
+            "text": "datapath",
+            "start": 89,
+            "end": 97
+          },
+          {
+            "id": "o3",
+            "role": "listed_component",
+            "text": "control unit",
+            "start": 99,
+            "end": 111
+          },
+          {
+            "id": "o4",
+            "role": "listed_component",
+            "text": "registers",
+            "start": 113,
+            "end": 122
+          },
+          {
+            "id": "o5",
+            "role": "listed_component",
+            "text": "ALU",
+            "start": 124,
+            "end": 127
+          },
+          {
+            "id": "o6",
+            "role": "listed_component",
+            "text": "buses",
+            "start": 133,
+            "end": 138
+          }
+        ],
+        "aspects": [
+          {
+            "id": "a1",
+            "text": "functional organization",
+            "start": 12,
+            "end": 35
+          },
+          {
+            "id": "a2",
+            "text": "operation",
+            "start": 40,
+            "end": 49
+          }
+        ],
+        "enumerations": [
+          {
+            "id": "e1",
+            "marker": "including",
+            "item_ids": [
+              "o2",
+              "o3",
+              "o4",
+              "o5",
+              "o6"
+            ],
+            "parent_object_id": "o1",
+            "marker_span": {
+              "text": "including",
+              "start": 79,
+              "end": 88
+            }
+          }
+        ],
+        "stated_contexts": [],
+        "stated_conditions": [],
+        "not_stated": [
+          "No specific microprocessor, architecture or instruction set is named.",
+          "The word \"including\" does not state whether the listed components are exhaustive.",
+          "No level of detail (block, register-transfer or gate level) is stated beyond \"functional\"."
+        ]
+      },
+      "interpretation": {
+        "status": "provisionally_approved",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Understand (revised Bloom): the verb \"Explain\" asks for a reasoned account, not recall or construction.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "high"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can explain the functional organization and the operation of the microprocessor components the CLO lists (datapath, control unit, registers, ALU, buses), in the sense in which the assessment context uses \"operation\".",
+            "basis_explicit_ids": [
+              "v1",
+              "a1",
+              "a2",
+              "o2",
+              "o3",
+              "o4",
+              "o5",
+              "o6"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "The stated component scope is kept as written: no further component is made compulsory, and \"operation\" is not narrowed to a particular reading (for example instruction execution or per-component behaviour only).",
+            "basis_explicit_ids": [
+              "a1",
+              "a2",
+              "o1"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "foundational_knowledge",
+              "matched_cues": [
+                "explain"
+              ]
+            },
+            {
+              "family_id": "communication",
+              "matched_cues": [
+                "explain"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 8,
+            "basis": "title: Computer Architecture Fundamentals",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "A simple single-cycle or multicycle processor block diagram used as the reference architecture (the CLO does not fix an architecture).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 8
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "Following one instruction through the datapath while identifying the role of the control unit and register file.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "The selected microcontroller of the course as the reference processor.",
+          "basis": {
+            "type": "course_description",
+            "ref": "course_description"
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "List scope",
+          "question": "Is the list \"datapath, control unit, registers, ALU, and buses\" exhaustive for assessment?",
+          "status": "resolved_by_principle",
+          "principle": "P1",
+          "resolution": "The stated list is the scope of the CLO. No additional component is compulsory; whether other processor components may also be used is for the assessment context, not a CLO requirement."
+        },
+        {
+          "id": "u2",
+          "topic": "Meaning of \"operation\"",
+          "question": "Does \"operation\" mean the behaviour of each component, or of the whole processor?",
+          "status": "resolved_by_principle",
+          "principle": "P1",
+          "resolution": "The CLO does not define \"operation\", so no narrower meaning is assumed; the profile keeps the wording open."
+        }
+      ],
+      "academic_review": {
+        "status": "provisionally_approved",
+        "basis": "Provisional approval by the academic reviewer, subject to the interpretation principles in the library header",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE322-CLO-1.2",
+      "course": {
+        "course_code": "EE 322",
+        "course_id": 18
+      },
+      "clo": {
+        "clo_number": 1.2,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 322].clos[clo_number=1.2]"
+      },
+      "source": {
+        "clo_text_snapshot": "Recognize various memory technologies, cache memories, addressing modes, memory mapping, and composing memories.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "b1d10be4808f24f6a48bdc89290e0355cc4bd5c19e79e7d0686fdadf8879460b"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "4750738e53f45a4d9b86cf433cc6892f363af8c6eb3be6c76ec505d672ae1c43"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Recognize",
+            "start": 0,
+            "end": 9
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "memory technologies",
+            "start": 18,
+            "end": 37
+          },
+          {
+            "id": "o2",
+            "role": "object",
+            "text": "cache memories",
+            "start": 39,
+            "end": 53
+          },
+          {
+            "id": "o3",
+            "role": "object",
+            "text": "addressing modes",
+            "start": 55,
+            "end": 71
+          },
+          {
+            "id": "o4",
+            "role": "object",
+            "text": "memory mapping",
+            "start": 73,
+            "end": 87
+          },
+          {
+            "id": "o5",
+            "role": "object",
+            "text": "composing memories",
+            "start": 93,
+            "end": 111
+          }
+        ],
+        "aspects": [],
+        "enumerations": [
+          {
+            "id": "e1",
+            "marker": null,
+            "item_ids": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5"
+            ],
+            "parent_object_id": null,
+            "marker_span": null
+          }
+        ],
+        "stated_contexts": [],
+        "stated_conditions": [
+          {
+            "id": "c1",
+            "kind": "quantity_qualifier",
+            "text": "various",
+            "start": 10,
+            "end": 17
+          }
+        ],
+        "not_stated": [
+          "No specific memory technologies, cache organizations or addressing modes are named.",
+          "The processor or instruction set to which \"addressing modes\" refers is not stated.",
+          "No quantitative task (sizing, address decoding, hit-rate calculation) is stated."
+        ]
+      },
+      "interpretation": {
+        "status": "provisionally_approved",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Remember/Understand (revised Bloom): \"Recognize\" asks the student to identify and distinguish the listed topics.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "high"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can identify and tell apart the different memory technologies, cache memories, addressing modes and memory-mapping schemes, and composing memories, as the CLO states.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "Memory sizing, implementation and any specific processor architecture are not required by the wording; they enter an assessment only if the assessment context specifies them.",
+            "basis_explicit_ids": [
+              "v1",
+              "o3",
+              "o5"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "foundational_knowledge",
+              "matched_cues": [
+                "recogniz"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 7,
+            "basis": "title: Memory Systems and Architecture",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "component",
+          "text": "Common memory technologies such as SRAM, DRAM and flash as the set of technologies compared.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 7
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "A memory map of a small system showing address ranges for ROM, RAM and peripherals.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 7
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "component",
+          "text": "Addressing modes of a reference processor chosen by the instructor (course topic 9 names the 8051); optional, not part of the CLO wording.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 9
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Level of \"composing memories\"",
+          "question": "Is \"composing memories\" a recognition item or a constructive task?",
+          "status": "resolved_by_principle",
+          "principle": "P2",
+          "resolution": "No sizing or implementation is assumed; the CLO verb is \"Recognize\" and the demand follows it unless the assessment context states more."
+        },
+        {
+          "id": "u2",
+          "topic": "Meaning of \"addressing modes\"",
+          "question": "Are these processor instruction addressing modes or memory-system addressing in general? (No specific processor and no 8051 assembly requirement is assumed.)",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "provisionally_approved",
+        "basis": "Provisional approval by the academic reviewer, subject to the interpretation principles in the library header",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE322-CLO-1.3",
+      "course": {
+        "course_code": "EE 322",
+        "course_id": 18
+      },
+      "clo": {
+        "clo_number": 1.3,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 322].clos[clo_number=1.3]"
+      },
+      "source": {
+        "clo_text_snapshot": "Model digital components of microprocessor-based systems using HDL at the RTL level.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "c7a35f333e08c35f3f57c801ce33aff6a3d9a8b328f281739fd891f803df25b0"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "739b3153d580be27bea5e49c512c4479b647abf05381ccdb6336524edfeb917a"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Model",
+            "start": 0,
+            "end": 5
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "digital components of microprocessor-based systems",
+            "start": 6,
+            "end": 56
+          }
+        ],
+        "aspects": [],
+        "enumerations": [],
+        "stated_contexts": [
+          {
+            "id": "t1",
+            "kind": "language_class",
+            "text": "HDL",
+            "start": 63,
+            "end": 66
+          },
+          {
+            "id": "t2",
+            "kind": "abstraction_level",
+            "text": "RTL level",
+            "start": 74,
+            "end": 83
+          }
+        ],
+        "stated_conditions": [],
+        "not_stated": [
+          "No specific HDL (VHDL, Verilog, SystemVerilog) is named.",
+          "The digital components to be modeled are not enumerated.",
+          "Simulation, synthesis or testing of the model is not mentioned."
+        ]
+      },
+      "interpretation": {
+        "status": "provisionally_approved",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Apply (revised Bloom): the student uses a hardware description language to represent a given component; the verb \"Model\" can also involve creating a description.",
+            "basis_explicit_ids": [
+              "v1",
+              "t1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can write a hardware description of a digital component at the register-transfer level, describing registers and the transfers/operations between them.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "t1",
+              "t2"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "The wording names HDL and the RTL level only: no particular HDL, simulation tool or simulation evidence is mandated unless the assessment context requires it.",
+            "basis_explicit_ids": [
+              "t1",
+              "t2"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "analysis",
+              "matched_cues": [
+                "model"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 4,
+            "basis": "title: Hardware Description and Simulation Tools",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 3,
+            "basis": "title: Programmable Logic Devices",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "component",
+          "text": "An ALU, register file, counter or simple memory block described in VHDL or Verilog at RTL.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 4
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "tool",
+          "text": "If the instructor wishes to include simulation: a simulator or tool flow covered by course topic 4 (optional).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 4
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "VHDL as the language, using the standard that the CIP standards library lists for this course.",
+          "basis": {
+            "type": "standard",
+            "ref": "IEEE|1076-2019"
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "IEEE|1076-2019",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Reference language definition if VHDL is chosen for RTL modeling."
+          },
+          {
+            "ref": "IEEE|1800-2023",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Reference language definition if SystemVerilog is chosen."
+          }
+        ],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Language and tools",
+          "question": "Is a specific HDL or tool chain expected?",
+          "status": "resolved_by_principle",
+          "principle": "P3",
+          "resolution": "None is mandated; language and tools are determined by the assessment context."
+        },
+        {
+          "id": "u2",
+          "topic": "Evidence of the model",
+          "question": "Does \"model\" require demonstrated simulation?",
+          "status": "resolved_by_principle",
+          "principle": "P3",
+          "resolution": "Simulation evidence is not required by the CLO wording; it is required only if the assessment context says so."
+        }
+      ],
+      "academic_review": {
+        "status": "provisionally_approved",
+        "basis": "Provisional approval by the academic reviewer, subject to the interpretation principles in the library header",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE322-CLO-2.1",
+      "course": {
+        "course_code": "EE 322",
+        "course_id": 18
+      },
+      "clo": {
+        "clo_number": 2.1,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 322].clos[clo_number=2.1]"
+      },
+      "source": {
+        "clo_text_snapshot": "Design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "02ac0505260faede8be75db650140b1f9951d3b3400293ab79cc7d1f74d70a34"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "642b54f98898e3c1be9737a741e67fcf5ded420235ad824ba6cfd3b54ebd1c74"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Design",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "arithmetic, logic, and timing components",
+            "start": 7,
+            "end": 47
+          },
+          {
+            "id": "o2",
+            "role": "illustrative_item",
+            "text": "ALUs",
+            "start": 56,
+            "end": 60
+          },
+          {
+            "id": "o3",
+            "role": "illustrative_item",
+            "text": "registers",
+            "start": 62,
+            "end": 71
+          },
+          {
+            "id": "o4",
+            "role": "illustrative_item",
+            "text": "counters",
+            "start": 73,
+            "end": 81
+          },
+          {
+            "id": "o5",
+            "role": "illustrative_item",
+            "text": "clock/timing circuits",
+            "start": 87,
+            "end": 108
+          }
+        ],
+        "aspects": [],
+        "enumerations": [
+          {
+            "id": "e1",
+            "marker": "such as",
+            "item_ids": [
+              "o2",
+              "o3",
+              "o4",
+              "o5"
+            ],
+            "parent_object_id": "o1",
+            "marker_span": {
+              "text": "such as",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ],
+        "stated_contexts": [],
+        "stated_conditions": [],
+        "not_stated": [
+          "No design specification, performance target or constraint is stated.",
+          "No design medium (schematic, HDL, FPGA, discrete logic) or tool is stated.",
+          "No timing parameters (frequency, setup/hold, skew) are stated.",
+          "\"such as\" marks the listed components as examples, not as a closed list."
+        ]
+      },
+      "interpretation": {
+        "status": "provisionally_approved",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Create (revised Bloom): \"Design\" asks the student to produce a new component design.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "high"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can produce a design of an arithmetic, logic or timing component that meets a functional (and, for timing components, timing) requirement supplied by the task.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "Physical or HDL implementation is not assumed to be mandatory; the design medium and depth are set by the assessment context. A specification is not stated in the CLO and would be supplied by the task.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "design",
+              "matched_cues": [
+                "design"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 5,
+            "basis": "title: Design and Implementation of Combinational Circuits",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 6,
+            "basis": "title: Design and Implementation of Sequential Circuits",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "component",
+          "text": "An n-bit adder/ALU slice, a register with load/enable, or a modulo-N counter.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 5
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "component",
+          "text": "A clock divider or timing generator for a given clock frequency.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 6
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "Floating-point representation as an optional advanced arithmetic context.",
+          "basis": {
+            "type": "standard",
+            "ref": "IEEE|754-2019"
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "IEEE|754-2019",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Optional arithmetic-representation context for ALU design (library priority is advanced)."
+          },
+          {
+            "ref": "IEEE|1076-2019",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Reference if the design is captured in VHDL."
+          }
+        ],
+        "design_context": {
+          "library": "data/ee-design-context.json",
+          "optional": true,
+          "course_code": "EE 322",
+          "factors": [
+            "Welfare"
+          ],
+          "stakeholders": [
+            "Firmware developers"
+          ],
+          "why": "The EE 322 factor on timing bounds and recovery behavior can contextualize timing components; the stakeholder states the timing assumptions firmware depends on."
+        },
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Design depth",
+          "question": "Is a design on paper sufficient, or must it be implemented and tested?",
+          "status": "resolved_by_principle",
+          "principle": "P4",
+          "resolution": "Implementation is not assumed to be mandatory; the assessment context decides."
+        },
+        {
+          "id": "u2",
+          "topic": "Medium",
+          "question": "Is HDL/FPGA implied?",
+          "status": "resolved_by_principle",
+          "principle": "P4",
+          "resolution": "No HDL or physical implementation is assumed for this CLO."
+        }
+      ],
+      "academic_review": {
+        "status": "provisionally_approved",
+        "basis": "Provisional approval by the academic reviewer, subject to the interpretation principles in the library header",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE322-CLO-2.2",
+      "course": {
+        "course_code": "EE 322",
+        "course_id": 18
+      },
+      "clo": {
+        "clo_number": 2.2,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 322].clos[clo_number=2.2]"
+      },
+      "source": {
+        "clo_text_snapshot": "Design control units and sequential systems using finite state machines for system control applications.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "f17508dcad16052ec5f39724cb665078f71f68a0b3a50bb626680cf47bb03876"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "642b54f98898e3c1be9737a741e67fcf5ded420235ad824ba6cfd3b54ebd1c74"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Design",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "control units",
+            "start": 7,
+            "end": 20
+          },
+          {
+            "id": "o2",
+            "role": "object",
+            "text": "sequential systems",
+            "start": 25,
+            "end": 43
+          }
+        ],
+        "aspects": [],
+        "enumerations": [],
+        "stated_contexts": [
+          {
+            "id": "t1",
+            "kind": "method",
+            "text": "finite state machines",
+            "start": 50,
+            "end": 71
+          },
+          {
+            "id": "t2",
+            "kind": "application",
+            "text": "system control applications",
+            "start": 76,
+            "end": 103
+          }
+        ],
+        "stated_conditions": [],
+        "not_stated": [
+          "FSM style (Moore or Mealy), state encoding and implementation medium are not stated.",
+          "The control application is not specified.",
+          "Whether \"using finite state machines\" applies to both control units and sequential systems is not stated by the grammar."
+        ]
+      },
+      "interpretation": {
+        "status": "provisionally_approved",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Create (revised Bloom): \"Design\" asks for a new design.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "high"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can derive finite-state-machine behaviour (states, transitions, outputs) for a control or sequential requirement and turn it into a control unit or sequential system.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "o2",
+              "t1",
+              "t2"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "Finite state machines are the stated design approach. FPGA or other physical implementation is not assumed; the application context is \"system control\", which a processor control unit and other control problems both fit.",
+            "basis_explicit_ids": [
+              "t1",
+              "t2",
+              "o1"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "design",
+              "matched_cues": [
+                "design"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 6,
+            "basis": "title: Design and Implementation of Sequential Circuits",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "A processor control unit sequencing datapath operations.",
+          "basis": {
+            "type": "course_topic",
+            "ref": 8
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "A small controller such as a traffic-light, vending or handshake controller.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "A controller with a defined safe state on fault or reset, as in the EE 322 safety factor of the design-context library.",
+          "basis": {
+            "type": "design_context",
+            "ref": "EE 322|Safety"
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "IEEE|1076-2019",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Reference if the FSM is described in VHDL."
+          }
+        ],
+        "design_context": {
+          "library": "data/ee-design-context.json",
+          "optional": true,
+          "course_code": "EE 322",
+          "factors": [
+            "Safety"
+          ],
+          "stakeholders": [
+            "Embedded-system users"
+          ],
+          "why": "The EE 322 safety factor (safe output and reset behavior) and stakeholder fit a control-application context."
+        },
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Grammar",
+          "question": "Does \"using finite state machines\" qualify only \"sequential systems\" or both \"control units\" and \"sequential systems\"?",
+          "status": "open"
+        },
+        {
+          "id": "u2",
+          "topic": "Implementation",
+          "question": "Is the FSM design expected to be implemented (HDL/FPGA)?",
+          "status": "resolved_by_principle",
+          "principle": "P5",
+          "resolution": "FSMs are the stated design approach; FPGA implementation is not assumed and is determined by the assessment context."
+        }
+      ],
+      "academic_review": {
+        "status": "provisionally_approved",
+        "basis": "Provisional approval by the academic reviewer, subject to the interpretation principles in the library header",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE322-CLO-3.1",
+      "course": {
+        "course_code": "EE 322",
+        "course_id": 18
+      },
+      "clo": {
+        "clo_number": 3.1,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 322].clos[clo_number=3.1]"
+      },
+      "source": {
+        "clo_text_snapshot": "Implement and verify an integrated digital system combining datapath and control components on FPGA hardware.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "990e8937c304377a28d63bcdf9d96ff18ff1c90d6538aee0754af3167d4c94bf"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "18633c1f07cab68b7da3b6655744dc546f80e2d1399264c2fcc645f2d23b2ac6"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Implement",
+            "start": 0,
+            "end": 9
+          },
+          {
+            "id": "v2",
+            "text": "verify",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "integrated digital system",
+            "start": 24,
+            "end": 49
+          },
+          {
+            "id": "o2",
+            "role": "component_of_object",
+            "text": "datapath",
+            "start": 60,
+            "end": 68
+          },
+          {
+            "id": "o3",
+            "role": "component_of_object",
+            "text": "control components",
+            "start": 73,
+            "end": 91
+          }
+        ],
+        "aspects": [],
+        "enumerations": [
+          {
+            "id": "e1",
+            "marker": "combining",
+            "item_ids": [
+              "o2",
+              "o3"
+            ],
+            "parent_object_id": "o1",
+            "marker_span": {
+              "text": "combining",
+              "start": 50,
+              "end": 59
+            }
+          }
+        ],
+        "stated_contexts": [
+          {
+            "id": "t1",
+            "kind": "platform",
+            "text": "FPGA hardware",
+            "start": 95,
+            "end": 108
+          }
+        ],
+        "stated_conditions": [
+          {
+            "id": "c1",
+            "kind": "composition_requirement",
+            "text": "combining datapath and control components",
+            "start": 50,
+            "end": 91
+          }
+        ],
+        "not_stated": [
+          "No FPGA device, board or vendor tool is named.",
+          "The function or size of the digital system is not stated.",
+          "The verification method and acceptance criteria are not stated.",
+          "No HDL is named in this CLO."
+        ]
+      },
+      "interpretation": {
+        "status": "provisionally_approved",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Create/Apply (implement) and Evaluate (verify) (revised Bloom): two verbs, so two demands.",
+            "basis_explicit_ids": [
+              "v1",
+              "v2"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can implement an integrated digital system that combines datapath and control components on FPGA hardware, and can provide evidence that it meets stated requirements.",
+            "basis_explicit_ids": [
+              "v1",
+              "v2",
+              "o1",
+              "c1",
+              "t1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "Verification means evidence of meeting stated requirements; the exact procedure (for example simulation, on-board test, or both) is determined by the assessment context. \"on FPGA hardware\" and the combination of datapath and control are stated in the CLO.",
+            "basis_explicit_ids": [
+              "v2",
+              "t1",
+              "c1"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "analysis",
+              "matched_cues": [
+                "verify"
+              ]
+            },
+            {
+              "family_id": "design",
+              "matched_cues": [
+                "implement",
+                "integrat"
+              ]
+            },
+            {
+              "family_id": "experimentation",
+              "matched_cues": [
+                "hardware",
+                "fpga"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 3,
+            "basis": "title: Programmable Logic Devices",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 4,
+            "basis": "title: Hardware Description and Simulation Tools",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 5,
+            "basis": "title: Design and Implementation of Combinational Circuits",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 6,
+            "basis": "title: Design and Implementation of Sequential Circuits",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "A small processor subset or a datapath-plus-controller algorithm (e.g. iterative arithmetic) implemented on a course FPGA board.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "One possible verification procedure: simulation followed by on-board observation of outputs against the stated requirements (others are equally valid).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 4
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "Testability and debug access (boundary scan / core test) as an optional verification context.",
+          "basis": {
+            "type": "standard",
+            "ref": "IEEE|1500-2022"
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "IEEE|1500-2022",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Optional resource. Library teaching use: embedded-core testability as part of digital-system implementation; may contextualize \"verify\"."
+          },
+          {
+            "ref": "IEEE|1149.7-2022",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Library teaching use: boundary-scan ideas for hardware debug; advanced optional context."
+          },
+          {
+            "ref": "IEEE|1076-2019",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Reference if the system is described in VHDL."
+          }
+        ],
+        "design_context": {
+          "library": "data/ee-design-context.json",
+          "optional": true,
+          "course_code": "EE 322",
+          "factors": [
+            "Safety",
+            "Economic"
+          ],
+          "stakeholders": [
+            "System integrators",
+            "Maintenance engineers"
+          ],
+          "why": "EE 322 factors on hang/reset behavior and diagnostic access, and the stakeholders who integrate and maintain a delivered system."
+        },
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Verification",
+          "question": "What counts as \"verify\"?",
+          "status": "resolved_by_principle",
+          "principle": "P6",
+          "resolution": "Evidence of meeting stated requirements; the exact procedure is determined by the assessment context."
+        },
+        {
+          "id": "u2",
+          "topic": "System scope",
+          "question": "Is any integrated datapath-plus-control system acceptable, or a microprocessor-type system specifically?",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "provisionally_approved",
+        "basis": "Provisional approval by the academic reviewer, subject to the interpretation principles in the library header",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    }
+  ]
+}

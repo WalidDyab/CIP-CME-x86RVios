@@ -1,0 +1,1179 @@
+{
+  "schema_version": "1.0",
+  "description": "Curated technical assessment components for the approved EE 322 CLOs. Core steps follow the wording of each CLO and leave everything the CLO does not state to instructor placeholders; illustrative lenses and examples are optional and never compulsory. Reusable skeleton steps carry the evidence that the QAC-derived rules require. Authored CIP guidance, not official QAC content.",
+  "authority": {
+    "clo_semantic_profiles": "data/ee-clo-semantic-profiles.json",
+    "evidence_rules": "data/ee-assessment-design-rules.json",
+    "status": "proposed for academic review"
+  },
+  "syntax": {
+    "{artifact}": "lens substitution",
+    "{eg:key}": "optional \"(for example <lens>)\" clause",
+    "{n}": "part index",
+    "[[ID: description]]": "instructor placeholder"
+  },
+  "lens_keys": [
+    "artifact",
+    "problem_kind",
+    "variables_kind",
+    "issues_kind",
+    "interaction_kind",
+    "model_kind",
+    "method_kind",
+    "requirements_kind",
+    "alternatives_kind",
+    "principles_kind",
+    "analysis_kind",
+    "evaluation_basis",
+    "risk_kind",
+    "iteration_trigger",
+    "constraint_kind",
+    "standards_kind",
+    "representations_kind",
+    "ethics_kind",
+    "impact_kind"
+  ],
+  "task_groups": [
+    {
+      "id": "recognize",
+      "title": "Identify the memory topics",
+      "order": 1
+    },
+    {
+      "id": "define",
+      "title": "Define the problem and requirements",
+      "order": 2
+    },
+    {
+      "id": "explain",
+      "title": "Explain the processor components",
+      "order": 3
+    },
+    {
+      "id": "model",
+      "title": "Formulate the model",
+      "order": 4
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "order": 5
+    },
+    {
+      "id": "build",
+      "title": "Build the RTL model",
+      "order": 6
+    },
+    {
+      "id": "implement",
+      "title": "Implement the system",
+      "order": 7
+    },
+    {
+      "id": "analyse",
+      "title": "Alternatives, principles and analysis",
+      "order": 8
+    },
+    {
+      "id": "verify",
+      "title": "Verify and evaluate",
+      "order": 9
+    },
+    {
+      "id": "reflect",
+      "title": "Risks, trade-offs and improvement",
+      "order": 10
+    },
+    {
+      "id": "context",
+      "title": "Design context: factors, constraints and standards",
+      "order": 11
+    },
+    {
+      "id": "communicate",
+      "title": "Communicate the work",
+      "order": 12
+    },
+    {
+      "id": "responsibility",
+      "title": "Professional responsibility and impact",
+      "order": 13
+    },
+    {
+      "id": "solve",
+      "title": "Solve the problem",
+      "order": 14
+    }
+  ],
+  "lens_labels": {
+    "variables_kind": "Interacting variables",
+    "issues_kind": "Technical issues",
+    "interaction_kind": "Interactions",
+    "model_kind": "Model basis",
+    "method_kind": "Solution method",
+    "requirements_kind": "Requirements",
+    "alternatives_kind": "Alternatives",
+    "principles_kind": "Principles",
+    "analysis_kind": "Analysis focus",
+    "evaluation_basis": "Evaluation basis",
+    "risk_kind": "Risks",
+    "iteration_trigger": "Reasons for design change",
+    "constraint_kind": "Constraints",
+    "standards_kind": "Standards",
+    "representations_kind": "Representations",
+    "ethics_kind": "Ethical considerations",
+    "impact_kind": "Impacts",
+    "problem_kind": "Problem focus"
+  },
+  "step_families": [
+    {
+      "step_id": "an1",
+      "order": 20,
+      "covers": [
+        "PI11.C1.a"
+      ],
+      "exam_ok": true,
+      "text": "For the problem defined by the scenario above, identify the key requirements, the interacting variables{eg:variables_kind} and the technical issues{eg:issues_kind} that it involves.",
+      "artifact": "problem identification",
+      "task_group": "define"
+    },
+    {
+      "step_id": "an2",
+      "order": 21,
+      "covers": [
+        "PI11.C1.b"
+      ],
+      "exam_ok": true,
+      "text": "Explain why these items matter and how the important variables interact{eg:interaction_kind}.",
+      "artifact": "explanation of significance and interactions",
+      "task_group": "define"
+    },
+    {
+      "step_id": "an3",
+      "order": 26,
+      "covers": [
+        "PI12.C1.a"
+      ],
+      "exam_ok": true,
+      "text": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use{eg:model_kind}.",
+      "artifact": "model formulation",
+      "task_group": "model"
+    },
+    {
+      "step_id": "an4",
+      "order": 27,
+      "covers": [
+        "PI12.C1.b"
+      ],
+      "optional": true,
+      "text": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+      "artifact": "justification of modelling choices",
+      "task_group": "model"
+    },
+    {
+      "step_id": "an5",
+      "order": 40,
+      "covers": [
+        "PI13.C1.a"
+      ],
+      "exam_ok": true,
+      "text": "Solve the problem with your model: name the engineering, science and mathematics principles and the method that you apply{eg:method_kind}, and show the working.",
+      "artifact": "worked solution",
+      "task_group": "solve"
+    },
+    {
+      "step_id": "an6",
+      "order": 41,
+      "covers": [
+        "PI13.C1.b"
+      ],
+      "optional": true,
+      "text": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+      "artifact": "interpretation of the solution",
+      "task_group": "solve"
+    },
+    {
+      "step_id": "ds1",
+      "order": 20,
+      "covers": [
+        "PI21.C1.1"
+      ],
+      "text": "Define the need that {artifact} must satisfy, the requirements{eg:requirements_kind}, and the stakeholders or other parts of the system that depend on it.",
+      "absorbs": {
+        "an1": "Define the need that {artifact} must satisfy, the requirements{eg:requirements_kind}, the interacting variables and the technical issues it involves, and the stakeholders or other parts of the system that depend on it."
+      },
+      "artifact": "problem and requirements definition",
+      "task_group": "define"
+    },
+    {
+      "step_id": "ds2",
+      "order": 35,
+      "covers": [
+        "PI21.C2.2"
+      ],
+      "text": "Present the design of {artifact} and show how its parts address the requirements.",
+      "artifact": "design description",
+      "task_group": "design"
+    },
+    {
+      "step_id": "ds3",
+      "order": 50,
+      "covers": [
+        "PI21.C3.3"
+      ],
+      "text": "Describe the alternatives that you considered{eg:alternatives_kind}, compare them, and justify your selection.",
+      "artifact": "alternatives and justification",
+      "task_group": "analyse"
+    },
+    {
+      "step_id": "ds4",
+      "order": 52,
+      "covers": [
+        "PI21.C4.4"
+      ],
+      "text": "Identify the engineering, science and mathematics principles that you applied{eg:principles_kind} and show where their results support a design decision.",
+      "absorbs": {
+        "an5": "Identify the engineering, science and mathematics principles and the method that you applied{eg:principles_kind}, show the working, and show where the results support a design decision."
+      },
+      "artifact": "principles, working and links to decisions",
+      "task_group": "analyse"
+    },
+    {
+      "step_id": "ds5",
+      "order": 55,
+      "covers": [
+        "PI21.C5.5"
+      ],
+      "text": "Analyse {artifact} and show how its main elements work together{eg:analysis_kind}.",
+      "absorbs": {
+        "an2": "Analyse {artifact} and show how its main elements work together{eg:analysis_kind}; explain why the important variables matter and how they interact."
+      },
+      "artifact": "analysis and integration",
+      "task_group": "analyse"
+    },
+    {
+      "step_id": "ds6",
+      "order": 60,
+      "covers": [
+        "PI21.C6.6"
+      ],
+      "text": "Evaluate {artifact} against each requirement that you stated{eg:evaluation_basis}, reporting the results and any limitation or unmet requirement.",
+      "artifact": "requirement-by-requirement evaluation",
+      "task_group": "verify"
+    },
+    {
+      "step_id": "ds7",
+      "order": 65,
+      "covers": [
+        "PI21.C7.7"
+      ],
+      "text": "Identify the relevant risks{eg:risk_kind} and explain the important trade-offs and how they influenced your decisions.",
+      "artifact": "risks and trade-offs",
+      "task_group": "reflect"
+    },
+    {
+      "step_id": "ds8",
+      "order": 70,
+      "covers": [
+        "PI21.C8.8"
+      ],
+      "text": "Describe a change that you made to {artifact} as a result of evaluation, testing or feedback{eg:iteration_trigger}, and justify it.",
+      "artifact": "design iteration record",
+      "task_group": "reflect"
+    },
+    {
+      "step_id": "pf1",
+      "order": 75,
+      "covers": [
+        "PI22.C1.a",
+        "PI22.C1.b"
+      ],
+      "text": "Identify which design factors (public health, safety, welfare, global, cultural, social, environmental, economic) are relevant to {artifact}, and explain how they influenced your design decisions.",
+      "artifact": "design-factor analysis",
+      "task_group": "context"
+    },
+    {
+      "step_id": "cs1",
+      "order": 76,
+      "covers": [
+        "PI23.C1.a",
+        "PI23.C1.b"
+      ],
+      "text": "Identify the realistic constraints on {artifact}{eg:constraint_kind}, quantify them where appropriate, and justify how each affected your decisions or trade-offs.",
+      "artifact": "constraints analysis",
+      "task_group": "context"
+    },
+    {
+      "step_id": "st1",
+      "order": 77,
+      "covers": [
+        "PI24.C1.a",
+        "PI24.C1.b"
+      ],
+      "text": "Identify the standards or codes relevant to {artifact}{eg:standards_kind} and show how they guided your design decisions or parameters.",
+      "artifact": "standards and codes application",
+      "task_group": "context"
+    },
+    {
+      "step_id": "cm1",
+      "order": 80,
+      "covers": [
+        "PI31.C1.a",
+        "PI31.C1.b"
+      ],
+      "text": "In your [[COMMUNICATION_PRODUCT: report, presentation, poster or other]], include the essential engineering information with appropriate technical content, explain the key concepts and results, and support your conclusions with evidence.",
+      "artifact": "communication product",
+      "task_group": "communicate"
+    },
+    {
+      "step_id": "cm2",
+      "order": 81,
+      "covers": [
+        "PI32.C1.a",
+        "PI32.C1.b"
+      ],
+      "text": "Use suitable engineering representations{eg:representations_kind}; make each readable (labels, units and captions where needed) and explain what it shows.",
+      "artifact": "engineering representations",
+      "task_group": "communicate"
+    },
+    {
+      "step_id": "cm3",
+      "order": 82,
+      "covers": [
+        "PI33.C1.a",
+        "PI33.C1.b"
+      ],
+      "text": "State your intended audience, adapt the terminology and technical depth to it, and explain the concepts that are unfamiliar to that audience.",
+      "artifact": "audience-adapted explanation",
+      "task_group": "communicate"
+    },
+    {
+      "step_id": "et1",
+      "order": 85,
+      "covers": [
+        "PI41.C1.a",
+        "PI41.C1.b"
+      ],
+      "exam_ok": true,
+      "text": "Identify the ethical and professional responsibilities that apply to {artifact} and its use{eg:ethics_kind}, and explain how they relate to engineering decisions, actions or consequences.",
+      "artifact": "ethical and professional responsibilities analysis",
+      "task_group": "responsibility"
+    },
+    {
+      "step_id": "et2",
+      "order": 86,
+      "covers": [
+        "PI42.C1.a",
+        "PI42.C1.b"
+      ],
+      "exam_ok": true,
+      "text": "Identify the applicable global, societal, economic and environmental impacts of {artifact}{eg:impact_kind}, and use them to justify an engineering judgment or recommendation.",
+      "artifact": "impact analysis and judgment",
+      "task_group": "responsibility"
+    }
+  ],
+  "components": [
+    {
+      "component_id": "TC-EE322-1.1",
+      "course_code": "EE 322",
+      "clo_number": 1.1,
+      "profile_id": "EE322-CLO-1.1",
+      "clo_text_fingerprint": "6aa3c571cd21238caccb38324b23f1ca887ad80ec69373340045ca5f76289201",
+      "requirement_level": "clo_core",
+      "short_title": "processor component organization and operation",
+      "technical_action": "explain",
+      "capability_class": "explanation",
+      "derived_from": {
+        "clo_verbs": [
+          "Explain"
+        ],
+        "clo_objects": [
+          "microprocessor components"
+        ],
+        "stated_contexts": []
+      },
+      "compatible_method_families": [
+        "design_project",
+        "written_report",
+        "homework",
+        "exam_item"
+      ],
+      "subject_ref": "the assessed processor components",
+      "integrated_ref": "the processor components of the system in the scenario",
+      "scenario_slots": [
+        {
+          "label": "Reference processor",
+          "id": "PROCESSOR",
+          "description": "the processor or processor subset used as the reference"
+        },
+        {
+          "label": "Components assessed",
+          "id": "COMPONENTS",
+          "description": "the processor components assessed, chosen from those the CLO lists (datapath, control unit, registers, ALU, buses); none is compulsory",
+          "subject": true
+        },
+        {
+          "label": "Operation to explain",
+          "id": "OPERATION_FOCUS",
+          "description": "the operation to be explained; the CLO does not define \"operation\""
+        },
+        {
+          "label": "Problem",
+          "id": "PROBLEM",
+          "description": "a complex engineering problem concerning the interaction of the assessed components"
+        }
+      ],
+      "expected_artifacts": [
+        "annotated block diagram of the assessed processor components",
+        "written explanation of their organization and operation"
+      ],
+      "core_steps": [
+        {
+          "step_id": "c1",
+          "order": 30,
+          "covers": [
+            "PI31.C1.a",
+            "PI32.C1.a",
+            "PI32.C1.b"
+          ],
+          "exam_ok": true,
+          "text": "Explain the functional organization of {subject_ref}: the role of each component and how the components are connected. Support your explanation with an annotated block diagram and say what the diagram shows.",
+          "artifact": "annotated block diagram and explanation of organization",
+          "requirement_level": "clo_core",
+          "task_group": "explain"
+        },
+        {
+          "step_id": "c2",
+          "order": 32,
+          "covers": [
+            "PI31.C1.b"
+          ],
+          "exam_ok": true,
+          "text": "Explain the operation of {subject_ref} working together: describe how the components cooperate to carry out the operation named in the scenario, and justify your explanation from the control and data behaviour involved.",
+          "artifact": "explanation of operation",
+          "requirement_level": "clo_core",
+          "task_group": "explain"
+        }
+      ],
+      "lenses": {
+        "note": "Illustrative only: used inside \"(for example ...)\" clauses, never compulsory; pending academic review.",
+        "values": {
+          "artifact": "the explained processor components",
+          "problem_kind": "the interaction of the assessed processor components",
+          "variables_kind": "data paths, register contents, control signals and bus transfers",
+          "issues_kind": "conflicts for shared resources or the sequencing of control signals",
+          "interaction_kind": "how control signals determine data movement through the datapath",
+          "model_kind": "a block-level model of data flow and control sequencing",
+          "method_kind": "step-by-step tracing of the model",
+          "representations_kind": "block diagrams, register-transfer tables or control-signal tables",
+          "ethics_kind": "",
+          "impact_kind": ""
+        }
+      },
+      "pi_tensions": [
+        {
+          "pis": [
+            "PI11",
+            "PI12",
+            "PI13"
+          ],
+          "note": "The CLO verb \"Explain\" asks for understanding of component organization and operation. Identifying a complex problem, formulating a model and solving it (PI11-PI13) is not what the verb itself asks; the problem-based questions give the explanation a problem context. Review whether the approved mapping is intended to be this broad."
+        }
+      ],
+      "profile_example_ids": [
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "review_status": "proposed_for_academic_review"
+    },
+    {
+      "component_id": "TC-EE322-1.2",
+      "course_code": "EE 322",
+      "clo_number": 1.2,
+      "profile_id": "EE322-CLO-1.2",
+      "clo_text_fingerprint": "b1d10be4808f24f6a48bdc89290e0355cc4bd5c19e79e7d0686fdadf8879460b",
+      "requirement_level": "clo_core",
+      "short_title": "memory technologies and organization",
+      "technical_action": "recognize",
+      "capability_class": "recognition",
+      "derived_from": {
+        "clo_verbs": [
+          "Recognize"
+        ],
+        "clo_objects": [
+          "memory technologies",
+          "cache memories",
+          "addressing modes",
+          "memory mapping",
+          "composing memories"
+        ],
+        "stated_contexts": []
+      },
+      "compatible_method_families": [
+        "homework",
+        "exam_item",
+        "simulation_assignment",
+        "written_report"
+      ],
+      "subject_ref": "the memory situation described",
+      "integrated_ref": "the memory situation described",
+      "scenario_slots": [
+        {
+          "label": "Situation",
+          "id": "MEMORY_CONTEXT",
+          "description": "a memory-system situation in which the topics occur",
+          "subject": true
+        },
+        {
+          "label": "Topics assessed",
+          "id": "SCOPE",
+          "description": "which of memory technologies, cache memories, addressing modes, memory mapping and composing memories are assessed; the CLO names all five and makes none compulsory"
+        },
+        {
+          "label": "Problem",
+          "id": "PROBLEM",
+          "description": "a complex engineering problem concerning the memory situation"
+        }
+      ],
+      "expected_artifacts": [
+        "identification of the assessed memory topics (table or short answers)"
+      ],
+      "core_steps": [
+        {
+          "step_id": "c1",
+          "order": 30,
+          "covers": [],
+          "exam_ok": true,
+          "text": "For the situation in the scenario and each assessed topic, identify the technology, mode, mapping or arrangement that is shown or described, and state what distinguishes it from the alternatives.",
+          "artifact": "identification of memory topics",
+          "requirement_level": "clo_core",
+          "task_group": "recognize"
+        }
+      ],
+      "lenses": {
+        "note": "Illustrative only: used inside \"(for example ...)\" clauses, never compulsory; pending academic review.",
+        "values": {
+          "artifact": "the memory arrangement considered",
+          "problem_kind": "a memory-system situation involving the topics the CLO names",
+          "variables_kind": "capacity, access time, address ranges and word width",
+          "issues_kind": "address decoding, mapping conflicts or an access-time mismatch",
+          "interaction_kind": "how the address determines which device and location respond",
+          "model_kind": "the relationship between addresses and the locations or devices they select",
+          "method_kind": "address-range reasoning",
+          "representations_kind": "memory maps and address-decoding tables",
+          "ethics_kind": "",
+          "impact_kind": ""
+        }
+      },
+      "pi_tensions": [
+        {
+          "pis": [
+            "PI11",
+            "PI12",
+            "PI13"
+          ],
+          "note": "The CLO verb \"Recognize\" is a recognition-level demand. Formulating a model and solving a complex problem (PI12, PI13) go beyond it. The problem-based questions are optional-scale evidence for those PIs, not part of the CLO itself; review whether the approved mapping is intended."
+        }
+      ],
+      "profile_example_ids": [
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "review_status": "proposed_for_academic_review"
+    },
+    {
+      "component_id": "TC-EE322-1.3",
+      "course_code": "EE 322",
+      "clo_number": 1.3,
+      "profile_id": "EE322-CLO-1.3",
+      "clo_text_fingerprint": "c7a35f333e08c35f3f57c801ce33aff6a3d9a8b328f281739fd891f803df25b0",
+      "requirement_level": "clo_core",
+      "short_title": "RTL modelling of a digital component",
+      "technical_action": "model",
+      "capability_class": "modelling",
+      "derived_from": {
+        "clo_verbs": [
+          "Model"
+        ],
+        "clo_objects": [
+          "digital components of microprocessor-based systems"
+        ],
+        "stated_contexts": [
+          "HDL",
+          "RTL level"
+        ]
+      },
+      "compatible_method_families": [
+        "design_project",
+        "written_report",
+        "homework",
+        "lab_report",
+        "simulation_assignment",
+        "exam_item"
+      ],
+      "subject_ref": "the component in the scenario",
+      "integrated_ref": "the digital components of the system in the scenario",
+      "scenario_slots": [
+        {
+          "label": "Component to model",
+          "id": "COMPONENT",
+          "description": "the digital component to be modelled, from the digital components of microprocessor-based systems the CLO refers to",
+          "subject": true
+        },
+        {
+          "label": "Specification",
+          "id": "SPEC",
+          "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet"
+        },
+        {
+          "label": "Language and tools",
+          "id": "HDL_CHOICE",
+          "description": "which HDL and tools; the CLO names none"
+        }
+      ],
+      "expected_artifacts": [
+        "HDL source of the RTL description",
+        "statement of the modelling assumptions, parameters and governing relationships"
+      ],
+      "core_steps": [
+        {
+          "step_id": "c1",
+          "order": 30,
+          "covers": [
+            "PI12.C1.a",
+            "PI21.C2.2"
+          ],
+          "exam_ok": true,
+          "text": "Model {subject_ref} using HDL at the RTL level. State the assumptions, parameters and governing relationships on which your description rests{eg:model_kind}, and submit the HDL source.",
+          "artifact": "RTL model and statement of its basis",
+          "requirement_level": "clo_core",
+          "task_group": "build"
+        },
+        {
+          "step_id": "c2",
+          "order": 45,
+          "covers": [
+            "PI13.C1.a",
+            "PI21.C6.6"
+          ],
+          "text": "Show that your RTL description produces the behaviour required by the specification, using [[EVIDENCE_METHOD_{n}: reasoned trace, test cases, simulation or another method; the CLO does not mandate one]]. Name the principles and method that you apply, show the working, and say what the outcome shows.",
+          "artifact": "evidence that the model meets the specification",
+          "requirement_level": "clo_core",
+          "task_group": "verify"
+        }
+      ],
+      "lenses": {
+        "note": "Illustrative only: used inside \"(for example ...)\" clauses, never compulsory; pending academic review.",
+        "values": {
+          "artifact": "the RTL model",
+          "problem_kind": "the behaviour that the RTL description must reproduce",
+          "variables_kind": "inputs, outputs, register contents and control conditions",
+          "issues_kind": "clocking and reset behaviour, bit widths or concurrent register updates",
+          "interaction_kind": "how register updates and control conditions combine in each clock cycle",
+          "model_kind": "clocking, reset and bit-width assumptions and the register-transfer rules",
+          "method_kind": "tracing the description over a sequence of clock cycles, test cases or simulation",
+          "requirements_kind": "function, interface signals, bit widths and clocking",
+          "alternatives_kind": "different register-transfer organisations of the same function",
+          "principles_kind": "synchronous-design and register-transfer reasoning",
+          "analysis_kind": "how registers, transfers and control conditions interact",
+          "evaluation_basis": "the specified behaviour",
+          "risk_kind": "ambiguous behaviour or reset and timing hazards",
+          "iteration_trigger": "a mismatch found while checking the description",
+          "constraint_kind": "target device resources or clock frequency",
+          "standards_kind": "HDL language standards offered in the optional resources",
+          "representations_kind": "block diagrams, timing diagrams and HDL listings",
+          "ethics_kind": "",
+          "impact_kind": ""
+        }
+      },
+      "pi_tensions": [],
+      "profile_example_ids": [
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "review_status": "proposed_for_academic_review"
+    },
+    {
+      "component_id": "TC-EE322-2.1",
+      "course_code": "EE 322",
+      "clo_number": 2.1,
+      "profile_id": "EE322-CLO-2.1",
+      "clo_text_fingerprint": "02ac0505260faede8be75db650140b1f9951d3b3400293ab79cc7d1f74d70a34",
+      "requirement_level": "clo_core",
+      "short_title": "design of arithmetic, logic and timing components",
+      "technical_action": "design",
+      "capability_class": "design",
+      "derived_from": {
+        "clo_verbs": [
+          "Design"
+        ],
+        "clo_objects": [
+          "arithmetic, logic, and timing components"
+        ],
+        "stated_contexts": []
+      },
+      "compatible_method_families": [
+        "design_project",
+        "written_report",
+        "homework",
+        "lab_report",
+        "exam_item"
+      ],
+      "subject_ref": "the component in the scenario",
+      "integrated_ref": "the arithmetic, logic and timing components of the system in the scenario",
+      "scenario_slots": [
+        {
+          "label": "Component to design",
+          "id": "COMPONENT",
+          "description": "an arithmetic, logic or timing component within the CLO's scope",
+          "subject": true
+        },
+        {
+          "label": "Specification",
+          "id": "SPEC",
+          "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet"
+        }
+      ],
+      "expected_artifacts": [
+        "design of the arithmetic, logic or timing component in the chosen form",
+        "statement of the requirements it was designed against"
+      ],
+      "core_steps": [
+        {
+          "step_id": "c1",
+          "order": 30,
+          "covers": [
+            "PI21.C2.2"
+          ],
+          "text": "Design {subject_ref} to meet the specification. Present the design in [[DESIGN_FORM_{n}: schematic, logic diagram, HDL or another form; the CLO does not fix one]] and show how its parts achieve the required behaviour.",
+          "artifact": "component design",
+          "requirement_level": "clo_core",
+          "task_group": "design"
+        }
+      ],
+      "lenses": {
+        "note": "Illustrative only: used inside \"(for example ...)\" clauses, never compulsory; pending academic review.",
+        "values": {
+          "artifact": "the component design",
+          "problem_kind": "the function and timing the component must provide",
+          "variables_kind": "operand width, delays and clock period",
+          "issues_kind": "worst-case delay, overflow or glitches",
+          "interaction_kind": "how delays in sub-blocks combine along a path",
+          "model_kind": "a logic or timing model of the component",
+          "method_kind": "Boolean reasoning or delay-path analysis",
+          "requirements_kind": "function, operand width, speed or timing, and resource use",
+          "alternatives_kind": "alternative circuit structures, such as different adder or counter organisations",
+          "principles_kind": "Boolean algebra, number representation, propagation-delay and clock-period reasoning",
+          "analysis_kind": "delay paths and the interaction of sub-blocks",
+          "evaluation_basis": "functional correctness and the timing requirement",
+          "risk_kind": "worst-case delay, overflow, glitches or metastability",
+          "iteration_trigger": "a requirement found unmet during analysis",
+          "constraint_kind": "area or resources, speed, power and cost",
+          "standards_kind": "number-representation or HDL standards offered in the optional resources",
+          "representations_kind": "logic diagrams, truth or state tables and timing diagrams",
+          "ethics_kind": "",
+          "impact_kind": ""
+        }
+      },
+      "pi_tensions": [
+        {
+          "pis": [
+            "PI41",
+            "PI42"
+          ],
+          "note": "Ethical responsibility and societal/global impact (PI41, PI42) relate only loosely to designing a digital building block; technical relevance depends on a context the instructor supplies."
+        }
+      ],
+      "profile_example_ids": [
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "review_status": "proposed_for_academic_review"
+    },
+    {
+      "component_id": "TC-EE322-2.2",
+      "course_code": "EE 322",
+      "clo_number": 2.2,
+      "profile_id": "EE322-CLO-2.2",
+      "clo_text_fingerprint": "f17508dcad16052ec5f39724cb665078f71f68a0b3a50bb626680cf47bb03876",
+      "requirement_level": "clo_core",
+      "short_title": "FSM-based control design",
+      "technical_action": "design",
+      "capability_class": "design",
+      "derived_from": {
+        "clo_verbs": [
+          "Design"
+        ],
+        "clo_objects": [
+          "control units",
+          "sequential systems"
+        ],
+        "stated_contexts": [
+          "finite state machines",
+          "system control applications"
+        ]
+      },
+      "compatible_method_families": [
+        "design_project",
+        "written_report",
+        "homework",
+        "lab_report",
+        "exam_item"
+      ],
+      "subject_ref": "the controller in the scenario",
+      "integrated_ref": "the control unit of the system in the scenario",
+      "scenario_slots": [
+        {
+          "label": "Controller to design",
+          "id": "CONTROLLER",
+          "description": "the control unit or sequential system",
+          "subject": true
+        },
+        {
+          "label": "Control application",
+          "id": "APPLICATION",
+          "description": "the system control application; the CLO names none"
+        },
+        {
+          "label": "Specification",
+          "id": "SPEC",
+          "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet"
+        }
+      ],
+      "expected_artifacts": [
+        "state diagram or state table (states, transitions, outputs)",
+        "description of how the controller produces the required control behaviour"
+      ],
+      "core_steps": [
+        {
+          "step_id": "c1",
+          "order": 31,
+          "covers": [
+            "PI21.C2.2"
+          ],
+          "text": "Design {subject_ref} using a finite state machine. Present the state diagram or state table (states, transitions and outputs) and show how it produces the required control behaviour.",
+          "artifact": "finite-state-machine controller design",
+          "requirement_level": "clo_core",
+          "task_group": "design"
+        }
+      ],
+      "lenses": {
+        "note": "Illustrative only: used inside \"(for example ...)\" clauses, never compulsory; pending academic review.",
+        "values": {
+          "artifact": "the controller design",
+          "problem_kind": "the control behaviour a system requires",
+          "variables_kind": "inputs, state, outputs and timing of state changes",
+          "issues_kind": "incomplete transitions, unreachable states or behaviour on reset",
+          "interaction_kind": "how inputs and the current state determine the next state and outputs",
+          "model_kind": "a state-transition model of the required control behaviour",
+          "method_kind": "state-transition analysis or tracing input sequences",
+          "requirements_kind": "inputs, outputs, sequencing and reset or safe-state behaviour",
+          "alternatives_kind": "different state encodings or Moore and Mealy formulations",
+          "principles_kind": "state-machine reasoning and state-transition analysis",
+          "analysis_kind": "state transitions and the interaction between the controller and what it controls",
+          "evaluation_basis": "the required output sequence",
+          "risk_kind": "deadlock or unreachable states, incomplete transitions and behaviour on reset or fault",
+          "iteration_trigger": "an unspecified transition or incorrect output sequence found during checking",
+          "constraint_kind": "clock speed, resource use and safe behaviour",
+          "standards_kind": "HDL language standards offered in the optional resources",
+          "representations_kind": "state diagrams, state tables and timing diagrams",
+          "ethics_kind": "",
+          "impact_kind": ""
+        }
+      },
+      "pi_tensions": [
+        {
+          "pis": [
+            "PI41",
+            "PI42"
+          ],
+          "note": "Ethical responsibility and societal/global impact (PI41, PI42) relate to a control application only if the instructor supplies a context where control failure or misuse matters."
+        }
+      ],
+      "profile_example_ids": [
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "review_status": "proposed_for_academic_review"
+    },
+    {
+      "component_id": "TC-EE322-3.1",
+      "course_code": "EE 322",
+      "clo_number": 3.1,
+      "profile_id": "EE322-CLO-3.1",
+      "clo_text_fingerprint": "990e8937c304377a28d63bcdf9d96ff18ff1c90d6538aee0754af3167d4c94bf",
+      "requirement_level": "clo_core",
+      "short_title": "implementation and verification of an integrated digital system",
+      "technical_action": "implement and verify",
+      "capability_class": "implementation",
+      "derived_from": {
+        "clo_verbs": [
+          "Implement",
+          "verify"
+        ],
+        "clo_objects": [
+          "integrated digital system"
+        ],
+        "stated_contexts": [
+          "FPGA hardware"
+        ]
+      },
+      "compatible_method_families": [
+        "design_project",
+        "simulation_assignment",
+        "lab_report",
+        "written_report"
+      ],
+      "subject_ref": "the system in the scenario",
+      "integrated_ref": "the system in the scenario",
+      "scenario_slots": [
+        {
+          "label": "System to implement",
+          "id": "SYSTEM",
+          "description": "the integrated digital system",
+          "subject": true
+        },
+        {
+          "label": "FPGA platform",
+          "id": "PLATFORM",
+          "description": "FPGA device or board and tool flow; the CLO names none"
+        },
+        {
+          "label": "Specification",
+          "id": "SPEC",
+          "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet"
+        }
+      ],
+      "expected_artifacts": [
+        "design sources of the integrated datapath-and-control system",
+        "verification evidence and outcome"
+      ],
+      "core_steps": [
+        {
+          "step_id": "c1",
+          "order": 30,
+          "covers": [
+            "PI21.C2.2"
+          ],
+          "text": "Implement {subject_ref}, combining datapath and control components, on FPGA hardware. Submit the design sources and describe how the datapath and control components are connected.",
+          "artifact": "implemented integrated system",
+          "requirement_level": "clo_core",
+          "task_group": "implement"
+        },
+        {
+          "step_id": "c2",
+          "order": 45,
+          "covers": [
+            "PI21.C6.6"
+          ],
+          "text": "Verify {subject_ref}: provide evidence that it meets the specification using [[VERIFICATION_PROCEDURE_{n}: the verification procedure; the CLO leaves it to the assessment context]], and report the outcome, including any requirement not met.",
+          "artifact": "verification evidence",
+          "requirement_level": "clo_core",
+          "task_group": "verify"
+        }
+      ],
+      "lenses": {
+        "note": "Illustrative only: used inside \"(for example ...)\" clauses, never compulsory; pending academic review.",
+        "values": {
+          "artifact": "the integrated system",
+          "problem_kind": "the function the integrated system must perform",
+          "variables_kind": "datapath signals, control signals and clock timing",
+          "issues_kind": "datapath-control handshaking, timing or FPGA resource limits",
+          "interaction_kind": "how control signals sequence the datapath operations",
+          "model_kind": "a model of datapath-control interaction and timing",
+          "method_kind": "timing and resource reasoning",
+          "requirements_kind": "function, interfaces, timing and FPGA resource limits",
+          "alternatives_kind": "different partitioning of work between datapath and control",
+          "principles_kind": "synchronous-design, timing and FPGA resource reasoning",
+          "analysis_kind": "the datapath-control handshake and timing",
+          "evaluation_basis": "the stated requirements, as shown by the verification evidence",
+          "risk_kind": "timing failures, resource limits and difficulty observing internal signals during hardware tests",
+          "iteration_trigger": "a failure found during verification",
+          "constraint_kind": "FPGA resources, clock frequency and board limits",
+          "standards_kind": "testability and HDL standards offered in the optional resources",
+          "representations_kind": "block diagrams, timing diagrams and resource-use tables",
+          "ethics_kind": "",
+          "impact_kind": ""
+        }
+      },
+      "pi_tensions": [],
+      "profile_example_ids": [
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "review_status": "proposed_for_academic_review"
+    }
+  ],
+  "integration": {
+    "rule": "Recommendation: CLOs are suggested for one integrated part only if every pair is listed as integrated; all other CLOs are suggested as separate parts. The recommendation never constrains the instructor.",
+    "status": "optional recommendation: the instructor may keep the tasks separate or integrate them regardless",
+    "integrated_pairs": [
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.1",
+          "1.3"
+        ],
+        "justification": "CLO 1.3 models digital components of microprocessor-based systems and CLO 1.1 explains the organization and operation of microprocessor components, so one component can be both explained and modelled."
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "2.1"
+        ],
+        "justification": "A component designed under CLO 2.1 (arithmetic, logic, timing) can be described at the RTL level under CLO 1.3."
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "2.2"
+        ],
+        "justification": "A finite-state-machine controller designed under CLO 2.2 can be modelled in HDL at the RTL level under CLO 1.3."
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "2.1",
+          "2.2"
+        ],
+        "justification": "Datapath components (CLO 2.1) are sequenced by a finite-state-machine controller (CLO 2.2)."
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "3.1"
+        ],
+        "justification": "The RTL model (CLO 1.3) is the description that is implemented on FPGA hardware under CLO 3.1."
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "2.1",
+          "3.1"
+        ],
+        "justification": "CLO 3.1 combines datapath components of the kind designed under CLO 2.1."
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "2.2",
+          "3.1"
+        ],
+        "justification": "CLO 3.1 combines control components of the kind designed under CLO 2.2."
+      }
+    ],
+    "artifact_phrases": [
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.1",
+          "1.3"
+        ],
+        "artifact": "the processor component that is explained and modelled"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "2.1"
+        ],
+        "artifact": "the component that is designed and modelled"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "2.2"
+        ],
+        "artifact": "the controller that is designed and modelled"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "2.1",
+          "2.2"
+        ],
+        "artifact": "the datapath-and-controller design"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "3.1"
+        ],
+        "artifact": "the modelled system that is implemented"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "2.1",
+          "3.1"
+        ],
+        "artifact": "the implemented datapath and its verification"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "2.2",
+          "3.1"
+        ],
+        "artifact": "the implemented controller and its verification"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "2.1",
+          "2.2"
+        ],
+        "artifact": "the designed and modelled datapath-and-controller"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "2.1",
+          "2.2",
+          "3.1"
+        ],
+        "artifact": "the integrated datapath-and-control system"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "2.1",
+          "3.1"
+        ],
+        "artifact": "the designed, modelled and implemented datapath"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "2.2",
+          "3.1"
+        ],
+        "artifact": "the designed, modelled and implemented controller"
+      },
+      {
+        "course_code": "EE 322",
+        "clos": [
+          "1.3",
+          "2.1",
+          "2.2",
+          "3.1"
+        ],
+        "artifact": "the integrated datapath-and-control system, described in HDL and implemented on FPGA hardware"
+      }
+    ]
+  }
+}
