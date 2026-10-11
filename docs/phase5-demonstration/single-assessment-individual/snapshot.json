@@ -1,0 +1,373 @@
+{
+  "format": "cip-assessment-package-snapshot/1",
+  "course": {
+    "code": "EE 322",
+    "title": "Microprocessors Design"
+  },
+  "term": "T261",
+  "instructor": "Dr. Walid Dyab",
+  "so_inputs": {
+    "SO1": {
+      "third_field": "Many component parts or sub-problems; no obvious solution."
+    },
+    "SO2": {
+      "third_field": "Safety; Welfare; Economic."
+    },
+    "SO3": {
+      "third_field": "Electrical engineering classmates / peers"
+    },
+    "SO4": {
+      "third_field": "global; societal"
+    }
+  },
+  "assessments": [
+    {
+      "id": "A1",
+      "number": 1,
+      "ref": "A1",
+      "label": "Assessment 1",
+      "readiness": {
+        "level": "ready",
+        "blockers": [],
+        "missing": [],
+        "info": [],
+        "revalidation_required": false
+      },
+      "content": {
+        "title": "EE 322 A assessment",
+        "objective": "Demonstrate that you can model digital components of microprocessor-based systems using HDL at the RTL level.",
+        "description": "",
+        "context": "",
+        "justification": "Chosen so that students demonstrate the selected performance indicators through simulation/computational assignments.",
+        "method": "Simulation/Computational Assignments",
+        "classification": "Individual",
+        "integration": "recommended",
+        "clos": [
+          {
+            "clo_number": "1.3",
+            "text": "Model digital components of microprocessor-based systems using HDL at the RTL level.",
+            "mapped_sos": [
+              "SO1",
+              "SO2"
+            ],
+            "pi_codes": [
+              "PI11",
+              "PI12",
+              "PI13"
+            ]
+          }
+        ],
+        "sos": [
+          {
+            "id": "SO1",
+            "statement": "Ability to identify, formulate, and solve complex engineering problems by applying principles of engineering, science, and mathematics."
+          }
+        ],
+        "pis": [
+          {
+            "id": "PI11",
+            "so": "SO1",
+            "statement": "Identify the key requirements, interacting variables, and technical issues of a complex engineering problem."
+          },
+          {
+            "id": "PI12",
+            "so": "SO1",
+            "statement": "Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "id": "PI13",
+            "so": "SO1",
+            "statement": "Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "RTL modelling of a digital component",
+            "clos": [
+              "1.3"
+            ],
+            "scenario": "Component to model: instructor value for component_1. Specification: instructor value for spec_1. Language and tools: instructor value for hdl_choice_1.",
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": "Define the problem and requirements",
+                "questions": [
+                  {
+                    "q_id": "T1.a",
+                    "text": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "1.3"
+                    ],
+                    "pis": [
+                      "PI11"
+                    ],
+                    "criteria": [
+                      "PI11.C1"
+                    ]
+                  },
+                  {
+                    "q_id": "T1.b",
+                    "text": "Explain why these items matter and how the important variables interact.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "1.3"
+                    ],
+                    "pis": [
+                      "PI11"
+                    ],
+                    "criteria": [
+                      "PI11.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": "Build the RTL model",
+                "questions": [
+                  {
+                    "q_id": "T2",
+                    "text": "Model the component in the scenario using HDL at the RTL level. State the assumptions, parameters and governing relationships on which your description rests, and submit the HDL source.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "1.3"
+                    ],
+                    "pis": [
+                      "PI12"
+                    ],
+                    "criteria": [
+                      "PI12.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": "Verify and evaluate",
+                "questions": [
+                  {
+                    "q_id": "T3",
+                    "text": "Show that your RTL description produces the behaviour required by the specification, using instructor value for evidence_method_1. Name the principles and method that you apply, show the working, and say what the outcome shows.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "1.3"
+                    ],
+                    "pis": [
+                      "PI13"
+                    ],
+                    "criteria": [
+                      "PI13.C1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "added": [],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": "Report with the submitted model/source files and results",
+            "per": "student",
+            "contents": [
+              "problem identification",
+              "explanation of significance and interactions",
+              "RTL model and statement of its basis",
+              "evidence that the model meets the specification"
+            ],
+            "mandatory": true
+          }
+        ],
+        "instructions": [
+          "Each student submits their own work; the evidence for every criterion is produced and explained by that student."
+        ],
+        "shared_mark_warning": null,
+        "individual_evidence": null,
+        "resources": [
+          {
+            "kind": "Standard",
+            "label": "IEEE|1076-2019",
+            "detail": "Reference language definition if VHDL is chosen for RTL modeling.",
+            "note": ""
+          },
+          {
+            "kind": "Standard",
+            "label": "IEEE|1800-2023",
+            "detail": "Reference language definition if SystemVerilog is chosen.",
+            "note": ""
+          }
+        ],
+        "placeholders": [
+          {
+            "id": "COMPONENT_1",
+            "description": "the digital component to be modelled, from the digital components of microprocessor-based systems the CLO refers to",
+            "value": "instructor value for component_1"
+          },
+          {
+            "id": "EVIDENCE_METHOD_1",
+            "description": "reasoned trace, test cases, simulation or another method; the CLO does not mandate one",
+            "value": "instructor value for evidence_method_1"
+          },
+          {
+            "id": "HDL_CHOICE_1",
+            "description": "which HDL and tools; the CLO names none",
+            "value": "instructor value for hdl_choice_1"
+          },
+          {
+            "id": "SPEC_1",
+            "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet",
+            "value": "instructor value for spec_1"
+          }
+        ],
+        "retained": [],
+        "evidence": [
+          {
+            "evidence_key": "PI11.C1.a",
+            "criterion_id": "PI11.C1",
+            "pi": "PI11",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1.a"
+            ],
+            "expected_evidence": "Labelled list or table of requirements, variables and technical issues tied to the stated problem.",
+            "criterion_label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem"
+          },
+          {
+            "evidence_key": "PI11.C1.b",
+            "criterion_id": "PI11.C1",
+            "pi": "PI11",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1.b"
+            ],
+            "expected_evidence": "Explanation naming the important interactions and their effect on the solution.",
+            "criterion_label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem"
+          },
+          {
+            "evidence_key": "PI12.C1.a",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T2"
+            ],
+            "expected_evidence": "Model description with assumptions, parameters and governing relationships stated explicitly.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI12.C1.b",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E1"
+            ],
+            "expected_evidence": "Justification of key modelling choices and a statement of model scope.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI13.C1.a",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T3"
+            ],
+            "expected_evidence": "Worked solution or recorded procedure with the principles and method named.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          },
+          {
+            "evidence_key": "PI13.C1.b",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E2"
+            ],
+            "expected_evidence": "Interpretation of the result and the stated basis for judging it correct and complete.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "rubric_versions": [
+          {
+            "id": "qac-so1-ver01-rubric",
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01"
+          }
+        ],
+        "open_qac_questions": [
+          {
+            "id": "QAC-08",
+            "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+          },
+          {
+            "id": "QAC-13",
+            "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+          },
+          {
+            "id": "QAC-LEVEL",
+            "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+          }
+        ]
+      }
+    }
+  ],
+  "sos": [
+    "SO1"
+  ],
+  "workbooks": [
+    {
+      "so": "SO1",
+      "assessments": [
+        "A1"
+      ],
+      "pis": [
+        "PI11",
+        "PI12",
+        "PI13"
+      ],
+      "clos": [
+        "1.3"
+      ],
+      "texts": {
+        "course_name": "Microprocessors Design",
+        "course_code": "EE 322",
+        "semester": "T261",
+        "instructor": "Dr. Walid Dyab",
+        "mapped_pis_row5": "PI11 – Identify the key requirements, interacting variables, and technical issues of a complex engineering problem.\nPI12 – Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.\nPI13 – Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+        "mapped_clos_row5": "CLO 1.3 – Model digital components of microprocessor-based systems using HDL at the RTL level.",
+        "assessment_instruments": "A1 - EE 322 A assessment (Simulation/Computational Assignments; Individual)\n1 individual deliverable",
+        "third_field": "Many component parts or sub-problems; no obvious solution.",
+        "pi_assessment_justification": "PI11:\nA1: criteria: PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem – tasks T1.\n\nPI12:\nA1: criteria: PI12 Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships. – tasks T2.\n\nPI13:\nA1: criteria: PI13 Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods. – tasks T3.\n\nInstructor justification of the assessment selection:\nA1 (EE 322 A assessment): Chosen so that students demonstrate the selected performance indicators through simulation/computational assignments."
+      },
+      "clo_ids_text": "CLO 1.3",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "notices": [],
+  "gate": {
+    "level": "ready",
+    "label": "Structurally Ready",
+    "note": "Readiness is a structural check only. It is not academic review or QAC approval, and instructor confirmations are not independently verified.",
+    "reasons": [],
+    "can_preview": true,
+    "can_draft": false,
+    "can_final": true,
+    "blocking_issues": []
+  },
+  "id": "a1dce90a4efb"
+}

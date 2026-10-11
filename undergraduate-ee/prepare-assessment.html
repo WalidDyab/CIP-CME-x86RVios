@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prepare Assessment | BSc EE Curriculum Portal</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+  <link rel="stylesheet" href="../assets/pages/undergraduate-ee-prepare-assessment.css">
+  <link rel="stylesheet" href="../assets/runtime-utilities.css">
+  <script defer src="../assets/portal.js"></script>
+  <script defer src="../assets/assessment-engine.js"></script>
+  <script defer src="../assets/assessment-workspace-model.js"></script>
+  <script defer src="../assets/vendor/jszip.min.js"></script>
+  <script defer src="../assets/qac-workbook-exporter.js"></script>
+  <script defer src="../assets/assessment-export-model.js"></script>
+  <script defer src="../assets/assessment-docx-exporter.js"></script>
+  <script defer src="../assets/pages/undergraduate-ee-prepare-assessment.js"></script>
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <main class="page-inset-top wrap prepare-page">
+    <div class="space-bottom-24 title">
+      <h1>Prepare Assessment</h1>
+      <p>PSU College of Engineering Curriculum Intelligence Portal</p>
+    </div>
+    <section class="hero" aria-labelledby="pa-intro-title">
+      <span class="kicker">Undergraduate EE &middot; Pilot</span>
+      <h2 id="pa-intro-title">Prepare Assessment &mdash; <span id="paCourseName">EE 322 Microprocessors Design</span></h2>
+      <p class="muted">Select Course Learning Outcomes, an approved assessment method, and the Student Outcomes and Performance Indicators to assess. The portal suggests an editable assessment framework from the approved curriculum and the official QAC rubrics, using fixed rules that run in this browser. Nothing is sent anywhere. Suggestions are a starting point for your own assessment, not an approval.</p>
+      <p><a id="paBackLink" class="btn" href="course-dashboard.html?course=EE%20322">&larr; Back to EE 322 course dashboard</a></p>
+    </section>
+    <div id="paNotice" class="pa-notice" role="status" aria-live="polite"></div>
+    <div id="paRoot"><p class="muted" id="paLoading">Loading the approved curriculum and rubric data&hellip;</p></div>
+    <noscript><p class="alert">JavaScript is needed to prepare assessments.</p></noscript>
+    <div class="footer">Undergraduate Electrical Engineering Curriculum Intelligence Portal</div>
+  </main>
+  <div id="footer-placeholder"></div>
+</body>
+</html>

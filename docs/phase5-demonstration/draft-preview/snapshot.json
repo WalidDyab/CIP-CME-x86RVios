@@ -1,0 +1,922 @@
+{
+  "format": "cip-assessment-package-snapshot/1",
+  "course": {
+    "code": "EE 322",
+    "title": "Microprocessors Design"
+  },
+  "term": "T261",
+  "instructor": "Dr. Walid Dyab",
+  "so_inputs": {
+    "SO1": {
+      "third_field": "Many component parts or sub-problems; no obvious solution."
+    },
+    "SO2": {
+      "third_field": "Safety; Welfare; Economic."
+    },
+    "SO3": {
+      "third_field": "Electrical engineering classmates / peers"
+    },
+    "SO4": {
+      "third_field": "global; societal"
+    }
+  },
+  "assessments": [
+    {
+      "id": "A1",
+      "number": 1,
+      "ref": "A1",
+      "label": "Assessment 1",
+      "readiness": {
+        "level": "needs_information",
+        "blockers": [],
+        "missing": [
+          "1 required evidence item(s) are carried by questions that still contain unfilled placeholders.",
+          "6 instructor placeholder(s) are not filled: APPLICATION_1, DESIGN_FORM_1, PART_ALLOCATION, SPEC_1, SYSTEM_1, TEAM_SIZE."
+        ],
+        "info": [],
+        "revalidation_required": false
+      },
+      "content": {
+        "title": "EE 322 C assessment",
+        "objective": "Demonstrate that you can design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits; and design control units and sequential systems using finite state machines for system control applications.",
+        "description": "",
+        "context": "",
+        "justification": "Chosen so that students demonstrate the selected performance indicators through design project assignment.",
+        "method": "Design Project Assignment",
+        "classification": "Group",
+        "integration": "recommended",
+        "clos": [
+          {
+            "clo_number": "2.1",
+            "text": "Design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits.",
+            "mapped_sos": [
+              "SO2",
+              "SO4",
+              "SO5",
+              "SO6",
+              "SO7"
+            ],
+            "pi_codes": [
+              "PI21"
+            ]
+          },
+          {
+            "clo_number": "2.2",
+            "text": "Design control units and sequential systems using finite state machines for system control applications.",
+            "mapped_sos": [
+              "SO2",
+              "SO4",
+              "SO5",
+              "SO6",
+              "SO7"
+            ],
+            "pi_codes": [
+              "PI21"
+            ]
+          }
+        ],
+        "sos": [
+          {
+            "id": "SO2",
+            "statement": "An ability to apply engineering design to produce solutions that meet specified needs with consideration of public health, safety, and welfare, as well as global, cultural, social, environmental, and economic factors."
+          }
+        ],
+        "pis": [
+          {
+            "id": "PI21",
+            "so": "SO2",
+            "statement": "Apply engineering design to produce a solution that meets specified needs"
+          }
+        ],
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "design of arithmetic, logic and timing components and FSM-based control design",
+            "clos": [
+              "2.1",
+              "2.2"
+            ],
+            "scenario": "System: [[SYSTEM_1: the single system or problem for this part, giving the datapath-and-controller design]]. Specification: [[SPEC_1: the specification (function, interfaces and any timing or other requirements) that the work must meet]]. Control application: [[APPLICATION_1: the system control application; the CLO names none]].",
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": "Define the problem and requirements",
+                "questions": [
+                  {
+                    "q_id": "T1",
+                    "text": "Define the need that the datapath-and-controller design must satisfy, the requirements, and the stakeholders or other parts of the system that depend on it.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1",
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": "Design",
+                "questions": [
+                  {
+                    "q_id": "T2.a",
+                    "text": "Design the arithmetic, logic and timing components of the system in the scenario to meet the specification. Present the design in [[DESIGN_FORM_1: schematic, logic diagram, HDL or another form; the CLO does not fix one]] and show how its parts achieve the required behaviour.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C2"
+                    ]
+                  },
+                  {
+                    "q_id": "T2.b",
+                    "text": "Design the control unit of the system in the scenario using a finite state machine. Present the state diagram or state table (states, transitions and outputs) and show how it produces the required control behaviour.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": "Alternatives, principles and analysis",
+                "questions": [
+                  {
+                    "q_id": "T3.a",
+                    "text": "Describe the alternatives that you considered, compare them, and justify your selection.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1",
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C3"
+                    ]
+                  },
+                  {
+                    "q_id": "T3.b",
+                    "text": "Identify the engineering, science and mathematics principles that you applied and show where their results support a design decision.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1",
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C4"
+                    ]
+                  },
+                  {
+                    "q_id": "T3.c",
+                    "text": "Analyse the datapath-and-controller design and show how its main elements work together.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1",
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C5"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": "Verify and evaluate",
+                "questions": [
+                  {
+                    "q_id": "T4",
+                    "text": "Evaluate the datapath-and-controller design against each requirement that you stated, reporting the results and any limitation or unmet requirement.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1",
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T5",
+                "title": "Risks, trade-offs and improvement",
+                "questions": [
+                  {
+                    "q_id": "T5.a",
+                    "text": "Identify the relevant risks and explain the important trade-offs and how they influenced your decisions.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1",
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C7"
+                    ]
+                  },
+                  {
+                    "q_id": "T5.b",
+                    "text": "Describe a change that you made to the datapath-and-controller design as a result of evaluation, testing or feedback, and justify it.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1",
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C8"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "added": [],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": "Project report with the sections requested above",
+            "per": "team",
+            "contents": [
+              "problem and requirements definition",
+              "component design",
+              "finite-state-machine controller design",
+              "alternatives and justification",
+              "principles, working and links to decisions",
+              "analysis and integration",
+              "requirement-by-requirement evaluation",
+              "risks and trade-offs",
+              "design iteration record"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "D3",
+            "title": "Individual explanation (one per student)",
+            "per": "student",
+            "contents": [
+              "I1",
+              "I2"
+            ],
+            "mandatory": true
+          }
+        ],
+        "instructions": [
+          "The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.",
+          "Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]]."
+        ],
+        "shared_mark_warning": "A shared group mark does not establish an individual student's PI attainment. Each student therefore also provides individual evidence for every selected rubric criterion (see the individual explanation); one activity may support several criteria.",
+        "individual_evidence": {
+          "mechanism": {
+            "id": "individual_explanation",
+            "title": "Individual explanation (written, or oral at the instructor's choice)",
+            "description": "Each student answers the short walkthrough activities listed for the selected criteria, in their own words.",
+            "confirmed_by_instructor": true
+          },
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of a key decision",
+              "prompt": "Walk through one important decision in your team's work: what it was and why it was chosen. Include (i) the requirement behind it; (ii) the alternative you rejected and why; (iii) the principle or analysis that supported it.",
+              "mandatory": true,
+              "supports": [
+                "PI21.C2",
+                "PI21.C1",
+                "PI21.C3",
+                "PI21.C4"
+              ]
+            },
+            {
+              "activity_id": "I2",
+              "title": "Walkthrough of checking and improvement",
+              "prompt": "Describe how your team's work was checked and improved. Include (i) how one part of the design affects another; (ii) one requirement and how the design was evaluated against it; (iii) one risk or trade-off and its effect on the design; (iv) one change made and why.",
+              "mandatory": true,
+              "supports": [
+                "PI21.C5",
+                "PI21.C6",
+                "PI21.C7",
+                "PI21.C8"
+              ]
+            }
+          ]
+        },
+        "resources": [
+          {
+            "kind": "Standard",
+            "label": "IEEE|1076-2019",
+            "detail": "Reference if the design is captured in VHDL.",
+            "note": ""
+          },
+          {
+            "kind": "Standard",
+            "label": "IEEE|754-2019",
+            "detail": "Optional arithmetic-representation context for ALU design (library priority is advanced).",
+            "note": ""
+          },
+          {
+            "kind": "Design context",
+            "label": "Safety",
+            "detail": "A processor hang or incorrect output can affect a controlled device.",
+            "note": ""
+          },
+          {
+            "kind": "Design context",
+            "label": "Welfare",
+            "detail": "Timing or interface faults reduce service dependability.",
+            "note": ""
+          },
+          {
+            "kind": "Stakeholder",
+            "label": "Embedded-system users",
+            "detail": "Predictable responses and understandable errors",
+            "note": ""
+          },
+          {
+            "kind": "Stakeholder",
+            "label": "Firmware developers",
+            "detail": "Clear hardware interfaces and timing assumptions",
+            "note": ""
+          }
+        ],
+        "placeholders": [
+          {
+            "id": "APPLICATION_1",
+            "description": "the system control application; the CLO names none",
+            "value": ""
+          },
+          {
+            "id": "DESIGN_FORM_1",
+            "description": "schematic, logic diagram, HDL or another form; the CLO does not fix one",
+            "value": ""
+          },
+          {
+            "id": "PART_ALLOCATION",
+            "description": "how identified parts are allocated",
+            "value": ""
+          },
+          {
+            "id": "SPEC_1",
+            "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet",
+            "value": ""
+          },
+          {
+            "id": "SYSTEM_1",
+            "description": "the single system or problem for this part, giving the datapath-and-controller design",
+            "value": ""
+          },
+          {
+            "id": "TEAM_SIZE",
+            "description": "team size",
+            "value": ""
+          }
+        ],
+        "retained": [],
+        "evidence": [
+          {
+            "evidence_key": "PI21.C1.1",
+            "criterion_id": "PI21.C1",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1"
+            ],
+            "expected_evidence": "Problem definition with needs, requirements and stakeholders.",
+            "criterion_label": "1. Problem, Needs & Requirements"
+          },
+          {
+            "evidence_key": "PI21.C2.2",
+            "criterion_id": "PI21.C2",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "incomplete",
+            "carried_by": [
+              "T2.a",
+              "T2.b"
+            ],
+            "expected_evidence": "Design description or drawings mapped to the requirements.",
+            "criterion_label": "2. System / Component / Process Design"
+          },
+          {
+            "evidence_key": "PI21.C3.3",
+            "criterion_id": "PI21.C3",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T3.a"
+            ],
+            "expected_evidence": "Alternatives, a comparison and a justified selection.",
+            "criterion_label": "3. Alternatives & Creativity"
+          },
+          {
+            "evidence_key": "PI21.C4.4",
+            "criterion_id": "PI21.C4",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T3.b"
+            ],
+            "expected_evidence": "Named principles with calculations or results linked to design decisions.",
+            "criterion_label": "4. Application of Engineering, Science & Mathematics"
+          },
+          {
+            "evidence_key": "PI21.C5.5",
+            "criterion_id": "PI21.C5",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T3.c"
+            ],
+            "expected_evidence": "Analysis results and an integration description (for example interfaces or interactions between parts).",
+            "criterion_label": "5. Analysis & System Integration"
+          },
+          {
+            "evidence_key": "PI21.C6.6",
+            "criterion_id": "PI21.C6",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T4"
+            ],
+            "expected_evidence": "Requirement-by-requirement evaluation with results and limitations.",
+            "criterion_label": "6. Evaluation Against Requirements"
+          },
+          {
+            "evidence_key": "PI21.C7.7",
+            "criterion_id": "PI21.C7",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T5.a"
+            ],
+            "expected_evidence": "Risk list and explained trade-offs linked to decisions.",
+            "criterion_label": "7. Risks & Trade-offs"
+          },
+          {
+            "evidence_key": "PI21.C8.8",
+            "criterion_id": "PI21.C8",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T5.b"
+            ],
+            "expected_evidence": "Documented iteration: the change, the trigger and the justification.",
+            "criterion_label": "8. Iteration & Improvement"
+          }
+        ],
+        "rubric_versions": [
+          {
+            "id": "qac-so2-ver02-group-so2-pi21-rubric",
+            "template_id": "qac-so2-ver02-group",
+            "workbook_version_label": "ver02"
+          }
+        ],
+        "open_qac_questions": [
+          {
+            "id": "QAC-08",
+            "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+          },
+          {
+            "id": "QAC-13",
+            "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+          },
+          {
+            "id": "QAC-LEVEL",
+            "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+          }
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "number": 2,
+      "ref": "A2",
+      "label": "Assessment 2",
+      "readiness": {
+        "level": "ready",
+        "blockers": [],
+        "missing": [],
+        "info": [],
+        "revalidation_required": false
+      },
+      "content": {
+        "title": "EE 322 A assessment",
+        "objective": "Demonstrate that you can model digital components of microprocessor-based systems using HDL at the RTL level.",
+        "description": "",
+        "context": "",
+        "justification": "Chosen so that students demonstrate the selected performance indicators through simulation/computational assignments.",
+        "method": "Simulation/Computational Assignments",
+        "classification": "Individual",
+        "integration": "recommended",
+        "clos": [
+          {
+            "clo_number": "1.3",
+            "text": "Model digital components of microprocessor-based systems using HDL at the RTL level.",
+            "mapped_sos": [
+              "SO1",
+              "SO2"
+            ],
+            "pi_codes": [
+              "PI11",
+              "PI12",
+              "PI13"
+            ]
+          }
+        ],
+        "sos": [
+          {
+            "id": "SO1",
+            "statement": "Ability to identify, formulate, and solve complex engineering problems by applying principles of engineering, science, and mathematics."
+          }
+        ],
+        "pis": [
+          {
+            "id": "PI11",
+            "so": "SO1",
+            "statement": "Identify the key requirements, interacting variables, and technical issues of a complex engineering problem."
+          },
+          {
+            "id": "PI12",
+            "so": "SO1",
+            "statement": "Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "id": "PI13",
+            "so": "SO1",
+            "statement": "Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "RTL modelling of a digital component",
+            "clos": [
+              "1.3"
+            ],
+            "scenario": "Component to model: instructor value for component_1. Specification: instructor value for spec_1. Language and tools: instructor value for hdl_choice_1.",
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": "Define the problem and requirements",
+                "questions": [
+                  {
+                    "q_id": "T1.a",
+                    "text": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "1.3"
+                    ],
+                    "pis": [
+                      "PI11"
+                    ],
+                    "criteria": [
+                      "PI11.C1"
+                    ]
+                  },
+                  {
+                    "q_id": "T1.b",
+                    "text": "Explain why these items matter and how the important variables interact.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "1.3"
+                    ],
+                    "pis": [
+                      "PI11"
+                    ],
+                    "criteria": [
+                      "PI11.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": "Build the RTL model",
+                "questions": [
+                  {
+                    "q_id": "T2",
+                    "text": "Model the component in the scenario using HDL at the RTL level. State the assumptions, parameters and governing relationships on which your description rests, and submit the HDL source.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "1.3"
+                    ],
+                    "pis": [
+                      "PI12"
+                    ],
+                    "criteria": [
+                      "PI12.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": "Verify and evaluate",
+                "questions": [
+                  {
+                    "q_id": "T3",
+                    "text": "Show that your RTL description produces the behaviour required by the specification, using instructor value for evidence_method_1. Name the principles and method that you apply, show the working, and say what the outcome shows.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "1.3"
+                    ],
+                    "pis": [
+                      "PI13"
+                    ],
+                    "criteria": [
+                      "PI13.C1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "added": [],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": "Report with the submitted model/source files and results",
+            "per": "student",
+            "contents": [
+              "problem identification",
+              "explanation of significance and interactions",
+              "RTL model and statement of its basis",
+              "evidence that the model meets the specification"
+            ],
+            "mandatory": true
+          }
+        ],
+        "instructions": [
+          "Each student submits their own work; the evidence for every criterion is produced and explained by that student."
+        ],
+        "shared_mark_warning": null,
+        "individual_evidence": null,
+        "resources": [
+          {
+            "kind": "Standard",
+            "label": "IEEE|1076-2019",
+            "detail": "Reference language definition if VHDL is chosen for RTL modeling.",
+            "note": ""
+          },
+          {
+            "kind": "Standard",
+            "label": "IEEE|1800-2023",
+            "detail": "Reference language definition if SystemVerilog is chosen.",
+            "note": ""
+          }
+        ],
+        "placeholders": [
+          {
+            "id": "COMPONENT_1",
+            "description": "the digital component to be modelled, from the digital components of microprocessor-based systems the CLO refers to",
+            "value": "instructor value for component_1"
+          },
+          {
+            "id": "EVIDENCE_METHOD_1",
+            "description": "reasoned trace, test cases, simulation or another method; the CLO does not mandate one",
+            "value": "instructor value for evidence_method_1"
+          },
+          {
+            "id": "HDL_CHOICE_1",
+            "description": "which HDL and tools; the CLO names none",
+            "value": "instructor value for hdl_choice_1"
+          },
+          {
+            "id": "SPEC_1",
+            "description": "the specification (function, interfaces and any timing or other requirements) that the work must meet",
+            "value": "instructor value for spec_1"
+          }
+        ],
+        "retained": [],
+        "evidence": [
+          {
+            "evidence_key": "PI11.C1.a",
+            "criterion_id": "PI11.C1",
+            "pi": "PI11",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1.a"
+            ],
+            "expected_evidence": "Labelled list or table of requirements, variables and technical issues tied to the stated problem.",
+            "criterion_label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem"
+          },
+          {
+            "evidence_key": "PI11.C1.b",
+            "criterion_id": "PI11.C1",
+            "pi": "PI11",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1.b"
+            ],
+            "expected_evidence": "Explanation naming the important interactions and their effect on the solution.",
+            "criterion_label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem"
+          },
+          {
+            "evidence_key": "PI12.C1.a",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T2"
+            ],
+            "expected_evidence": "Model description with assumptions, parameters and governing relationships stated explicitly.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI12.C1.b",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E1"
+            ],
+            "expected_evidence": "Justification of key modelling choices and a statement of model scope.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI13.C1.a",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T3"
+            ],
+            "expected_evidence": "Worked solution or recorded procedure with the principles and method named.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          },
+          {
+            "evidence_key": "PI13.C1.b",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E2"
+            ],
+            "expected_evidence": "Interpretation of the result and the stated basis for judging it correct and complete.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "rubric_versions": [
+          {
+            "id": "qac-so1-ver01-rubric",
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01"
+          }
+        ],
+        "open_qac_questions": [
+          {
+            "id": "QAC-08",
+            "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+          },
+          {
+            "id": "QAC-13",
+            "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+          },
+          {
+            "id": "QAC-LEVEL",
+            "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+          }
+        ]
+      }
+    }
+  ],
+  "sos": [
+    "SO1",
+    "SO2"
+  ],
+  "workbooks": [
+    {
+      "so": "SO1",
+      "assessments": [
+        "A2"
+      ],
+      "pis": [
+        "PI11",
+        "PI12",
+        "PI13"
+      ],
+      "clos": [
+        "1.3"
+      ],
+      "texts": {
+        "course_name": "Microprocessors Design",
+        "course_code": "EE 322",
+        "semester": "T261",
+        "instructor": "Dr. Walid Dyab",
+        "mapped_pis_row5": "PI11 – Identify the key requirements, interacting variables, and technical issues of a complex engineering problem.\nPI12 – Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.\nPI13 – Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+        "mapped_clos_row5": "CLO 1.3 – Model digital components of microprocessor-based systems using HDL at the RTL level.",
+        "assessment_instruments": "A2 - EE 322 A assessment (Simulation/Computational Assignments; Individual)\n1 individual deliverable",
+        "third_field": "Many component parts or sub-problems; no obvious solution.",
+        "pi_assessment_justification": "PI11:\nA2: criteria: PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem – tasks T1.\n\nPI12:\nA2: criteria: PI12 Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships. – tasks T2.\n\nPI13:\nA2: criteria: PI13 Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods. – tasks T3.\n\nInstructor justification of the assessment selection:\nA2 (EE 322 A assessment): Chosen so that students demonstrate the selected performance indicators through simulation/computational assignments."
+      },
+      "clo_ids_text": "CLO 1.3",
+      "issues": []
+    },
+    {
+      "so": "SO2",
+      "assessments": [
+        "A1"
+      ],
+      "pis": [
+        "PI21"
+      ],
+      "clos": [
+        "2.1",
+        "2.2"
+      ],
+      "texts": {
+        "course_name": "Microprocessors Design",
+        "course_code": "EE 322",
+        "semester": "T261",
+        "instructor": "Dr. Walid Dyab",
+        "mapped_pis_row5": "PI21 – Apply engineering design to produce a solution that meets specified needs",
+        "mapped_clos_row5": "CLO 2.1 – Design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits.\nCLO 2.2 – Design control units and sequential systems using finite state machines for system control applications.",
+        "assessment_instruments": "A1 - EE 322 C assessment (Design Project Assignment; Group)\n1 team deliverable; 1 individual deliverable; individual evidence by Individual explanation",
+        "third_field": "Safety; Welfare; Economic.",
+        "pi_assessment_justification": "PI21:\nA1: criteria: Problem, Needs & Requirements; System / Component / Process Design; Alternatives & Creativity; Application of Engineering, Science & Mathematics; Analysis & System Integration; Evaluation Against Requirements; Risks & Trade-offs; Iteration & Improvement – tasks T1, T2, T3, T4, T5.\n\nInstructor justification of the assessment selection:\nA1 (EE 322 C assessment): Chosen so that students demonstrate the selected performance indicators through design project assignment."
+      },
+      "clo_ids_text": "CLO 2.1\nCLO 2.2",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "notices": [
+    {
+      "scope": "SO2",
+      "message": "CLO wording does not fit the narrow Mapped CLO cell (J5); only the CLO numbers are shown there. The approved wording is in the Word document."
+    }
+  ],
+  "gate": {
+    "level": "needs_information",
+    "label": "Needs Instructor Information",
+    "note": "Readiness is a structural check only. It is not academic review or QAC approval, and instructor confirmations are not independently verified.",
+    "reasons": [
+      "A1: 1 required evidence item(s) are carried by questions that still contain unfilled placeholders.",
+      "A1: 6 instructor placeholder(s) are not filled: APPLICATION_1, DESIGN_FORM_1, PART_ALLOCATION, SPEC_1, SYSTEM_1, TEAM_SIZE."
+    ],
+    "can_preview": true,
+    "can_draft": true,
+    "can_final": false,
+    "blocking_issues": []
+  },
+  "id": "dd080b5a3ac8"
+}

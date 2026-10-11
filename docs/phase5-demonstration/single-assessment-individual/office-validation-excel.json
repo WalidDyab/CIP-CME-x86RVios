@@ -1,0 +1,48 @@
+﻿{
+    "file":  "PI-SO1 Assessment-EE322-T261 ver01.xlsx",
+    "app":  "Excel",
+    "opened":  true,
+    "sheets":  [
+                   "Main",
+                   "Rubric",
+                   "SO4 Rubric (hidden)",
+                   "SO1 Assessment Results",
+                   "SO4 Assessment Results (hidden)",
+                   "Student work Description (hidden)",
+                   "SO4 (hidden)",
+                   "SO5 (hidden)",
+                   "SO6 (hidden)",
+                   "SO7 (hidden)",
+                   "SO8 (hidden)",
+                   "Lookup Tables (hidden)"
+               ],
+    "main":  {
+                 "C1":  "Microprocessors Design",
+                 "C2":  "EE 322",
+                 "H1":  "T261",
+                 "H2":  "Dr. Walid Dyab",
+                 "A5":  "SO1",
+                 "B5":  "Ability to identify, formulate, and solve complex engineering problems by applying principles of engineering, science, and mathematics.",
+                 "F5":  "PI11 – Identify the key requirements, interacting variables, and technical issues of a complex engineering problem.\nPI12 – Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.\nPI13 – Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+                 "J5":  "CLO 1.3 – Model digital components of microprocessor-based systems using HDL at the RTL level.",
+                 "A10":  "A1 - EE 322 A assessment (Simulation/Computational Assignments; Individual)\nIndividual: Report with the submitted model/source files and results",
+                 "C10":  "Many component parts or sub-problems; no obvious solution.",
+                 "F10":  "PI11:\nA1: students show: Labelled list or table of requirements, variables and technical issues tied to the stated problem; Explanation naming the important interactions and their effect on the solution – tasks T1.\n\nPI12:\nA1: students show: Model description with assumptions, parameters and governing relationships stated explicitly; Justification of key modelling choices and a statement of model scope – tasks T2.\n\nPI13:\nA1: students show: Worked solution or recorded procedure with the principles and method named; Interpretation of the result and the stated basis for judging it correct and complete – tasks T3.\n\nInstructor justification of the assessment selection:\nA1 (EE 322 A assessment): Chosen so that students demonstrate the selected performance indicators through simulation/computational assignments."
+             },
+    "row6":  [
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 ""
+             ],
+    "row6_hidden":  true,
+    "calc_errors":  [
+
+                    ]
+}

@@ -594,7 +594,9 @@ class DeterminismAndPreservationTests(unittest.TestCase):
 
     def test_new_files_are_not_in_runtime_allowlist(self):
         allow = load(ROOT / 'packaging' / 'desktop-runtime-files.json')
-        self.assertFalse([p for p in allow if 'design-rules' in p or 'component-bank' in p or 'phase3' in p])
+        # Phase 4: rules and bank are runtime data for the browser engine; generated demonstrations and Python tooling are not.
+        self.assertEqual([p for p in allow if 'design-rules' in p or 'component-bank' in p], ['data/ee-assessment-design-rules.json', 'data/ee-technical-component-bank.json'])
+        self.assertFalse([p for p in allow if 'phase3' in p or p.startswith('scripts/') or p.startswith('docs/')])
 
 
 class RenderingTests(unittest.TestCase):

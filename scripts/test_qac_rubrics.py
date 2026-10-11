@@ -26,7 +26,10 @@ from qac_xlsx import Workbook, num_to_col, sha256_file, split_cell, split_range
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 BASELINE_COMMIT = '1861291'  # last commit before the Phase 1 foundation work
-PHASE1_MAY_MODIFY = {'.gitattributes', 'data/README.md'}
+# Phase 4 (Prepare Assessment pilot) also adds the dashboard entry point and the runtime allowlist entries.
+PHASE1_MAY_MODIFY = {'.gitattributes', 'data/README.md', 'assets/pages/undergraduate-ee-course-dashboard.js', 'packaging/desktop-runtime-files.json',
+                      'scripts/test_qac_rubrics.py', 'scripts/test_clo_semantic_profiles.py', 'scripts/test_assessment_design_engine.py',
+                      'scripts/package_desktop_release.py'}  # Phase 4/5: allowlist assertions in these tests were updated; Phase 5 lets the packager ship the QAC workbooks as runtime data
 EVIDENCE_PATH = 'data/ee_alignment_evidence.json'
 CURRICULUM_PATH = 'data/ee_curriculum.json'
 # Owner decision D4: the only curriculum / guidance edits allowed after the baseline.
@@ -689,7 +692,15 @@ class ApprovedDataUnchangedTests(unittest.TestCase):
 
     def test_runtime_allowlist_does_not_expose_qac_assets(self):
         allowlist = json.loads((ROOT / 'packaging' / 'desktop-runtime-files.json').read_text(encoding='utf-8'))
-        self.assertFalse([p for p in allowlist if 'qac' in p.lower()])
+        # Phase 4: the rubric library is runtime data for the Prepare Assessment page.
+        # Phase 5: the unmodified workbooks, their manifest and the Main-sheet mapping are runtime data for the package export; the review-issues file is not.
+        self.assertEqual([p for p in allowlist if 'qac' in p.lower() and not p.startswith('templates/qac')],
+                         ['assets/qac-workbook-exporter.js', 'data/ee-qac-main-sheet-mapping.json', 'data/ee-qac-rubrics.json', 'data/ee-qac-templates.json'])
+        self.assertNotIn('data/ee-qac-review-issues.json', allowlist)
+        templates = [p for p in allowlist if p.startswith('templates/qac')]
+        self.assertEqual(len(templates), 4)
+        manifest = json.loads((ROOT / 'data' / 'ee-qac-templates.json').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(templates), sorted(t['asset_path'] for t in manifest['templates']))
 
 
 if __name__ == '__main__':

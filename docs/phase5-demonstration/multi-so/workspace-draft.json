@@ -1,0 +1,1553 @@
+{
+  "format": {
+    "schema": "cip-assessment-workspace-draft",
+    "version": 1
+  },
+  "course": {
+    "code": "EE 322",
+    "title": "Microprocessors Design"
+  },
+  "saved_at": "2026-10-11T05:02:01.922Z",
+  "integrity": {
+    "content_sha256": "a01d82f5d36b2119115f7ede7dce96906905103c4f313b888ad1776fc4980126",
+    "export_sha256": "65a99105716b5d26a2349bfca8cc1a305898865ac8c3ff7f668bb2a6a5c52129"
+  },
+  "next_id": 4,
+  "active_id": "A3",
+  "assessments": [
+    {
+      "id": "A1",
+      "label": "Assessment 1",
+      "selection": {
+        "clos": [
+          "1.1"
+        ],
+        "method": "Design Project Assignment",
+        "classification": "Individual",
+        "sos": [
+          "SO1",
+          "SO3"
+        ],
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13",
+          "PI31",
+          "PI32",
+          "PI33"
+        ],
+        "integration": "recommended"
+      },
+      "selection_at_generation": {
+        "clos": [
+          "1.1"
+        ],
+        "method": "Design Project Assignment",
+        "classification": "Individual",
+        "sos": [
+          "SO1",
+          "SO3"
+        ],
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13",
+          "PI31",
+          "PI32",
+          "PI33"
+        ],
+        "integration": "recommended"
+      },
+      "individual": {
+        "mechanism": "",
+        "custom_description": "",
+        "confirmed": false
+      },
+      "evidence_claims": {},
+      "revalidation": {
+        "required": false,
+        "reasons": [],
+        "confirmed": false
+      },
+      "source_refs": {
+        "engine_version": "0.2-poc",
+        "curriculum_consolidated_on": "2026-08-16",
+        "clos": {
+          "1.1": {
+            "text_fingerprint": "6aa3c571cd21238caccb38324b23f1ca887ad80ec69373340045ca5f76289201",
+            "mapping_fingerprint": "40c6029f6ffa166f08374c0e980c2bb8437af085eea20ac7774593f9493d94f1",
+            "profile_id": "EE322-CLO-1.1"
+          }
+        },
+        "rubrics": {
+          "qac-so1-ver01-rubric": {
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01",
+            "content_sha256": "ffd7b1206905109768a825c3c9195e90dd1037759fb90c24f16db21f05efa3e3"
+          },
+          "qac-so3-ver01-rubric": {
+            "template_id": "qac-so3-ver01",
+            "workbook_version_label": "ver01",
+            "content_sha256": "70508fca7d927efc4322da2e5fd5ebe11febdb1bf44a8e321858fda1ab7c2e88"
+          }
+        },
+        "rules_sha256": "319042e45b8bebb1277a0826c0c8dbc850fe9057bfdae84bd98f5c03e5420f2c",
+        "bank_sha256": "07f8924809dd8b58d54a7487e1bed3c1e950ca0960a4250ca4396944cef23a73"
+      },
+      "doc": {
+        "title": {
+          "value": "EE 322 E assessment",
+          "generated": "Design Project Assignment: processor component organization and operation",
+          "pending": null
+        },
+        "objective": {
+          "value": "Demonstrate that you can explain the functional organization and operation of microprocessor components including datapath, control unit, registers, ALU, and buses.",
+          "generated": "Demonstrate that you can explain the functional organization and operation of microprocessor components including datapath, control unit, registers, ALU, and buses.",
+          "pending": null
+        },
+        "description": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "context": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "justification": {
+          "value": "Chosen so that students demonstrate the selected performance indicators through design project assignment.",
+          "generated": "",
+          "pending": null
+        },
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "processor component organization and operation",
+            "clos": [
+              1.1
+            ],
+            "integration": {
+              "integrated": false
+            },
+            "scenario": {
+              "value": "Reference processor: [[PROCESSOR_1: the processor or processor subset used as the reference]]. Components assessed: [[COMPONENTS_1: the processor components assessed, chosen from those the CLO lists (datapath, control unit, registers, ALU, buses); none is compulsory]]. Operation to explain: [[OPERATION_FOCUS_1: the operation to be explained; the CLO does not define \"operation\"]]. Problem: [[PROBLEM_1: a complex engineering problem concerning the interaction of the assessed components]].",
+              "generated": "Reference processor: [[PROCESSOR_1: the processor or processor subset used as the reference]]. Components assessed: [[COMPONENTS_1: the processor components assessed, chosen from those the CLO lists (datapath, control unit, registers, ALU, buses); none is compulsory]]. Operation to explain: [[OPERATION_FOCUS_1: the operation to be explained; the CLO does not define \"operation\"]]. Problem: [[PROBLEM_1: a complex engineering problem concerning the interaction of the assessed components]].",
+              "pending": null
+            },
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": {
+                  "value": "Define the problem and requirements",
+                  "generated": "Define the problem and requirements",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "an1@1.1",
+                    "q_id": "T1.a",
+                    "text": {
+                      "value": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                      "generated": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                      "pending": null
+                    },
+                    "deliverable": "problem identification",
+                    "considerations": [
+                      {
+                        "topic": "variables_kind",
+                        "label": "Interacting variables",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.1,
+                            "text": "data paths, register contents, control signals and bus transfers"
+                          }
+                        ]
+                      },
+                      {
+                        "topic": "issues_kind",
+                        "label": "Technical issues",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.1,
+                            "text": "conflicts for shared resources or the sequencing of control signals"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "an2@1.1",
+                    "q_id": "T1.b",
+                    "text": {
+                      "value": "Explain why these items matter and how the important variables interact.",
+                      "generated": "Explain why these items matter and how the important variables interact.",
+                      "pending": null
+                    },
+                    "deliverable": "explanation of significance and interactions",
+                    "considerations": [
+                      {
+                        "topic": "interaction_kind",
+                        "label": "Interactions",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.1,
+                            "text": "how control signals determine data movement through the datapath"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": {
+                  "value": "Explain the processor components",
+                  "generated": "Explain the processor components",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@1.1",
+                    "q_id": "T2.a",
+                    "text": {
+                      "value": "Explain the functional organization of the assessed processor components: the role of each component and how the components are connected. Support your explanation with an annotated block diagram and say what the diagram shows.",
+                      "generated": "Explain the functional organization of the assessed processor components: the role of each component and how the components are connected. Support your explanation with an annotated block diagram and say what the diagram shows.",
+                      "pending": null
+                    },
+                    "deliverable": "annotated block diagram and explanation of organization",
+                    "considerations": [],
+                    "removed": false
+                  },
+                  {
+                    "key": "c2@1.1",
+                    "q_id": "T2.b",
+                    "text": {
+                      "value": "Explain the operation of the assessed processor components working together: describe how the components cooperate to carry out the operation named in the scenario, and justify your explanation from the control and data behaviour involved.",
+                      "generated": "Explain the operation of the assessed processor components working together: describe how the components cooperate to carry out the operation named in the scenario, and justify your explanation from the control and data behaviour involved.",
+                      "pending": null
+                    },
+                    "deliverable": "explanation of operation",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": {
+                  "value": "Formulate the model",
+                  "generated": "Formulate the model",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "an3@1.1",
+                    "q_id": "T3",
+                    "text": {
+                      "value": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use.",
+                      "generated": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use.",
+                      "pending": null
+                    },
+                    "deliverable": "model formulation",
+                    "considerations": [
+                      {
+                        "topic": "model_kind",
+                        "label": "Model basis",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.1,
+                            "text": "a block-level model of data flow and control sequencing"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": {
+                  "value": "Communicate the work",
+                  "generated": "Communicate the work",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "cm3@1.1",
+                    "q_id": "T4",
+                    "text": {
+                      "value": "State your intended audience, adapt the terminology and technical depth to it, and explain the concepts that are unfamiliar to that audience.",
+                      "generated": "State your intended audience, adapt the terminology and technical depth to it, and explain the concepts that are unfamiliar to that audience.",
+                      "pending": null
+                    },
+                    "deliverable": "audience-adapted explanation",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T5",
+                "title": {
+                  "value": "Solve the problem",
+                  "generated": "Solve the problem",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "an5@1.1",
+                    "q_id": "T5",
+                    "text": {
+                      "value": "Solve the problem with your model: name the engineering, science and mathematics principles and the method that you apply, and show the working.",
+                      "generated": "Solve the problem with your model: name the engineering, science and mathematics principles and the method that you apply, and show the working.",
+                      "pending": null
+                    },
+                    "deliverable": "worked solution",
+                    "considerations": [
+                      {
+                        "topic": "method_kind",
+                        "label": "Solution method",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.1,
+                            "text": "step-by-step tracing of the model"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              }
+            ],
+            "optional_questions": [
+              {
+                "key": "an4@1.1",
+                "q_id": "E1",
+                "text": {
+                  "value": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "generated": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "pending": null
+                },
+                "deliverable": "justification of modelling choices",
+                "considerations": [],
+                "removed": false
+              },
+              {
+                "key": "an6@1.1",
+                "q_id": "E2",
+                "text": {
+                  "value": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "generated": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "pending": null
+                },
+                "deliverable": "interpretation of the solution",
+                "considerations": [],
+                "removed": false
+              }
+            ]
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": {
+              "value": "Project report with the sections requested above",
+              "generated": "Project report with the sections requested above",
+              "pending": null
+            },
+            "per": "student",
+            "contents": [
+              "problem identification",
+              "explanation of significance and interactions",
+              "annotated block diagram and explanation of organization",
+              "explanation of operation",
+              "model formulation",
+              "audience-adapted explanation",
+              "worked solution"
+            ],
+            "mandatory": true,
+            "include": true
+          }
+        ],
+        "classification": {
+          "classification": "Individual",
+          "text": [
+            {
+              "value": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "generated": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "pending": null
+            }
+          ],
+          "shared_mark_warning": null,
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of the problem analysis",
+              "prompt": {
+                "value": "Walk through how you analysed the problem in your work. Include (i) an important interaction between variables and one key technical issue, and why they matter; (ii) one assumption or governing relationship in your model and why it is appropriate; (iii) the method used to solve the problem and one important step in it.",
+                "generated": "Walk through how you analysed the problem in your work. Include (i) an important interaction between variables and one key technical issue, and why they matter; (ii) one assumption or governing relationship in your model and why it is appropriate; (iii) the method used to solve the problem and one important step in it.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI11.C1",
+                  "pi": "PI11"
+                },
+                {
+                  "criterion_id": "PI12.C1",
+                  "pi": "PI12"
+                },
+                {
+                  "criterion_id": "PI13.C1",
+                  "pi": "PI13"
+                }
+              ],
+              "mandatory": false,
+              "removed": false
+            },
+            {
+              "activity_id": "I2",
+              "title": "Explanation of the assigned part",
+              "prompt": {
+                "value": "Explain your assigned part of your work. Include (i) the technical content you were responsible for, and answer related technical questions; (ii) one representation you used and why it suits the information; (iii) at a level suited to the stated audience, explaining any unfamiliar terms.",
+                "generated": "Explain your assigned part of your work. Include (i) the technical content you were responsible for, and answer related technical questions; (ii) one representation you used and why it suits the information; (iii) at a level suited to the stated audience, explaining any unfamiliar terms.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI31.C1",
+                  "pi": "PI31"
+                },
+                {
+                  "criterion_id": "PI32.C1",
+                  "pi": "PI32"
+                },
+                {
+                  "criterion_id": "PI33.C1",
+                  "pi": "PI33"
+                }
+              ],
+              "mandatory": false,
+              "removed": false
+            }
+          ],
+          "recommended_mechanism": null,
+          "alternative_mechanisms": [],
+          "contribution_record": null,
+          "note": null
+        },
+        "resources": [
+          {
+            "ref": "ex:1.1:x1",
+            "kind": "Illustrative context (CLO 1.1)",
+            "label": "A simple single-cycle or multicycle processor block diagram used as the reference architecture (the CLO does not fix an architecture).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:1.1:x2",
+            "kind": "Illustrative context (CLO 1.1)",
+            "label": "Following one instruction through the datapath while identifying the role of the control unit and register file.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:1.1:x3",
+            "kind": "Illustrative context (CLO 1.1)",
+            "label": "The selected microcontroller of the course as the reference processor.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          }
+        ],
+        "placeholder_values": {
+          "COMPONENTS_1": "instructor value for components_1",
+          "OPERATION_FOCUS_1": "instructor value for operation_focus_1",
+          "PROBLEM_1": "instructor value for problem_1",
+          "PROCESSOR_1": "instructor value for processor_1"
+        },
+        "retained": [],
+        "added": [],
+        "next_added": 1
+      }
+    },
+    {
+      "id": "A2",
+      "label": "Assessment 2",
+      "selection": {
+        "clos": [
+          "2.1",
+          "2.2"
+        ],
+        "method": "Design Project Assignment",
+        "classification": "Group",
+        "sos": [
+          "SO2"
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "integration": "recommended"
+      },
+      "selection_at_generation": {
+        "clos": [
+          "2.1",
+          "2.2"
+        ],
+        "method": "Design Project Assignment",
+        "classification": "Group",
+        "sos": [
+          "SO2"
+        ],
+        "pis": [
+          "PI21"
+        ],
+        "integration": "recommended"
+      },
+      "individual": {
+        "mechanism": "individual_explanation",
+        "custom_description": "",
+        "confirmed": true
+      },
+      "evidence_claims": {},
+      "revalidation": {
+        "required": false,
+        "reasons": [],
+        "confirmed": false
+      },
+      "source_refs": {
+        "engine_version": "0.2-poc",
+        "curriculum_consolidated_on": "2026-08-16",
+        "clos": {
+          "2.1": {
+            "text_fingerprint": "02ac0505260faede8be75db650140b1f9951d3b3400293ab79cc7d1f74d70a34",
+            "mapping_fingerprint": "642b54f98898e3c1be9737a741e67fcf5ded420235ad824ba6cfd3b54ebd1c74",
+            "profile_id": "EE322-CLO-2.1"
+          },
+          "2.2": {
+            "text_fingerprint": "f17508dcad16052ec5f39724cb665078f71f68a0b3a50bb626680cf47bb03876",
+            "mapping_fingerprint": "642b54f98898e3c1be9737a741e67fcf5ded420235ad824ba6cfd3b54ebd1c74",
+            "profile_id": "EE322-CLO-2.2"
+          }
+        },
+        "rubrics": {
+          "qac-so2-ver02-group-so2-pi21-rubric": {
+            "template_id": "qac-so2-ver02-group",
+            "workbook_version_label": "ver02",
+            "content_sha256": "bd4acfc4f32ddd9acda493f90d6d088aa6c96efc5a7a598ed5b0d6ed009cb61c"
+          }
+        },
+        "rules_sha256": "319042e45b8bebb1277a0826c0c8dbc850fe9057bfdae84bd98f5c03e5420f2c",
+        "bank_sha256": "07f8924809dd8b58d54a7487e1bed3c1e950ca0960a4250ca4396944cef23a73"
+      },
+      "doc": {
+        "title": {
+          "value": "EE 322 C assessment",
+          "generated": "Design Project Assignment: design of arithmetic, logic and timing components and FSM-based control design",
+          "pending": null
+        },
+        "objective": {
+          "value": "Demonstrate that you can design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits; and design control units and sequential systems using finite state machines for system control applications.",
+          "generated": "Demonstrate that you can design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits; and design control units and sequential systems using finite state machines for system control applications.",
+          "pending": null
+        },
+        "description": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "context": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "justification": {
+          "value": "Chosen so that students demonstrate the selected performance indicators through design project assignment.",
+          "generated": "",
+          "pending": null
+        },
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "design of arithmetic, logic and timing components and FSM-based control design",
+            "clos": [
+              2.1,
+              2.2
+            ],
+            "integration": {
+              "integrated": true,
+              "shared_subject": "the datapath-and-controller design",
+              "justification": [
+                "Datapath components (CLO 2.1) are sequenced by a finite-state-machine controller (CLO 2.2)."
+              ],
+              "recommended_by_bank": true,
+              "optional": true
+            },
+            "scenario": {
+              "value": "System: [[SYSTEM_1: the single system or problem for this part, giving the datapath-and-controller design]]. Specification: [[SPEC_1: the specification (function, interfaces and any timing or other requirements) that the work must meet]]. Control application: [[APPLICATION_1: the system control application; the CLO names none]].",
+              "generated": "System: [[SYSTEM_1: the single system or problem for this part, giving the datapath-and-controller design]]. Specification: [[SPEC_1: the specification (function, interfaces and any timing or other requirements) that the work must meet]]. Control application: [[APPLICATION_1: the system control application; the CLO names none]].",
+              "pending": null
+            },
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": {
+                  "value": "Define the problem and requirements",
+                  "generated": "Define the problem and requirements",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "ds1@2.1,2.2",
+                    "q_id": "T1",
+                    "text": {
+                      "value": "Define the need that the datapath-and-controller design must satisfy, the requirements, and the stakeholders or other parts of the system that depend on it.",
+                      "generated": "Define the need that the datapath-and-controller design must satisfy, the requirements, and the stakeholders or other parts of the system that depend on it.",
+                      "pending": null
+                    },
+                    "deliverable": "problem and requirements definition",
+                    "considerations": [
+                      {
+                        "topic": "requirements_kind",
+                        "label": "Requirements",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "function, operand width, speed or timing, and resource use"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "inputs, outputs, sequencing and reset or safe-state behaviour"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": {
+                  "value": "Design",
+                  "generated": "Design",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@2.1",
+                    "q_id": "T2.a",
+                    "text": {
+                      "value": "Design the arithmetic, logic and timing components of the system in the scenario to meet the specification. Present the design in [[DESIGN_FORM_1: schematic, logic diagram, HDL or another form; the CLO does not fix one]] and show how its parts achieve the required behaviour.",
+                      "generated": "Design the arithmetic, logic and timing components of the system in the scenario to meet the specification. Present the design in [[DESIGN_FORM_1: schematic, logic diagram, HDL or another form; the CLO does not fix one]] and show how its parts achieve the required behaviour.",
+                      "pending": null
+                    },
+                    "deliverable": "component design",
+                    "considerations": [],
+                    "removed": false
+                  },
+                  {
+                    "key": "c1@2.2",
+                    "q_id": "T2.b",
+                    "text": {
+                      "value": "Design the control unit of the system in the scenario using a finite state machine. Present the state diagram or state table (states, transitions and outputs) and show how it produces the required control behaviour.",
+                      "generated": "Design the control unit of the system in the scenario using a finite state machine. Present the state diagram or state table (states, transitions and outputs) and show how it produces the required control behaviour.",
+                      "pending": null
+                    },
+                    "deliverable": "finite-state-machine controller design",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": {
+                  "value": "Alternatives, principles and analysis",
+                  "generated": "Alternatives, principles and analysis",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "ds3@2.1,2.2",
+                    "q_id": "T3.a",
+                    "text": {
+                      "value": "Describe the alternatives that you considered, compare them, and justify your selection.",
+                      "generated": "Describe the alternatives that you considered, compare them, and justify your selection.",
+                      "pending": null
+                    },
+                    "deliverable": "alternatives and justification",
+                    "considerations": [
+                      {
+                        "topic": "alternatives_kind",
+                        "label": "Alternatives",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "alternative circuit structures, such as different adder or counter organisations"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "different state encodings or Moore and Mealy formulations"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "ds4@2.1,2.2",
+                    "q_id": "T3.b",
+                    "text": {
+                      "value": "Identify the engineering, science and mathematics principles that you applied and show where their results support a design decision.",
+                      "generated": "Identify the engineering, science and mathematics principles that you applied and show where their results support a design decision.",
+                      "pending": null
+                    },
+                    "deliverable": "principles, working and links to decisions",
+                    "considerations": [
+                      {
+                        "topic": "principles_kind",
+                        "label": "Principles",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "Boolean algebra, number representation, propagation-delay and clock-period reasoning"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "state-machine reasoning and state-transition analysis"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "ds5@2.1,2.2",
+                    "q_id": "T3.c",
+                    "text": {
+                      "value": "Analyse the datapath-and-controller design and show how its main elements work together.",
+                      "generated": "Analyse the datapath-and-controller design and show how its main elements work together.",
+                      "pending": null
+                    },
+                    "deliverable": "analysis and integration",
+                    "considerations": [
+                      {
+                        "topic": "analysis_kind",
+                        "label": "Analysis focus",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "delay paths and the interaction of sub-blocks"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "state transitions and the interaction between the controller and what it controls"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": {
+                  "value": "Verify and evaluate",
+                  "generated": "Verify and evaluate",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "ds6@2.1,2.2",
+                    "q_id": "T4",
+                    "text": {
+                      "value": "Evaluate the datapath-and-controller design against each requirement that you stated, reporting the results and any limitation or unmet requirement.",
+                      "generated": "Evaluate the datapath-and-controller design against each requirement that you stated, reporting the results and any limitation or unmet requirement.",
+                      "pending": null
+                    },
+                    "deliverable": "requirement-by-requirement evaluation",
+                    "considerations": [
+                      {
+                        "topic": "evaluation_basis",
+                        "label": "Evaluation basis",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "functional correctness and the timing requirement"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "the required output sequence"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T5",
+                "title": {
+                  "value": "Risks, trade-offs and improvement",
+                  "generated": "Risks, trade-offs and improvement",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "ds7@2.1,2.2",
+                    "q_id": "T5.a",
+                    "text": {
+                      "value": "Identify the relevant risks and explain the important trade-offs and how they influenced your decisions.",
+                      "generated": "Identify the relevant risks and explain the important trade-offs and how they influenced your decisions.",
+                      "pending": null
+                    },
+                    "deliverable": "risks and trade-offs",
+                    "considerations": [
+                      {
+                        "topic": "risk_kind",
+                        "label": "Risks",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "worst-case delay, overflow, glitches or metastability"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "deadlock or unreachable states, incomplete transitions and behaviour on reset or fault"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "ds8@2.1,2.2",
+                    "q_id": "T5.b",
+                    "text": {
+                      "value": "Describe a change that you made to the datapath-and-controller design as a result of evaluation, testing or feedback, and justify it.",
+                      "generated": "Describe a change that you made to the datapath-and-controller design as a result of evaluation, testing or feedback, and justify it.",
+                      "pending": null
+                    },
+                    "deliverable": "design iteration record",
+                    "considerations": [
+                      {
+                        "topic": "iteration_trigger",
+                        "label": "Reasons for design change",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "a requirement found unmet during analysis"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "an unspecified transition or incorrect output sequence found during checking"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              }
+            ],
+            "optional_questions": []
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": {
+              "value": "Project report with the sections requested above",
+              "generated": "Project report with the sections requested above",
+              "pending": null
+            },
+            "per": "team",
+            "contents": [
+              "problem and requirements definition",
+              "component design",
+              "finite-state-machine controller design",
+              "alternatives and justification",
+              "principles, working and links to decisions",
+              "analysis and integration",
+              "requirement-by-requirement evaluation",
+              "risks and trade-offs",
+              "design iteration record"
+            ],
+            "mandatory": true,
+            "include": true
+          },
+          {
+            "id": "D2",
+            "title": {
+              "value": "Contribution record (optional; who produced which part)",
+              "generated": "Contribution record (optional; who produced which part)",
+              "pending": null
+            },
+            "per": "team",
+            "contents": [],
+            "mandatory": false,
+            "include": false
+          },
+          {
+            "id": "D3",
+            "title": {
+              "value": "Individual explanation (one per student)",
+              "generated": "Individual explanation (one per student)",
+              "pending": null
+            },
+            "per": "student",
+            "contents": [
+              "I1",
+              "I2"
+            ],
+            "mandatory": true,
+            "include": true
+          }
+        ],
+        "classification": {
+          "classification": "Group",
+          "text": [
+            {
+              "value": "The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.",
+              "generated": "The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.",
+              "pending": null
+            },
+            {
+              "value": "Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]].",
+              "generated": "Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]].",
+              "pending": null
+            }
+          ],
+          "shared_mark_warning": "A shared group mark does not establish an individual student's PI attainment. Each student therefore also provides individual evidence for every selected rubric criterion (see the individual explanation); one activity may support several criteria.",
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of a key decision",
+              "prompt": {
+                "value": "Walk through one important decision in your team's work: what it was and why it was chosen. Include (i) the requirement behind it; (ii) the alternative you rejected and why; (iii) the principle or analysis that supported it.",
+                "generated": "Walk through one important decision in your team's work: what it was and why it was chosen. Include (i) the requirement behind it; (ii) the alternative you rejected and why; (iii) the principle or analysis that supported it.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI21.C2",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C1",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C3",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C4",
+                  "pi": "PI21"
+                }
+              ],
+              "mandatory": true,
+              "removed": false
+            },
+            {
+              "activity_id": "I2",
+              "title": "Walkthrough of checking and improvement",
+              "prompt": {
+                "value": "Describe how your team's work was checked and improved. Include (i) how one part of the design affects another; (ii) one requirement and how the design was evaluated against it; (iii) one risk or trade-off and its effect on the design; (iv) one change made and why.",
+                "generated": "Describe how your team's work was checked and improved. Include (i) how one part of the design affects another; (ii) one requirement and how the design was evaluated against it; (iii) one risk or trade-off and its effect on the design; (iv) one change made and why.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI21.C5",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C6",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C7",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C8",
+                  "pi": "PI21"
+                }
+              ],
+              "mandatory": true,
+              "removed": false
+            }
+          ],
+          "recommended_mechanism": {
+            "id": "individual_explanation",
+            "title": "Individual explanation (written, or oral at the instructor's choice)",
+            "recommended": true,
+            "evidence_value": "direct",
+            "description": "Each student answers the short walkthrough activities listed for the selected criteria, in their own words.",
+            "limitation": "Needs the instructor to choose written or oral delivery and a time allowance."
+          },
+          "alternative_mechanisms": [
+            {
+              "id": "individually_evaluated_section",
+              "title": "Individually evaluated section of the team report",
+              "recommended": false,
+              "evidence_value": "direct for the criteria evidenced in the assigned section",
+              "description": "Each student is assigned a section of the shared deliverable that is evaluated for that student alone.",
+              "limitation": "Every selected criterion must appear in at least one assigned section; sections must be of comparable demand."
+            },
+            {
+              "id": "individual_demonstration",
+              "title": "Individual demonstration with questions",
+              "recommended": false,
+              "evidence_value": "direct",
+              "description": "Each student demonstrates their part and answers questions on it.",
+              "limitation": "Requires scheduled time per student."
+            }
+          ],
+          "contribution_record": {
+            "id": "contribution_record",
+            "title": "Contribution record (optional)",
+            "recommended": false,
+            "optional": true,
+            "evidence_value": "attribution only",
+            "description": "An optional record of who produced which part, kept with the shared deliverable.",
+            "limitation": "Shows who did what but does not by itself show that a student attained a criterion."
+          },
+          "note": "One activity may support several criteria; every supported criterion is listed. The instructor may replace the recommended mechanism by an alternative that still evidences each listed criterion for each student."
+        },
+        "resources": [
+          {
+            "ref": "std:IEEE|1076-2019",
+            "kind": "Standard",
+            "label": "IEEE|1076-2019",
+            "detail": "Reference if the design is captured in VHDL.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "std:IEEE|754-2019",
+            "kind": "Standard",
+            "label": "IEEE|754-2019",
+            "detail": "Optional arithmetic-representation context for ALU design (library priority is advanced).",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "dc:Safety",
+            "kind": "Design context",
+            "label": "Safety",
+            "detail": "A processor hang or incorrect output can affect a controlled device.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "dc:Welfare",
+            "kind": "Design context",
+            "label": "Welfare",
+            "detail": "Timing or interface faults reduce service dependability.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "sh:Embedded-system users",
+            "kind": "Stakeholder",
+            "label": "Embedded-system users",
+            "detail": "Predictable responses and understandable errors",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "sh:Firmware developers",
+            "kind": "Stakeholder",
+            "label": "Firmware developers",
+            "detail": "Clear hardware interfaces and timing assumptions",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.1:x1",
+            "kind": "Illustrative context (CLO 2.1)",
+            "label": "An n-bit adder/ALU slice, a register with load/enable, or a modulo-N counter.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.1:x2",
+            "kind": "Illustrative context (CLO 2.1)",
+            "label": "A clock divider or timing generator for a given clock frequency.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.1:x3",
+            "kind": "Illustrative context (CLO 2.1)",
+            "label": "Floating-point representation as an optional advanced arithmetic context.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x1",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "A processor control unit sequencing datapath operations.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x2",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "A small controller such as a traffic-light, vending or handshake controller.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x3",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "A controller with a defined safe state on fault or reset, as in the EE 322 safety factor of the design-context library.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          }
+        ],
+        "placeholder_values": {
+          "APPLICATION_1": "instructor value for application_1",
+          "DESIGN_FORM_1": "instructor value for design_form_1",
+          "PART_ALLOCATION": "instructor value for part_allocation",
+          "SPEC_1": "instructor value for spec_1",
+          "SYSTEM_1": "instructor value for system_1",
+          "TEAM_SIZE": "instructor value for team_size"
+        },
+        "retained": [],
+        "added": [],
+        "next_added": 1
+      }
+    },
+    {
+      "id": "A3",
+      "label": "Assessment 3",
+      "selection": {
+        "clos": [
+          "1.3"
+        ],
+        "method": "Simulation/Computational Assignments",
+        "classification": "Individual",
+        "sos": [
+          "SO1"
+        ],
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13"
+        ],
+        "integration": "recommended"
+      },
+      "selection_at_generation": {
+        "clos": [
+          "1.3"
+        ],
+        "method": "Simulation/Computational Assignments",
+        "classification": "Individual",
+        "sos": [
+          "SO1"
+        ],
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13"
+        ],
+        "integration": "recommended"
+      },
+      "individual": {
+        "mechanism": "",
+        "custom_description": "",
+        "confirmed": false
+      },
+      "evidence_claims": {},
+      "revalidation": {
+        "required": false,
+        "reasons": [],
+        "confirmed": false
+      },
+      "source_refs": {
+        "engine_version": "0.2-poc",
+        "curriculum_consolidated_on": "2026-08-16",
+        "clos": {
+          "1.3": {
+            "text_fingerprint": "c7a35f333e08c35f3f57c801ce33aff6a3d9a8b328f281739fd891f803df25b0",
+            "mapping_fingerprint": "739b3153d580be27bea5e49c512c4479b647abf05381ccdb6336524edfeb917a",
+            "profile_id": "EE322-CLO-1.3"
+          }
+        },
+        "rubrics": {
+          "qac-so1-ver01-rubric": {
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01",
+            "content_sha256": "ffd7b1206905109768a825c3c9195e90dd1037759fb90c24f16db21f05efa3e3"
+          }
+        },
+        "rules_sha256": "319042e45b8bebb1277a0826c0c8dbc850fe9057bfdae84bd98f5c03e5420f2c",
+        "bank_sha256": "07f8924809dd8b58d54a7487e1bed3c1e950ca0960a4250ca4396944cef23a73"
+      },
+      "doc": {
+        "title": {
+          "value": "EE 322 A assessment",
+          "generated": "Simulation/Computational Assignments: RTL modelling of a digital component",
+          "pending": null
+        },
+        "objective": {
+          "value": "Demonstrate that you can model digital components of microprocessor-based systems using HDL at the RTL level.",
+          "generated": "Demonstrate that you can model digital components of microprocessor-based systems using HDL at the RTL level.",
+          "pending": null
+        },
+        "description": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "context": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "justification": {
+          "value": "Chosen so that students demonstrate the selected performance indicators through simulation/computational assignments.",
+          "generated": "",
+          "pending": null
+        },
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "RTL modelling of a digital component",
+            "clos": [
+              1.3
+            ],
+            "integration": {
+              "integrated": false
+            },
+            "scenario": {
+              "value": "Component to model: [[COMPONENT_1: the digital component to be modelled, from the digital components of microprocessor-based systems the CLO refers to]]. Specification: [[SPEC_1: the specification (function, interfaces and any timing or other requirements) that the work must meet]]. Language and tools: [[HDL_CHOICE_1: which HDL and tools; the CLO names none]].",
+              "generated": "Component to model: [[COMPONENT_1: the digital component to be modelled, from the digital components of microprocessor-based systems the CLO refers to]]. Specification: [[SPEC_1: the specification (function, interfaces and any timing or other requirements) that the work must meet]]. Language and tools: [[HDL_CHOICE_1: which HDL and tools; the CLO names none]].",
+              "pending": null
+            },
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": {
+                  "value": "Define the problem and requirements",
+                  "generated": "Define the problem and requirements",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "an1@1.3",
+                    "q_id": "T1.a",
+                    "text": {
+                      "value": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                      "generated": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                      "pending": null
+                    },
+                    "deliverable": "problem identification",
+                    "considerations": [
+                      {
+                        "topic": "variables_kind",
+                        "label": "Interacting variables",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.3,
+                            "text": "inputs, outputs, register contents and control conditions"
+                          }
+                        ]
+                      },
+                      {
+                        "topic": "issues_kind",
+                        "label": "Technical issues",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.3,
+                            "text": "clocking and reset behaviour, bit widths or concurrent register updates"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "an2@1.3",
+                    "q_id": "T1.b",
+                    "text": {
+                      "value": "Explain why these items matter and how the important variables interact.",
+                      "generated": "Explain why these items matter and how the important variables interact.",
+                      "pending": null
+                    },
+                    "deliverable": "explanation of significance and interactions",
+                    "considerations": [
+                      {
+                        "topic": "interaction_kind",
+                        "label": "Interactions",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.3,
+                            "text": "how register updates and control conditions combine in each clock cycle"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": {
+                  "value": "Build the RTL model",
+                  "generated": "Build the RTL model",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@1.3",
+                    "q_id": "T2",
+                    "text": {
+                      "value": "Model the component in the scenario using HDL at the RTL level. State the assumptions, parameters and governing relationships on which your description rests, and submit the HDL source.",
+                      "generated": "Model the component in the scenario using HDL at the RTL level. State the assumptions, parameters and governing relationships on which your description rests, and submit the HDL source.",
+                      "pending": null
+                    },
+                    "deliverable": "RTL model and statement of its basis",
+                    "considerations": [
+                      {
+                        "topic": "model_kind",
+                        "label": "Model basis",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 1.3,
+                            "text": "clocking, reset and bit-width assumptions and the register-transfer rules"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": {
+                  "value": "Verify and evaluate",
+                  "generated": "Verify and evaluate",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c2@1.3",
+                    "q_id": "T3",
+                    "text": {
+                      "value": "Show that your RTL description produces the behaviour required by the specification, using [[EVIDENCE_METHOD_1: reasoned trace, test cases, simulation or another method; the CLO does not mandate one]]. Name the principles and method that you apply, show the working, and say what the outcome shows.",
+                      "generated": "Show that your RTL description produces the behaviour required by the specification, using [[EVIDENCE_METHOD_1: reasoned trace, test cases, simulation or another method; the CLO does not mandate one]]. Name the principles and method that you apply, show the working, and say what the outcome shows.",
+                      "pending": null
+                    },
+                    "deliverable": "evidence that the model meets the specification",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              }
+            ],
+            "optional_questions": [
+              {
+                "key": "an4@1.3",
+                "q_id": "E1",
+                "text": {
+                  "value": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "generated": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "pending": null
+                },
+                "deliverable": "justification of modelling choices",
+                "considerations": [],
+                "removed": false
+              },
+              {
+                "key": "an6@1.3",
+                "q_id": "E2",
+                "text": {
+                  "value": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "generated": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "pending": null
+                },
+                "deliverable": "interpretation of the solution",
+                "considerations": [],
+                "removed": false
+              }
+            ]
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": {
+              "value": "Report with the submitted model/source files and results",
+              "generated": "Report with the submitted model/source files and results",
+              "pending": null
+            },
+            "per": "student",
+            "contents": [
+              "problem identification",
+              "explanation of significance and interactions",
+              "RTL model and statement of its basis",
+              "evidence that the model meets the specification"
+            ],
+            "mandatory": true,
+            "include": true
+          }
+        ],
+        "classification": {
+          "classification": "Individual",
+          "text": [
+            {
+              "value": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "generated": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "pending": null
+            }
+          ],
+          "shared_mark_warning": null,
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of the problem analysis",
+              "prompt": {
+                "value": "Walk through how you analysed the problem in your work. Include (i) an important interaction between variables and one key technical issue, and why they matter; (ii) one assumption or governing relationship in your model and why it is appropriate; (iii) the method used to solve the problem and one important step in it.",
+                "generated": "Walk through how you analysed the problem in your work. Include (i) an important interaction between variables and one key technical issue, and why they matter; (ii) one assumption or governing relationship in your model and why it is appropriate; (iii) the method used to solve the problem and one important step in it.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI11.C1",
+                  "pi": "PI11"
+                },
+                {
+                  "criterion_id": "PI12.C1",
+                  "pi": "PI12"
+                },
+                {
+                  "criterion_id": "PI13.C1",
+                  "pi": "PI13"
+                }
+              ],
+              "mandatory": false,
+              "removed": false
+            }
+          ],
+          "recommended_mechanism": null,
+          "alternative_mechanisms": [],
+          "contribution_record": null,
+          "note": null
+        },
+        "resources": [
+          {
+            "ref": "std:IEEE|1076-2019",
+            "kind": "Standard",
+            "label": "IEEE|1076-2019",
+            "detail": "Reference language definition if VHDL is chosen for RTL modeling.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "std:IEEE|1800-2023",
+            "kind": "Standard",
+            "label": "IEEE|1800-2023",
+            "detail": "Reference language definition if SystemVerilog is chosen.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "ex:1.3:x1",
+            "kind": "Illustrative context (CLO 1.3)",
+            "label": "An ALU, register file, counter or simple memory block described in VHDL or Verilog at RTL.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:1.3:x2",
+            "kind": "Illustrative context (CLO 1.3)",
+            "label": "If the instructor wishes to include simulation: a simulator or tool flow covered by course topic 4 (optional).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:1.3:x3",
+            "kind": "Illustrative context (CLO 1.3)",
+            "label": "VHDL as the language, using the standard that the CIP standards library lists for this course.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          }
+        ],
+        "placeholder_values": {
+          "COMPONENT_1": "instructor value for component_1",
+          "EVIDENCE_METHOD_1": "instructor value for evidence_method_1",
+          "HDL_CHOICE_1": "instructor value for hdl_choice_1",
+          "SPEC_1": "instructor value for spec_1"
+        },
+        "retained": [],
+        "added": [],
+        "next_added": 1
+      }
+    }
+  ],
+  "export": {
+    "term": "T261",
+    "instructor": "Dr. Walid Dyab",
+    "so_inputs": {
+      "SO1": {
+        "third_field": "Many component parts or sub-problems; no obvious solution.",
+        "touched": false
+      },
+      "SO2": {
+        "third_field": "Safety; Welfare; Economic.",
+        "touched": false
+      },
+      "SO3": {
+        "third_field": "Electrical engineering classmates / peers",
+        "touched": false
+      },
+      "SO4": {
+        "third_field": "global; societal",
+        "touched": false
+      }
+    },
+    "package_ref": "9b9c4c83891d"
+  }
+}

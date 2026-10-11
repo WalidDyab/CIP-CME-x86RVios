@@ -565,7 +565,7 @@ class AssessmentDesignEngine:
         per = 'student' if cls == 'Individual' else 'team'
         deliverables = [{'id': 'D1', 'title': names.get(family, 'Submission'), 'per': per, 'contents': artifacts, 'mandatory': True}]
         if cls == 'Group':
-            deliverables.append({'id': 'D2', 'title': 'Contribution record (who produced which part)', 'per': 'team', 'contents': [], 'mandatory': True})
+            deliverables.append({'id': 'D2', 'title': 'Contribution record (optional; who produced which part)', 'per': 'team', 'contents': [], 'mandatory': False})
             deliverables.append({'id': 'D3', 'title': 'Individual explanation (one per student)', 'per': 'student', 'contents': [a['activity_id'] for a in activities], 'mandatory': True})
         # --- objective and title
         phrases = [c['clo_text'].rstrip('. ') for c in clos]

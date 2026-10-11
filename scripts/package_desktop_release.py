@@ -12,6 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = {'.git', '.github', '.venv', 'venv', 'node_modules', '__pycache__',
              'scripts', 'tests', 'docs', 'packaging', 'dist', 'output', 'generated'}
+QAC_TEMPLATE_DIR = 'templates/qac-so-assessment/'
 EXTENSIONS = {'.html', '.css', '.js', '.json', '.png', '.svg', '.pdf', '.docx', '.woff', '.woff2'}
 
 
@@ -31,7 +32,9 @@ def safe_path(value):
                 or part.casefold() in FORBIDDEN or part.startswith('.')
                 or re.fullmatch(r'(?i)(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?', part)):
             raise ValueError(f'Unsafe or forbidden path: {value}')
-    if Path(value).suffix.lower() not in EXTENSIONS:
+    suffix = Path(value).suffix.lower()
+    # the original QAC workbooks are runtime data for the assessment-package export (copied, never opened for editing)
+    if suffix not in EXTENSIONS and not (suffix == '.xlsx' and value.startswith(QAC_TEMPLATE_DIR)):
         raise ValueError(f'Non-runtime file: {value}')
     return value
 

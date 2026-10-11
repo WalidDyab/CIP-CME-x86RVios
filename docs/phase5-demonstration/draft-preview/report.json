@@ -1,0 +1,30 @@
+{
+  "scenario": "draft",
+  "gate": {
+    "level": "needs_information",
+    "label": "Needs Instructor Information",
+    "note": "Readiness is a structural check only. It is not academic review or QAC approval, and instructor confirmations are not independently verified.",
+    "reasons": [
+      "A1: 1 required evidence item(s) are carried by questions that still contain unfilled placeholders.",
+      "A1: 6 instructor placeholder(s) are not filled: APPLICATION_1, DESIGN_FORM_1, PART_ALLOCATION, SPEC_1, SYSTEM_1, TEAM_SIZE."
+    ],
+    "can_preview": true,
+    "can_draft": true,
+    "can_final": false,
+    "blocking_issues": []
+  },
+  "snapshot_id": "dd080b5a3ac8",
+  "issues": [],
+  "notices": [
+    {
+      "scope": "SO2",
+      "message": "CLO wording does not fit the narrow Mapped CLO cell (J5); only the CLO numbers are shown there. The approved wording is in the Word document."
+    }
+  ],
+  "files": [
+    {
+      "word": "Assessment Descriptions-EE322-T261 DRAFT preview.docx",
+      "draft": true
+    }
+  ]
+}

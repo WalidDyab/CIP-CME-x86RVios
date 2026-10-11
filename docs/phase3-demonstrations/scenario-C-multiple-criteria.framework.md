@@ -31,11 +31,11 @@ Evaluate the datapath-and-controller design against each requirement that you st
 
 ## Expected deliverables
 - **D1** Project report with the sections requested above (per team): problem and requirements definition; component design; finite-state-machine controller design; alternatives and justification; principles, working and links to decisions; analysis and integration; requirement-by-requirement evaluation; risks and trade-offs; design iteration record
-- **D2** Contribution record (who produced which part) (per team)
+- **D2** Contribution record (optional; who produced which part) (per team)
 - **D3** Individual explanation (one per student) (per student)
 
 ## Group assessment instructions
-- The team produces one shared deliverable. Each member is assigned an identified part and keeps a short contribution record; the instructor states how the parts are integrated.
+- The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.
 - Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]].
 - **A shared group mark does not establish an individual student's PI attainment. Each student therefore also provides individual evidence for every selected rubric criterion (see the individual explanation); one activity may support several criteria.**
 

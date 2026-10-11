@@ -274,10 +274,10 @@
       },
       {
         "id": "D2",
-        "title": "Contribution record (who produced which part)",
+        "title": "Contribution record (optional; who produced which part)",
         "per": "team",
         "contents": [],
-        "mandatory": true
+        "mandatory": false
       },
       {
         "id": "D3",
@@ -292,7 +292,7 @@
     "classification_instructions": {
       "classification": "Group",
       "text": [
-        "The team produces one shared deliverable. Each member is assigned an identified part and keeps a short contribution record; the instructor states how the parts are integrated.",
+        "The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.",
         "Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]]."
       ],
       "shared_mark_warning": "A shared group mark does not establish an individual student's PI attainment. Each student therefore also provides individual evidence for every selected rubric criterion (see the individual explanation); one activity may support several criteria.",
@@ -344,11 +344,11 @@
         ],
         "contribution_record": {
           "id": "contribution_record",
-          "title": "Contribution record",
-          "recommended": true,
-          "required_with": "any mechanism",
+          "title": "Contribution record (optional)",
+          "recommended": false,
+          "optional": true,
           "evidence_value": "attribution only",
-          "description": "A record of who produced which part, kept with the shared deliverable.",
+          "description": "An optional record of who produced which part, kept with the shared deliverable.",
           "limitation": "Shows who did what but does not by itself show that a student attained a criterion."
         },
         "alternative_mechanisms": [

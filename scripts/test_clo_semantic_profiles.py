@@ -13,7 +13,9 @@ import generate_clo_semantic_profiles as gen
 
 ROOT = csp.ROOT
 PHASE1_COMMIT = 'd3abefa'
-PHASE2_MAY_MODIFY = {'data/README.md'}
+PHASE2_MAY_MODIFY = {'data/README.md', 'assets/pages/undergraduate-ee-course-dashboard.js', 'packaging/desktop-runtime-files.json',
+                      'scripts/test_qac_rubrics.py', 'scripts/test_clo_semantic_profiles.py', 'scripts/test_assessment_design_engine.py',
+                      'scripts/package_desktop_release.py'}  # Phase 4/5: allowlist assertions in these tests were updated; Phase 5 lets the packager ship the QAC workbooks as runtime data
 
 
 def load(path):
@@ -442,7 +444,8 @@ class ApprovedDataUnchangedTests(unittest.TestCase):
 
     def test_profile_files_are_not_in_runtime_allowlist(self):
         allow = load(ROOT / 'packaging' / 'desktop-runtime-files.json')
-        self.assertFalse([p for p in allow if 'semantic-profiles' in p or 'clo_semantic' in p])
+        # Phase 4: the profile JSON is runtime data for the Prepare Assessment page; the Python tooling is not.
+        self.assertEqual([p for p in allow if 'semantic-profiles' in p or 'clo_semantic' in p], ['data/ee-clo-semantic-profiles.json'])
 
 
 if __name__ == '__main__':

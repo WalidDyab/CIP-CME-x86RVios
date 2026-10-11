@@ -35,7 +35,7 @@ CLASSIFICATION_POLICY = {
         'qac_checklist_use': 'Apply the QAC checklist questions to the student\'s own submission; where the rubric offers individual-verification questions, use them as the student-specific questions. (How QAC intends the Team checklist to apply to a wholly individual assessment is not stated; see QAC-08.)',
     },
     'Group': {
-        'collaboration': 'The team produces one shared deliverable. Each member is assigned an identified part and keeps a short contribution record; the instructor states how the parts are integrated.',
+        'collaboration': 'The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.',
         'individual_contribution': 'A shared group mark does not establish an individual student\'s PI attainment. Each student therefore also provides individual evidence for every selected rubric criterion (see the individual explanation); one activity may support several criteria.',
         'qac_checklist_use': 'Team-evidence checklist questions apply to the shared deliverable; individual-verification checklist questions apply to each student separately. No QAC scoring rule is added here.',
     },
@@ -257,8 +257,8 @@ INDIVIDUAL_MECHANISMS = [
      'evidence_value': 'direct',
      'description': 'Each student demonstrates their part and answers questions on it.',
      'limitation': 'Requires scheduled time per student.'},
-    {'id': 'contribution_record', 'title': 'Contribution record', 'recommended': True, 'required_with': 'any mechanism',
+    {'id': 'contribution_record', 'title': 'Contribution record (optional)', 'recommended': False, 'optional': True,
      'evidence_value': 'attribution only',
-     'description': 'A record of who produced which part, kept with the shared deliverable.',
+     'description': 'An optional record of who produced which part, kept with the shared deliverable.',
      'limitation': 'Shows who did what but does not by itself show that a student attained a criterion.'},
 ]
