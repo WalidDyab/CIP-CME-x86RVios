@@ -26,7 +26,9 @@ def git(*args):
     return subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
 
 
-LIB = load(csp.LIBRARY_FILE)
+LIB_FULL = load(csp.LIBRARY_FILE)
+# These Phase 2 acceptance tests describe the EE 322 profiles; the EE 351 profiles are covered by test_ee351_semantic_profiles.py
+LIB = dict(LIB_FULL, profiles=[p for p in LIB_FULL['profiles'] if p['course']['course_code'] == 'EE 322'])
 CUR = load(csp.CURRICULUM_FILE)
 COURSE = next(c for c in CUR['curriculum']['courses'] if c['course_code'] == 'EE 322')
 STANDARDS = load(csp.STANDARDS_FILE)
@@ -195,7 +197,7 @@ class SeparationTests(unittest.TestCase):
             self.assertEqual(matched, expected, p['profile_id'])
 
     def test_uncertainties_and_review_status(self):
-        self.assertEqual(LIB['review_status']['state'], 'provisionally_approved')
+        self.assertEqual(LIB['review_status']['by_course']['EE 322'], 'provisionally_approved')
         principles = {x['id'] for x in LIB['interpretation_principles']}
         self.assertEqual(principles, {'P%d' % n for n in range(1, 10)})
         open_items = []

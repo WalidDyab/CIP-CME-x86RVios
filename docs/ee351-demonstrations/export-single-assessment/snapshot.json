@@ -1,0 +1,420 @@
+{
+  "format": "cip-assessment-package-snapshot/1",
+  "course": {
+    "code": "EE 351",
+    "title": "Communication Systems"
+  },
+  "term": "T261",
+  "instructor": "Dr. Mourad Rizk",
+  "so_inputs": {
+    "SO1": {
+      "third_field": "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+      "touched": true
+    },
+    "SO2": {
+      "third_field": "Safety (interference with other radio users); Global (spectrum allocation).",
+      "touched": true
+    },
+    "SO3": {
+      "third_field": "Electrical engineering classmates / peers; Faculty / academic reviewers",
+      "touched": true
+    }
+  },
+  "assessments": [
+    {
+      "id": "A1",
+      "number": 1,
+      "ref": "A1",
+      "label": "Assessment 1",
+      "readiness": {
+        "level": "ready",
+        "blockers": [],
+        "missing": [],
+        "info": [
+          "1 academic warning(s) to review (for example CLO verb versus PI demand)."
+        ],
+        "revalidation_required": false
+      },
+      "content": {
+        "title": "EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link",
+        "objective": "Demonstrate that you can solve communication system problems from specified system parameters and requirements; and evaluate various channel effects on communication system performance using analytical and simulation methods.",
+        "description": "",
+        "context": "",
+        "justification": "The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13.",
+        "method": "Homework and Classwork Assignments",
+        "classification": "Individual",
+        "integration": "recommended",
+        "clos": [
+          {
+            "clo_number": "2.2",
+            "text": "Solve communication system problems from specified system parameters and requirements.",
+            "mapped_sos": [
+              "SO1"
+            ],
+            "pi_codes": [
+              "PI13"
+            ]
+          },
+          {
+            "clo_number": "2.3",
+            "text": "Evaluate various channel effects on communication system performance using analytical and simulation methods.",
+            "mapped_sos": [
+              "SO1"
+            ],
+            "pi_codes": [
+              "PI11",
+              "PI12",
+              "PI13"
+            ]
+          }
+        ],
+        "sos": [
+          {
+            "id": "SO1",
+            "statement": "Ability to identify, formulate, and solve complex engineering problems by applying principles of engineering, science, and mathematics."
+          }
+        ],
+        "pis": [
+          {
+            "id": "PI11",
+            "so": "SO1",
+            "statement": "Identify the key requirements, interacting variables, and technical issues of a complex engineering problem."
+          },
+          {
+            "id": "PI12",
+            "so": "SO1",
+            "statement": "Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "id": "PI13",
+            "so": "SO1",
+            "statement": "Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "solution of communication-system problems from specified parameters and evaluation of channel effects on system performance",
+            "clos": [
+              "2.2",
+              "2.3"
+            ],
+            "scenario": "System: an amplitude-modulated broadcast link in which a 5 kHz message signal is received after transmission over a noisy channel. System parameters: message bandwidth 5 kHz, carrier frequency 1 MHz, modulation index 0.8, channel bandwidth 12 kHz and additive white Gaussian noise. Requirements: the message is recovered with an output signal-to-noise ratio that the student must state and justify. Performance measure: output signal-to-noise ratio of the demodulated message. Simulation tool: Python with NumPy and SciPy.",
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": "Define the problem and requirements",
+                "questions": [
+                  {
+                    "q_id": "T1.a",
+                    "text": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [
+                      "PI11"
+                    ],
+                    "criteria": [
+                      "PI11.C1"
+                    ]
+                  },
+                  {
+                    "q_id": "T1.b",
+                    "text": "Explain why these items matter and how the important variables interact.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [
+                      "PI11"
+                    ],
+                    "criteria": [
+                      "PI11.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": "Formulate the model",
+                "questions": [
+                  {
+                    "q_id": "T2",
+                    "text": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [
+                      "PI12"
+                    ],
+                    "criteria": [
+                      "PI12.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": "Solve the problem",
+                "questions": [
+                  {
+                    "q_id": "T3",
+                    "text": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI13"
+                    ],
+                    "criteria": [
+                      "PI13.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": "Evaluate the channel effects",
+                "questions": [
+                  {
+                    "q_id": "T4.a",
+                    "text": "Evaluate the channel effects in the scenario on the performance of the communication system by an analytical method: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [
+                      "PI13"
+                    ],
+                    "criteria": [
+                      "PI13.C1"
+                    ]
+                  },
+                  {
+                    "q_id": "T4.b",
+                    "text": "Evaluate the same channel effects by simulation: describe the simulation model and its settings, present the simulation results, and compare them with your analytical result, stating any difference and its likely cause.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [],
+                    "criteria": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "added": [],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": "Completed assignment",
+            "per": "student",
+            "contents": [
+              "problem identification",
+              "explanation of significance and interactions",
+              "model formulation",
+              "worked solution",
+              "analytical evaluation of the channel effects",
+              "simulation results and comparison with the analytical result"
+            ],
+            "mandatory": true
+          }
+        ],
+        "instructions": [
+          "Each student submits their own work; the evidence for every criterion is produced and explained by that student."
+        ],
+        "shared_mark_warning": null,
+        "individual_evidence": null,
+        "resources": [
+          {
+            "kind": "Standard",
+            "label": "ITU-R|P.525-5",
+            "detail": "Optional resource. Library teaching use: free-space attenuation in link-budget examples; relevant only if a free-space radio channel is chosen.",
+            "note": ""
+          }
+        ],
+        "placeholders": [
+          {
+            "id": "PERFORMANCE_MEASURE_1",
+            "description": "the performance measure of the communication system; the CLO names none",
+            "value": "output signal-to-noise ratio of the demodulated message"
+          },
+          {
+            "id": "REQUIREMENTS_1",
+            "description": "the specified requirements that the solution must address; the CLO names none",
+            "value": "the message is recovered with an output signal-to-noise ratio that the student must state and justify"
+          },
+          {
+            "id": "SIMULATION_TOOL_1",
+            "description": "the simulation tool or language; the CLO names none",
+            "value": "Python with NumPy and SciPy"
+          },
+          {
+            "id": "SYSTEM_1",
+            "description": "the single system or problem for this part, giving the solved communication-system problem and the evaluation of the channel effects on performance",
+            "value": "an amplitude-modulated broadcast link in which a 5 kHz message signal is received after transmission over a noisy channel"
+          },
+          {
+            "id": "SYSTEM_PARAMETERS_1",
+            "description": "the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none",
+            "value": "message bandwidth 5 kHz, carrier frequency 1 MHz, modulation index 0.8, channel bandwidth 12 kHz and additive white Gaussian noise"
+          }
+        ],
+        "retained": [],
+        "evidence": [
+          {
+            "evidence_key": "PI11.C1.a",
+            "criterion_id": "PI11.C1",
+            "pi": "PI11",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1.a"
+            ],
+            "expected_evidence": "Labelled list or table of requirements, variables and technical issues tied to the stated problem.",
+            "criterion_label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem"
+          },
+          {
+            "evidence_key": "PI11.C1.b",
+            "criterion_id": "PI11.C1",
+            "pi": "PI11",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1.b"
+            ],
+            "expected_evidence": "Explanation naming the important interactions and their effect on the solution.",
+            "criterion_label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem"
+          },
+          {
+            "evidence_key": "PI12.C1.a",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T2"
+            ],
+            "expected_evidence": "Model description with assumptions, parameters and governing relationships stated explicitly.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI12.C1.b",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E1"
+            ],
+            "expected_evidence": "Justification of key modelling choices and a statement of model scope.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI13.C1.a",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T3",
+              "T4.a"
+            ],
+            "expected_evidence": "Worked solution or recorded procedure with the principles and method named.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          },
+          {
+            "evidence_key": "PI13.C1.b",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E2"
+            ],
+            "expected_evidence": "Interpretation of the result and the stated basis for judging it correct and complete.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "rubric_versions": [
+          {
+            "id": "qac-so1-ver01-rubric",
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01"
+          }
+        ],
+        "open_qac_questions": [
+          {
+            "id": "QAC-08",
+            "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+          },
+          {
+            "id": "QAC-13",
+            "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+          },
+          {
+            "id": "QAC-LEVEL",
+            "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+          }
+        ]
+      }
+    }
+  ],
+  "sos": [
+    "SO1"
+  ],
+  "workbooks": [
+    {
+      "so": "SO1",
+      "assessments": [
+        "A1"
+      ],
+      "pis": [
+        "PI11",
+        "PI12",
+        "PI13"
+      ],
+      "clos": [
+        "2.2",
+        "2.3"
+      ],
+      "texts": {
+        "course_name": "Communication Systems",
+        "course_code": "EE 351",
+        "semester": "T261",
+        "instructor": "Dr. Mourad Rizk",
+        "mapped_pis_row5": "PI11 – Identify the key requirements, interacting variables, and technical issues of a complex engineering problem.\nPI12 – Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.\nPI13 – Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+        "mapped_clos_row5": "CLO 2.2 – Solve communication system problems from specified system parameters and requirements.\nCLO 2.3 – Evaluate various channel effects on communication system performance using analytical and simulation methods.",
+        "assessment_instruments": "A1 - EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link (Homework and Classwork Assignments; Individual)\n1 individual deliverable",
+        "third_field": "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+        "pi_assessment_justification": "PI11:\nA1: criteria: PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem – tasks T1.\n\nPI12:\nA1: criteria: PI12 Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships. – tasks T2.\n\nPI13:\nA1: criteria: PI13 Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods. – tasks T3, T4.\n\nInstructor justification of the assessment selection:\nA1 (EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link): The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13."
+      },
+      "clo_ids_text": "CLO 2.2\nCLO 2.3",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "notices": [],
+  "gate": {
+    "level": "ready",
+    "label": "Structurally Ready",
+    "note": "Readiness is a structural check only. It is not academic review or QAC approval, and instructor confirmations are not independently verified.",
+    "reasons": [],
+    "can_preview": true,
+    "can_draft": false,
+    "can_final": true,
+    "blocking_issues": []
+  },
+  "id": "cb076d1bff28"
+}

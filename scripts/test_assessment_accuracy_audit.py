@@ -45,7 +45,7 @@ def collect_ids(value):
 
 def results():
     out = []
-    for r in grid() + special():
+    for r in grid() + special() + grid('EE 351', max_size=3):
         res = ENGINE.design(**r)
         if res['status'] == 'ok':
             out.append((r, res))
@@ -58,7 +58,7 @@ class AccuracyAudit(unittest.TestCase):
         cls.ok = results()
 
     def test_there_is_something_to_audit(self):
-        self.assertGreater(len(self.ok), 800)
+        self.assertGreater(len(self.ok), 950)
 
     def test_required_evidence_rests_on_official_basis_only(self):
         for r, res in self.ok:

@@ -1,0 +1,281 @@
+{
+  "scenario": "ee351",
+  "gate": {
+    "level": "ready",
+    "label": "Structurally Ready",
+    "note": "Readiness is a structural check only. It is not academic review or QAC approval, and instructor confirmations are not independently verified.",
+    "reasons": [],
+    "can_preview": true,
+    "can_draft": false,
+    "can_final": true,
+    "blocking_issues": []
+  },
+  "snapshot_id": "f91aba902baa",
+  "issues": [],
+  "notices": [
+    {
+      "scope": "SO1",
+      "message": "Deliverable titles do not fit cell A10:B10; each assessment is listed with its method, Individual/Group classification, the number of team and individual deliverables and, for Group assessments, the individual-evidence arrangement. The deliverable titles are in the Word document."
+    },
+    {
+      "scope": "SO1",
+      "message": "CLO wording does not fit the narrow Mapped CLO cell (J5); only the CLO numbers are shown there. The approved wording is in the Word document."
+    },
+    {
+      "scope": "SO3",
+      "message": "CLO wording does not fit the narrow Mapped CLO cell (J5); only the CLO numbers are shown there. The approved wording is in the Word document."
+    }
+  ],
+  "files": [
+    {
+      "so": "SO1",
+      "file": "PI-SO1 Assessment-EE351-T261 ver01.xlsx",
+      "ok": true,
+      "texts": {
+        "course_name": "Communication Systems",
+        "course_code": "EE 351",
+        "semester": "T261",
+        "instructor": "Dr. Mourad Rizk",
+        "mapped_pis_row5": "PI11 – Identify the key requirements, interacting variables, and technical issues of a complex engineering problem.\nPI12 – Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.\nPI13 – Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+        "mapped_clos_row5": "CLO 2.1\nCLO 2.2\nCLO 2.3",
+        "assessment_instruments": "A1 - EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link (Homework and Classwork Assignments; Individual)\n1 individual deliverable\n\nA2 - EE 351 Simulation Assignment: Channel Model and Solution for an FM Link (Simulation/Computational Assignments; Individual)\n1 individual deliverable",
+        "third_field": "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+        "pi_assessment_justification": "PI11:\nA1: students show: Labelled list or table of requirements, variables and technical issues tied to the stated problem; Explanation naming the important interactions and their effect on the solution – tasks T1.\n\nPI12:\nA1, A2: students show: Model description with assumptions, parameters and governing relationships stated explicitly; Justification of key modelling choices and a statement of model scope – A1 tasks T2; A2 tasks T1.\n\nPI13:\nA1, A2: students show: Worked solution or recorded procedure with the principles and method named; Interpretation of the result and the stated basis for judging it correct and complete – A1 tasks T3, T4; A2 tasks T2.\n\nInstructor justification of the assessment selection:\nA1 (EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link): The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13.\nA2 (EE 351 Simulation Assignment: Channel Model and Solution for an FM Link): Students formulate a mathematical model of a distorting, noisy channel for a frequency-modulated signal and solve a bandwidth and recovery problem from stated parameters using simulation, covering PI12 and PI13."
+      },
+      "report": {
+        "main_part": "xl/worksheets/sheet1.xml",
+        "written": [
+          {
+            "field_id": "course_name",
+            "cell": "C1",
+            "range": "C1:E1"
+          },
+          {
+            "field_id": "course_code",
+            "cell": "C2",
+            "range": "C2:E2"
+          },
+          {
+            "field_id": "semester",
+            "cell": "H1",
+            "range": "H1:J1"
+          },
+          {
+            "field_id": "instructor",
+            "cell": "H2",
+            "range": "H2:J2"
+          },
+          {
+            "field_id": "mapped_pis_row5",
+            "cell": "F5",
+            "range": "F5:I5"
+          },
+          {
+            "field_id": "mapped_clos_row5",
+            "cell": "J5",
+            "range": "J5"
+          },
+          {
+            "field_id": "assessment_instruments",
+            "cell": "A10",
+            "range": "A10:B10"
+          },
+          {
+            "field_id": "complex_problem_characteristics",
+            "cell": "C10",
+            "range": "C10:E10"
+          },
+          {
+            "field_id": "pi_assessment_justification",
+            "cell": "F10",
+            "range": "F10:J10"
+          }
+        ],
+        "cleared": [
+          "A6",
+          "B6",
+          "C6",
+          "D6",
+          "E6",
+          "F6",
+          "G6",
+          "H6",
+          "I6",
+          "J6"
+        ],
+        "calc_chain_entries_removed": 1,
+        "shared_strings_unchanged": true
+      }
+    },
+    {
+      "so": "SO2",
+      "file": "PI-SO2 Assessment-EE351-T261 ver02 - Group.xlsx",
+      "ok": true,
+      "texts": {
+        "course_name": "Communication Systems",
+        "course_code": "EE 351",
+        "semester": "T261",
+        "instructor": "Dr. Mourad Rizk",
+        "mapped_pis_row5": "PI21 – Apply engineering design to produce a solution that meets specified needs",
+        "mapped_clos_row5": "CLO 3.1 – Design communication systems through team-based laboratory experiments using software-defined radio.",
+        "assessment_instruments": "A3 - EE 351 Laboratory Project: SDR Link Design and Reporting (Design Project Assignment; Group)\nTeam-based: Project report with the sections requested above\nIndividual: Individual explanation (one per student)",
+        "third_field": "Safety (interference with other radio users); Global (spectrum allocation).",
+        "pi_assessment_justification": "PI21:\nA3: students show: Problem definition with needs, requirements and stakeholders; Design description or drawings mapped to the requirements; Alternatives, a comparison and a justified selection; Named principles with calculations or results linked to design decisions; Analysis results and an integration description (for example interfaces or interactions between parts); Requirement-by-requirement evaluation with results and limitations; Risk list and explained trade-offs linked to decisions; Documented iteration: the change, the trigger and the justification – tasks T1, T2, T4, T5, T6.\n\nInstructor justification of the assessment selection:\nA3 (EE 351 Laboratory Project: SDR Link Design and Reporting): The team designs and tests a small software-defined-radio link in the laboratory and communicates the measured results to two different audiences, which evidences PI21 for design and PI31 to PI33 for communication."
+      },
+      "report": {
+        "main_part": "xl/worksheets/sheet1.xml",
+        "written": [
+          {
+            "field_id": "course_name",
+            "cell": "C1",
+            "range": "C1:E1"
+          },
+          {
+            "field_id": "course_code",
+            "cell": "C2",
+            "range": "C2:E2"
+          },
+          {
+            "field_id": "semester",
+            "cell": "H1",
+            "range": "H1:J1"
+          },
+          {
+            "field_id": "instructor",
+            "cell": "H2",
+            "range": "H2:J2"
+          },
+          {
+            "field_id": "mapped_pis_row5",
+            "cell": "F5",
+            "range": "F5:I5"
+          },
+          {
+            "field_id": "mapped_clos_row5",
+            "cell": "J5",
+            "range": "J5"
+          },
+          {
+            "field_id": "assessment_instruments",
+            "cell": "A10",
+            "range": "A10:B10"
+          },
+          {
+            "field_id": "design_factors",
+            "cell": "C10",
+            "range": "C10:E10"
+          },
+          {
+            "field_id": "pi_assessment_justification",
+            "cell": "F10",
+            "range": "F10:J10"
+          }
+        ],
+        "cleared": [
+          "A6",
+          "B6",
+          "C6",
+          "D6",
+          "E6",
+          "F6",
+          "G6",
+          "H6",
+          "I6",
+          "J6"
+        ],
+        "calc_chain_entries_removed": 1,
+        "shared_strings_unchanged": true
+      }
+    },
+    {
+      "so": "SO3",
+      "file": "PI-SO3 Assessment-EE351-T261 ver01.xlsx",
+      "ok": true,
+      "texts": {
+        "course_name": "Communication Systems",
+        "course_code": "EE 351",
+        "semester": "T261",
+        "instructor": "Dr. Mourad Rizk",
+        "mapped_pis_row5": "PI31 – Communicate engineering information using appropriate technical content.\nPI32 – Use appropriate communication methods and engineering representations to effectively convey information.\nPI33 – Adapt communication to the knowledge and needs of different audiences.",
+        "mapped_clos_row5": "CLO 3.2",
+        "assessment_instruments": "A3 - EE 351 Laboratory Project: SDR Link Design and Reporting (Design Project Assignment; Group)\nTeam-based: Project report with the sections requested above\nIndividual: Individual explanation (one per student)",
+        "third_field": "Electrical engineering classmates / peers; Faculty / academic reviewers",
+        "pi_assessment_justification": "PI31:\nA3: students show: Communication product containing the essential information with appropriate technical content; Explanations and evidence-linked conclusions – tasks T7.\n\nPI32:\nA3: students show: Representations that are readable, labelled (axes, units, legends, captions where needed) and referenced; Explanations that tie each representation to the information it conveys – tasks T7.\n\nPI33:\nA3: students show: Stated audience and a communication product whose terminology and depth fit it; Audience-suited explanations, examples or visuals – tasks T7.\n\nInstructor justification of the assessment selection:\nA3 (EE 351 Laboratory Project: SDR Link Design and Reporting): The team designs and tests a small software-defined-radio link in the laboratory and communicates the measured results to two different audiences, which evidences PI21 for design and PI31 to PI33 for communication."
+      },
+      "report": {
+        "main_part": "xl/worksheets/sheet1.xml",
+        "written": [
+          {
+            "field_id": "course_name",
+            "cell": "C1",
+            "range": "C1:E1"
+          },
+          {
+            "field_id": "course_code",
+            "cell": "C2",
+            "range": "C2:E2"
+          },
+          {
+            "field_id": "semester",
+            "cell": "H1",
+            "range": "H1:J1"
+          },
+          {
+            "field_id": "instructor",
+            "cell": "H2",
+            "range": "H2:J2"
+          },
+          {
+            "field_id": "mapped_pis_row5",
+            "cell": "F5",
+            "range": "F5:I5"
+          },
+          {
+            "field_id": "mapped_clos_row5",
+            "cell": "J5",
+            "range": "J5"
+          },
+          {
+            "field_id": "assessment_instruments",
+            "cell": "A10",
+            "range": "A10:B10"
+          },
+          {
+            "field_id": "audience",
+            "cell": "C10",
+            "range": "C10:E10"
+          },
+          {
+            "field_id": "pi_assessment_justification",
+            "cell": "F10",
+            "range": "F10:J10"
+          }
+        ],
+        "cleared": [
+          "A6",
+          "B6",
+          "C6",
+          "D6",
+          "E6",
+          "F6",
+          "G6",
+          "H6",
+          "I6",
+          "J6"
+        ],
+        "calc_chain_entries_removed": 0,
+        "shared_strings_unchanged": true
+      }
+    },
+    {
+      "word": "Assessment Descriptions-EE351-T261.docx",
+      "draft": false
+    }
+  ],
+  "roundtrip": {
+    "status": "compatible",
+    "package_reference_equal": true,
+    "all_files_byte_identical": true,
+    "files_compared": 4
+  }
+}

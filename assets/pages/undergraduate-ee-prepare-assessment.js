@@ -6,7 +6,8 @@
   const EM = window.AssessmentExportModel;
   const XW = window.QacWorkbookExporter;
   const DX = window.AssessmentDocxExporter;
-  const STORAGE_KEY = 'cip.prepareAssessment.EE322.v1';
+  let courseCode = 'EE 322';
+  let STORAGE_KEY = 'cip.prepareAssessment.EE322.v1';
   const DATA_FILES = {
     curriculum: 'ee_curriculum.json', rubrics: 'ee-qac-rubrics.json', rules: 'ee-assessment-design-rules.json', bank: 'ee-technical-component-bank.json',
     profiles: 'ee-clo-semantic-profiles.json', assessment: 'ee-assessment.json', alignment: 'ee_alignment_evidence.json',
@@ -317,7 +318,7 @@
       '<p><strong>' + s.prepared + '</strong> of ' + s.total + ' assessment(s) have generated suggestions.</p>' +
       (rows ? '<div class="table-wrap"><table class="pa-table"><thead><tr><th>Assessment</th><th>CLOs</th><th>Method</th><th>SOs / PIs</th><th>Readiness and missing information</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="muted">No assessments yet. Add one to begin.</p>') +
       '<ul class="pa-coverage">' + cov('CLOs covered', s.covered_clos, 'none yet') + cov('CLOs not yet covered', s.uncovered_clos, 'all covered') + cov('Student Outcomes covered', s.covered_sos, 'none yet') +
-      cov('Outcomes planned for EE 322 and not yet covered', s.uncovered_planned_sos, 'all covered') +
+      cov('Outcomes planned for ' + course.course_code + ' and not yet covered', s.uncovered_planned_sos, 'all covered') +
       (s.planned_sos_without_rubric.length ? '<li class="muted">' + esc(s.planned_sos_without_rubric.join(', ')) + ' cannot be prepared in this pilot because no official QAC rubric exists for it yet.</li>' : '') +
       '<li><strong>Required rubric evidence carried by questions:</strong> ' + s.required_evidence.covered + ' of ' + s.required_evidence.total + (s.required_evidence.confirmed ? ' (plus ' + s.required_evidence.confirmed + ' you confirmed yourself, not verified)' : '') + '</li>' +
       (s.revalidation_needed.length ? '<li class="pa-flag-text">Needs revalidation after opening a draft: ' + esc(s.revalidation_needed.join(', ')) + '.</li>' : '') +
@@ -478,7 +479,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'EE322-assessment-draft.json';
+      link.download = courseCode.replace(/\s+/g, '') + '-assessment-draft.json';
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -503,7 +504,7 @@
     reader.onload = () => {
       input.value = '';
       let r;
-      try { r = M.prepareImport(String(reader.result), { data, engine }); } catch (e) { refuse('The file could not be checked.'); return; }
+      try { r = M.prepareImport(String(reader.result), { data, engine, course_code: courseCode }); } catch (e) { refuse('The file could not be checked.'); return; }
       if (r.status === 'rejected') { setNotice('The draft was not opened. ' + r.reasons.join(' ') + ' Your current work is unchanged.', 'warn'); return; }
       if (!window.confirm(confirmText(r))) { setNotice('Opening the draft was cancelled. Your current work is unchanged.'); return; }
       state = r.state;
@@ -662,10 +663,13 @@
   async function init() {
     const root = $('#paRoot');
     const param = window.portal.getParam('course');
-    if (param && param.replace(/\s+/g, '').toUpperCase() !== 'EE322') {
-      root.innerHTML = '<section class="card"><h2>Not available for this course</h2><p class="muted">Prepare Assessment is limited to EE 322 Microprocessors Design in this pilot.</p></section>';
+    const wanted = param ? M.SUPPORTED_COURSES.find(c => c.replace(/\s+/g, '') === param.replace(/\s+/g, '').toUpperCase()) : M.PILOT_COURSE;
+    if (!wanted) {
+      root.innerHTML = '<section class="card"><h2>Not available for this course</h2><p class="muted">Prepare Assessment is available for ' + M.SUPPORTED_COURSES.map(c => esc(c)).join(' and ') + ' in this pilot.</p></section>';
       return;
     }
+    courseCode = wanted;
+    STORAGE_KEY = 'cip.prepareAssessment.' + courseCode.replace(/\s+/g, '') + '.v1';
     try {
       const entries = await Promise.all(Object.entries(DATA_FILES).map(async ([k, f]) => [k, await window.portal.loadJSON('../data/' + f)]));
       data = Object.fromEntries(entries);
@@ -678,14 +682,18 @@
       const [manifest, mapping] = await Promise.all([window.portal.loadJSON('../data/ee-qac-templates.json'), window.portal.loadJSON('../data/ee-qac-main-sheet-mapping.json')]);
       pkg = { manifest, mapping };
     } catch (e) { pkg = null; }
-    course = M.courseOf(data, M.PILOT_COURSE);
+    course = M.courseOf(data, courseCode);
     $('#paCourseName').textContent = course.course_code + ' ' + course.course_title;
-    state = M.createWorkspace(M.PILOT_COURSE);
+    const back = $('#paBackLink');
+    back.href = 'course-dashboard.html?course=' + encodeURIComponent(course.course_code);
+    back.textContent = '← Back to ' + course.course_code + ' course dashboard';
+    document.title = 'Prepare Assessment – ' + course.course_code;
+    state = M.createWorkspace(courseCode, course.course_title);
     let restoredExport = null;
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const r = M.prepareImport(saved, { data, engine });
+        const r = M.prepareImport(saved, { data, engine, course_code: courseCode });
         if (r.status === 'rejected') sessionStorage.removeItem(STORAGE_KEY);
         else { state = r.state; if (r.export_settings) restoredExport = r.export_settings; setNotice(r.status === 'outdated' ? 'Restored your work from earlier in this browser session. Some information needs revalidation; see the notices.' : 'Restored your work from earlier in this browser session.', r.status === 'outdated' ? 'warn' : ''); }
       }

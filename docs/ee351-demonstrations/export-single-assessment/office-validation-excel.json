@@ -1,0 +1,48 @@
+﻿{
+    "file":  "PI-SO1 Assessment-EE351-T261 ver01.xlsx",
+    "app":  "Excel",
+    "opened":  true,
+    "sheets":  [
+                   "Main",
+                   "Rubric",
+                   "SO4 Rubric (hidden)",
+                   "SO1 Assessment Results",
+                   "SO4 Assessment Results (hidden)",
+                   "Student work Description (hidden)",
+                   "SO4 (hidden)",
+                   "SO5 (hidden)",
+                   "SO6 (hidden)",
+                   "SO7 (hidden)",
+                   "SO8 (hidden)",
+                   "Lookup Tables (hidden)"
+               ],
+    "main":  {
+                 "C1":  "Communication Systems",
+                 "C2":  "EE 351",
+                 "H1":  "T261",
+                 "H2":  "Dr. Mourad Rizk",
+                 "A5":  "SO1",
+                 "B5":  "Ability to identify, formulate, and solve complex engineering problems by applying principles of engineering, science, and mathematics.",
+                 "F5":  "PI11 – Identify the key requirements, interacting variables, and technical issues of a complex engineering problem.\nPI12 – Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.\nPI13 – Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+                 "J5":  "CLO 2.2 – Solve communication system problems from specified system parameters and requirements.\nCLO 2.3 – Evaluate various channel effects on communication system performance using analytical and simulation methods.",
+                 "A10":  "A1 - EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link (Homework and Classwork Assignments; Individual)\nIndividual: Completed assignment",
+                 "C10":  "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+                 "F10":  "PI11:\nA1: students show: Labelled list or table of requirements, variables and technical issues tied to the stated problem; Explanation naming the important interactions and their effect on the solution – tasks T1.\n\nPI12:\nA1: students show: Model description with assumptions, parameters and governing relationships stated explicitly; Justification of key modelling choices and a statement of model scope – tasks T2.\n\nPI13:\nA1: students show: Worked solution or recorded procedure with the principles and method named; Interpretation of the result and the stated basis for judging it correct and complete – tasks T3, T4.\n\nInstructor justification of the assessment selection:\nA1 (EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link): The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13."
+             },
+    "row6":  [
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 "",
+                 ""
+             ],
+    "row6_hidden":  true,
+    "calc_errors":  [
+
+                    ]
+}

@@ -2,13 +2,19 @@
   "schema_version": "1.0",
   "scope": {
     "program": "Electrical Engineering",
-    "course_code": "EE 322",
+    "course_codes": [
+      "EE 322",
+      "EE 351"
+    ],
     "pilot": true
   },
-  "description": "Deterministic semantic profiles for the approved CLOs of EE 322, input to the rule-based assessment preparation engine. Profiles reference course and CLO identifiers and carry fingerprints; the approved CLO wording, SO/PI mappings and assessment methods remain in ee_curriculum.json.",
+  "description": "Deterministic semantic profiles for the approved CLOs of EE 322 and EE 351, input to the rule-based assessment preparation engine. Profiles reference course and CLO identifiers and carry fingerprints; the approved CLO wording, SO/PI mappings and assessment methods remain in ee_curriculum.json.",
   "curriculum_reference": {
     "file": "data/ee_curriculum.json",
-    "course_code": "EE 322"
+    "course_codes": [
+      "EE 322",
+      "EE 351"
+    ]
   },
   "layers": {
     "explicit": "Phrases that literally occur in the approved CLO text, each with verified character offsets.",
@@ -21,7 +27,7 @@
     "Optional examples must not be presented as requirements of the CLO.",
     "Do not use a profile whose staleness status is not \"current\" without re-review.",
     "Resources (standards, design contexts, stakeholders) are optional references into existing CIP libraries; never present them as CLO requirements.",
-    "Apply the interpretation principles P1-P9 when reading a profile."
+    "Apply the interpretation principles P1-P9 that belong to the course (see applies_to) when reading a profile. EE 351 has no reviewer-supplied principles: its open questions stay open."
   ],
   "fingerprint": {
     "text": "sha256:nfc+collapse-whitespace:utf-8:v1",
@@ -35,60 +41,100 @@
   },
   "course_level_observations": [
     {
+      "course_code": "EE 322",
       "id": "course-1",
       "observation": "The approved course description, objectives and topic 9 refer to embedded systems, microcontrollers, firmware, interfacing and 8051 assembly programming, but none of the six CLOs mentions programming, assembly, microcontrollers, interfacing or peripherals. No profile adds such requirements.",
       "status": "open_for_academic_review"
     },
     {
+      "course_code": "EE 322",
       "id": "course-2",
       "observation": "CIP has no CLO-to-topic mapping. The course_topic_correspondence entries are title-based proposals and are not approved mappings.",
       "status": "open_for_academic_review"
     },
     {
+      "course_code": "EE 322",
       "id": "course-3",
       "observation": "The CIP ethical-code resource (IEEE Code of Ethics) is associated in the standards library with EE 490 and EE 492 only. No EE 322 profile is associated with an ethical code.",
+      "status": "informational"
+    },
+    {
+      "course_code": "EE 351",
+      "id": "ee351-1",
+      "observation": "CLO 2.4 maps to SO6 only, CLO 3.1 to SO2, SO5 and SO6, and CLO 3.2 to SO3 and SO5. QAC rubrics exist only for SO1-SO4, so no assessment design or QAC evidence is derived for SO5 and SO6; only the SO2 mapping of CLO 3.1 and the SO3 mapping of CLO 3.2 can be prepared with the QAC workbooks.",
+      "status": "open_for_academic_review"
+    },
+    {
+      "course_code": "EE 351",
+      "id": "ee351-2",
+      "observation": "CLO 2.4 refers to laboratory methods and CLO 3.1 to team-based laboratory experiments with software-defined radio, but the approved course description and course topics mention neither laboratory work nor software-defined radio. No profile adds content beyond the CLO wording.",
+      "status": "open_for_academic_review"
+    },
+    {
+      "course_code": "EE 351",
+      "id": "ee351-3",
+      "observation": "CIP has no CLO-to-topic mapping. The course_topic_correspondence entries are title-based proposals, not approved mappings. The wording of approved topic 10 (\"False true, ...\") is used verbatim.",
+      "status": "open_for_academic_review"
+    },
+    {
+      "course_code": "EE 351",
+      "id": "ee351-4",
+      "observation": "The CIP ethical-code resource (IEEE Code of Ethics) is associated in the standards library with EE 490 and EE 492 only. No EE 351 profile is associated with an ethical code.",
       "status": "informational"
     }
   ],
   "review_status": {
-    "state": "provisionally_approved",
-    "note": "Provisionally approved after the final academic consistency pass; open uncertainties and course-level observations remain for the academic reviewer."
+    "state": "by_course",
+    "by_course": {
+      "EE 322": "provisionally_approved",
+      "EE 351": "proposed_for_academic_review"
+    },
+    "note": "EE 322: provisionally approved after the final academic consistency pass. EE 351: proposed for academic review. Open uncertainties and course-level observations remain for the academic reviewer."
   },
   "interpretation_principles": [
     {
       "id": "P1",
+      "applies_to": "EE 322",
       "principle": "CLO 1.1: preserve the stated processor-component scope; add no compulsory components; do not narrow the meaning of \"operation\"."
     },
     {
       "id": "P2",
+      "applies_to": "EE 322",
       "principle": "CLO 1.2: do not automatically require memory sizing, implementation or a specific processor architecture."
     },
     {
       "id": "P3",
+      "applies_to": "EE 322",
       "principle": "CLO 1.3: do not mandate an HDL, a simulation tool or simulation evidence unless explicitly required."
     },
     {
       "id": "P4",
+      "applies_to": "EE 322",
       "principle": "CLO 2.1: do not assume physical or HDL implementation is mandatory."
     },
     {
       "id": "P5",
+      "applies_to": "EE 322",
       "principle": "CLO 2.2: treat FSMs as the stated design approach without assuming FPGA implementation."
     },
     {
       "id": "P6",
+      "applies_to": "EE 322",
       "principle": "CLO 3.1: treat verification as evidence of meeting stated requirements; the exact procedure is set by the assessment context."
     },
     {
       "id": "P7",
+      "applies_to": "all",
       "principle": "Approved NQF classifications are left unchanged and are not queried by the profiles."
     },
     {
       "id": "P8",
+      "applies_to": "EE 322",
       "principle": "Do not introduce 8051 assembly or embedded programming into a CLO unless its wording supports it."
     },
     {
       "id": "P9",
+      "applies_to": "all",
       "principle": "Referenced IEEE standards, design contexts and stakeholders are optional resources, never mandatory CLO requirements."
     }
   ],
@@ -1486,6 +1532,1554 @@
       "academic_review": {
         "status": "provisionally_approved",
         "basis": "Provisional approval by the academic reviewer, subject to the interpretation principles in the library header",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE351-CLO-1.1",
+      "course": {
+        "course_code": "EE 351",
+        "course_id": 21
+      },
+      "clo": {
+        "clo_number": 1.1,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 351].clos[clo_number=1.1]"
+      },
+      "source": {
+        "clo_text_snapshot": "Explain modulation and demodulation techniques using time- and frequency-domain representations.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "6dbefcfacd61e73cff8aeec2dfa272a66dffa76559eca13f88e271ae1ca72944"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "8b596897cc38ad3b76bd344614f1fc0f34fbe058935fa25f548aac0ee161fc70"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Explain",
+            "start": 0,
+            "end": 7
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "modulation and demodulation techniques",
+            "start": 8,
+            "end": 46
+          }
+        ],
+        "aspects": [],
+        "enumerations": [],
+        "stated_contexts": [
+          {
+            "id": "t1",
+            "kind": "representation_domain",
+            "text": "time- and frequency-domain representations",
+            "start": 53,
+            "end": 95
+          }
+        ],
+        "stated_conditions": [],
+        "not_stated": [
+          "No particular modulation or demodulation technique (amplitude, angle, pulse, analog or digital) is named.",
+          "No derivation, calculation or numerical result is mentioned.",
+          "The wording does not say whether both representations must appear in every explanation of every technique.",
+          "No software, instrument or measurement is mentioned."
+        ]
+      },
+      "interpretation": {
+        "status": "proposed_for_academic_review",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Understand (revised Bloom): the verb \"Explain\" asks for a reasoned account of how modulation and demodulation work, not recall or construction.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "high"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can explain how a message signal is carried by a modulated signal and how the message is recovered by demodulation, using time-domain and frequency-domain representations in the explanation.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "t1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "The wording names no particular modulation or demodulation technique, so none is made compulsory; the techniques explained are set by the assessment context. The two representations are the means of explanation that the CLO names; no separate derivation or calculation is assumed.",
+            "basis_explicit_ids": [
+              "o1",
+              "t1"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "foundational_knowledge",
+              "matched_cues": [
+                "explain"
+              ]
+            },
+            {
+              "family_id": "communication",
+              "matched_cues": [
+                "presentation",
+                "representation",
+                "explain"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 3,
+            "basis": "title: Signals classification, some important signals, Fourier Series, Fourier Transform, properties of Fourier transform",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 6,
+            "basis": "title: Amplitude modulations and demodulations",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 7,
+            "basis": "title: Baseband vs passband, double-sideband suppressed carrier modulation",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 8,
+            "basis": "title: Ordinary AM modulation, single-sideband AM, Quadrature AM, vestigial sideband",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 10,
+            "basis": "title: False true, relation between FM and PM, bandwidth of angle-modulated waves",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "A single-tone message amplitude-modulated onto a carrier, with the waveform and the spectrum shown side by side (course topic 6 covers amplitude modulation).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 6
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "Demodulation of a double-sideband suppressed-carrier signal by multiplication with a local carrier followed by low-pass filtering, explained in both domains (course topic 7).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 7
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "An angle-modulated signal compared with its message in the time and frequency domains (course topic 10 covers angle-modulated waves).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 10
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "ITU-R|BS.450-4",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Optional resource. Library teaching use: FM deviation and pre-emphasis taken from a real broadcast specification; relevant only if FM is the technique chosen."
+          }
+        ],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Techniques in scope",
+          "question": "Which modulation and demodulation techniques are expected (for example amplitude modulation variants, angle modulation, others)? The CLO names none.",
+          "status": "open"
+        },
+        {
+          "id": "u2",
+          "topic": "Use of both representations",
+          "question": "Must every explanation use both the time-domain and the frequency-domain representation, or may the choice be made per technique by the assessment context?",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "proposed_for_academic_review",
+        "basis": "Authored for review following the same schema as the EE 322 profiles; no reviewer-supplied principles apply and every open question stays open",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE351-CLO-2.1",
+      "course": {
+        "course_code": "EE 351",
+        "course_id": 21
+      },
+      "clo": {
+        "clo_number": 2.1,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 351].clos[clo_number=2.1]"
+      },
+      "source": {
+        "clo_text_snapshot": "Formulate mathematical models for signal transmission through various channels.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "af077ffc7250d6c189657ab2eee006e26c2afedea3fe2e7f49132e1bcb140902"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "665430dfc89ce59af4e4a04492fc79944c365e0d2a830ce629317fccd46fee9c"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Formulate",
+            "start": 0,
+            "end": 9
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "mathematical models",
+            "start": 10,
+            "end": 29
+          },
+          {
+            "id": "o2",
+            "role": "subject",
+            "text": "signal transmission",
+            "start": 34,
+            "end": 53
+          },
+          {
+            "id": "o3",
+            "role": "channel",
+            "text": "channels",
+            "start": 70,
+            "end": 78
+          }
+        ],
+        "aspects": [],
+        "enumerations": [],
+        "stated_contexts": [],
+        "stated_conditions": [
+          {
+            "id": "c1",
+            "kind": "quantity_qualifier",
+            "text": "various",
+            "start": 62,
+            "end": 69
+          }
+        ],
+        "not_stated": [
+          "No channel type (for example distorting, noisy, attenuating, band-limited or fading) is named.",
+          "No signal type (analog or digital) and no modulation technique is named.",
+          "The wording does not say that the models are to be solved, simulated or validated.",
+          "No mathematical formalism or software is named."
+        ]
+      },
+      "interpretation": {
+        "status": "proposed_for_academic_review",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Apply/Create (revised Bloom): \"Formulate\" asks the student to construct a mathematical description of the transmission, not to recall one.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can write mathematical relationships (for example equations, transfer functions or block-level models) that relate the transmitted signal to the signal that emerges from a channel, for more than one kind of channel.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "o2",
+              "o3",
+              "c1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "The channels are not enumerated and no channel type is compulsory; which channels, signals and level of model detail are used is set by the assessment context. Solving, simulating or validating the model is not assumed.",
+            "basis_explicit_ids": [
+              "o1",
+              "o3",
+              "c1"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "analysis",
+              "matched_cues": [
+                "formulate",
+                "model"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 1,
+            "basis": "title: Introduction to communication systems, analog and digital messages, channel effect, modulation and detection",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 4,
+            "basis": "title: Analysis and transmission of signals",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 5,
+            "basis": "title: signal transmission, signal distortion, ideal versus practical filters, essential bandwidth",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "A linear time-invariant channel represented by a transfer function or an impulse response acting on the transmitted signal (course topic 5 covers signal transmission and distortion).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 5
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "A channel that adds noise to the transmitted signal, written as received signal equal to transmitted signal plus noise.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "A channel of limited bandwidth modelled as an ideal or a practical filter (course topic 5 compares ideal and practical filters).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 5
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "ITU-R|P.525-5",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Optional resource. Library teaching use: free-space attenuation in link-budget examples; relevant only if a free-space radio channel is chosen."
+          }
+        ],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Channel types",
+          "question": "Which channels are expected (for example distortion-only, noisy or attenuating)? \"Various\" is not defined.",
+          "status": "open"
+        },
+        {
+          "id": "u2",
+          "topic": "Deterministic or random models",
+          "question": "Is a deterministic model sufficient, or are models that include random (noise) terms expected?",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "proposed_for_academic_review",
+        "basis": "Authored for review following the same schema as the EE 322 profiles; no reviewer-supplied principles apply and every open question stays open",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE351-CLO-2.2",
+      "course": {
+        "course_code": "EE 351",
+        "course_id": 21
+      },
+      "clo": {
+        "clo_number": 2.2,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 351].clos[clo_number=2.2]"
+      },
+      "source": {
+        "clo_text_snapshot": "Solve communication system problems from specified system parameters and requirements.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "468e3591431e8d403099e896fd76c2df82ce868b60bc96a75474d6ddac2c6507"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "2846be0fe25b9026bc073053dfcea4c8366c357d0e6e4663f842e0b9c5567bb7"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Solve",
+            "start": 0,
+            "end": 5
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "communication system problems",
+            "start": 6,
+            "end": 35
+          },
+          {
+            "id": "o2",
+            "role": "given_input",
+            "text": "system parameters",
+            "start": 51,
+            "end": 68
+          },
+          {
+            "id": "o3",
+            "role": "given_input",
+            "text": "requirements",
+            "start": 73,
+            "end": 85
+          }
+        ],
+        "aspects": [],
+        "enumerations": [
+          {
+            "id": "e1",
+            "marker": "and",
+            "item_ids": [
+              "o2",
+              "o3"
+            ],
+            "parent_object_id": null,
+            "marker_span": {
+              "text": "and",
+              "start": 69,
+              "end": 72
+            }
+          }
+        ],
+        "stated_contexts": [],
+        "stated_conditions": [
+          {
+            "id": "c1",
+            "kind": "given_data",
+            "text": "specified",
+            "start": 41,
+            "end": 50
+          }
+        ],
+        "not_stated": [
+          "No communication system (analog, digital, wired, wireless) and no modulation technique is named.",
+          "No solution method (analytical, computational or experimental) and no tool is named.",
+          "No particular system parameter (bandwidth, frequency, power, noise level) and no requirement is named.",
+          "The wording does not say whether numerical answers are required."
+        ]
+      },
+      "interpretation": {
+        "status": "proposed_for_academic_review",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Apply (revised Bloom): \"Solve\" asks the student to carry a problem through to a result from given data.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "high"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can work from the given system parameters and requirements to a solution of a communication-system problem.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "o2",
+              "o3",
+              "c1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "No particular system, parameter, requirement or solution method is made compulsory; they are set by the assessment context.",
+            "basis_explicit_ids": [
+              "o1",
+              "o2",
+              "o3"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "analysis",
+              "matched_cues": [
+                "solve"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 5,
+            "basis": "title: signal transmission, signal distortion, ideal versus practical filters, essential bandwidth",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 6,
+            "basis": "title: Amplitude modulations and demodulations",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 9,
+            "basis": "title: FDM, Synchronization, superheterodyne receiver",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 10,
+            "basis": "title: False true, relation between FM and PM, bandwidth of angle-modulated waves",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "The bandwidth and power of an amplitude-modulated signal obtained from the message bandwidth and the modulation parameters (course topics 6 and 8 cover amplitude modulation).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 6
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "The bandwidth of an angle-modulated wave obtained from the frequency deviation and the message bandwidth (course topic 10).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 10
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "The choice of intermediate and image frequencies for a superheterodyne receiver that must cover a stated band (course topic 9 covers the superheterodyne receiver).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 9
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Method of solution",
+          "question": "Are the problems expected to be solved analytically only, or may they require simulation or measurement? The CLO states no method.",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "proposed_for_academic_review",
+        "basis": "Authored for review following the same schema as the EE 322 profiles; no reviewer-supplied principles apply and every open question stays open",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE351-CLO-2.3",
+      "course": {
+        "course_code": "EE 351",
+        "course_id": 21
+      },
+      "clo": {
+        "clo_number": 2.3,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 351].clos[clo_number=2.3]"
+      },
+      "source": {
+        "clo_text_snapshot": "Evaluate various channel effects on communication system performance using analytical and simulation methods.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "e4d0029b92df00175228cbd04b5a64ea740b85e4be5dec616698967fe1d91c76"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "7578991a786f1e5dbc650649dc2aeb929a2b5d4f5d700be78839bee4d23abac2"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Evaluate",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "channel effects",
+            "start": 17,
+            "end": 32
+          },
+          {
+            "id": "o2",
+            "role": "performance_measure",
+            "text": "communication system performance",
+            "start": 36,
+            "end": 68
+          },
+          {
+            "id": "o3",
+            "role": "method",
+            "text": "analytical",
+            "start": 75,
+            "end": 85
+          },
+          {
+            "id": "o4",
+            "role": "method",
+            "text": "simulation methods",
+            "start": 90,
+            "end": 108
+          }
+        ],
+        "aspects": [],
+        "enumerations": [
+          {
+            "id": "e1",
+            "marker": "and",
+            "item_ids": [
+              "o3",
+              "o4"
+            ],
+            "parent_object_id": null,
+            "marker_span": {
+              "text": "and",
+              "start": 86,
+              "end": 89
+            }
+          }
+        ],
+        "stated_contexts": [],
+        "stated_conditions": [
+          {
+            "id": "c1",
+            "kind": "quantity_qualifier",
+            "text": "various",
+            "start": 9,
+            "end": 16
+          }
+        ],
+        "not_stated": [
+          "No particular channel effect (for example noise, distortion, attenuation, fading or interference) is named.",
+          "No performance measure (for example bandwidth, signal-to-noise ratio or error rate) is named.",
+          "No analytical technique and no simulation tool or language is named.",
+          "The wording does not say whether every channel effect must be evaluated by both kinds of method."
+        ]
+      },
+      "interpretation": {
+        "status": "proposed_for_academic_review",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Evaluate (revised Bloom): \"Evaluate\" asks for a judgement of how much each effect changes system performance, supported by evidence, not only a description.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "high"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can judge how channel effects change the performance of a communication system, using analytical methods and simulation methods, which the CLO joins with \"and\".",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "e1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "No particular channel effect, performance measure, analytical technique or simulation tool is made compulsory; they are set by the assessment context.",
+            "basis_explicit_ids": [
+              "o1",
+              "o2",
+              "c1"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "analysis",
+              "matched_cues": [
+                "evaluat",
+                "simulat"
+              ]
+            },
+            {
+              "family_id": "experimentation",
+              "matched_cues": [
+                "simulat"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 1,
+            "basis": "title: Introduction to communication systems, analog and digital messages, channel effect, modulation and detection",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 5,
+            "basis": "title: signal transmission, signal distortion, ideal versus practical filters, essential bandwidth",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "The effect of additive noise on the output signal quality of a demodulated signal, obtained analytically and compared with a simulated result.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "The effect of channel distortion or limited bandwidth on a modulated signal (course topic 5 covers signal distortion and practical filters).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 5
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "A free-space link in which attenuation is calculated and the effect on received power is judged.",
+          "basis": {
+            "type": "standard",
+            "ref": "ITU-R|P.525-5"
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "ITU-R|P.525-5",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Optional resource. Library teaching use: free-space attenuation in link-budget examples; relevant only if a free-space radio channel is chosen."
+          }
+        ],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Both kinds of method",
+          "question": "Must each evaluation use both analytical and simulation methods, or may different effects be evaluated by different methods within one assessment?",
+          "status": "open"
+        },
+        {
+          "id": "u2",
+          "topic": "Performance measure",
+          "question": "Which performance measures are expected? The CLO names none.",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "proposed_for_academic_review",
+        "basis": "Authored for review following the same schema as the EE 322 profiles; no reviewer-supplied principles apply and every open question stays open",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE351-CLO-2.4",
+      "course": {
+        "course_code": "EE 351",
+        "course_id": 21
+      },
+      "clo": {
+        "clo_number": 2.4,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 351].clos[clo_number=2.4]"
+      },
+      "source": {
+        "clo_text_snapshot": "Apply various modulation techniques and evaluate their characteristics using analytical, simulation, or laboratory methods.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "a29e556cd883dc4f73a761cf61f07a19e900d39c87fa1eeaca10eb33718f9bcd"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "16ae4651019d52a8db8fe662468615fde746ce98e847759107a439a7ca2b0d20"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Apply",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "id": "v2",
+            "text": "evaluate",
+            "start": 40,
+            "end": 48
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "modulation techniques",
+            "start": 14,
+            "end": 35
+          },
+          {
+            "id": "o2",
+            "role": "evaluated_property",
+            "text": "characteristics",
+            "start": 55,
+            "end": 70
+          },
+          {
+            "id": "o3",
+            "role": "method",
+            "text": "analytical",
+            "start": 77,
+            "end": 87
+          },
+          {
+            "id": "o4",
+            "role": "method",
+            "text": "simulation",
+            "start": 89,
+            "end": 99
+          },
+          {
+            "id": "o5",
+            "role": "method",
+            "text": "laboratory methods",
+            "start": 104,
+            "end": 122
+          }
+        ],
+        "aspects": [],
+        "enumerations": [
+          {
+            "id": "e1",
+            "marker": ", or",
+            "item_ids": [
+              "o3",
+              "o4",
+              "o5"
+            ],
+            "parent_object_id": null,
+            "marker_span": {
+              "text": ", or",
+              "start": 99,
+              "end": 103
+            }
+          }
+        ],
+        "stated_contexts": [],
+        "stated_conditions": [
+          {
+            "id": "c1",
+            "kind": "quantity_qualifier",
+            "text": "various",
+            "start": 6,
+            "end": 13
+          }
+        ],
+        "not_stated": [
+          "No particular modulation technique is named.",
+          "No characteristic (for example bandwidth, power efficiency or noise behaviour) is named.",
+          "No equipment, software or measurement procedure is named.",
+          "The wording does not say how many of the three kinds of method are expected."
+        ]
+      },
+      "interpretation": {
+        "status": "proposed_for_academic_review",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Apply and Evaluate (revised Bloom): \"Apply\" asks for use of the modulation techniques and \"evaluate\" for judging their characteristics.",
+            "basis_explicit_ids": [
+              "v1",
+              "v2"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can use various modulation techniques and judge their characteristics, with the evidence coming from analytical, simulation or laboratory methods.",
+            "basis_explicit_ids": [
+              "v1",
+              "v2",
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5",
+              "c1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "The wording joins the methods with \"or\": no single method is made compulsory, and no technique or characteristic is named.",
+            "basis_explicit_ids": [
+              "e1",
+              "o1",
+              "o2"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "analysis",
+              "matched_cues": [
+                "evaluat",
+                "simulat"
+              ]
+            },
+            {
+              "family_id": "experimentation",
+              "matched_cues": [
+                "laborator",
+                "simulat"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 6,
+            "basis": "title: Amplitude modulations and demodulations",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 7,
+            "basis": "title: Baseband vs passband, double-sideband suppressed carrier modulation",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 8,
+            "basis": "title: Ordinary AM modulation, single-sideband AM, Quadrature AM, vestigial sideband",
+            "status": "proposed_for_academic_review"
+          },
+          {
+            "topic_number": 10,
+            "basis": "title: False true, relation between FM and PM, bandwidth of angle-modulated waves",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "The modulation index and bandwidth of an amplitude-modulated signal determined from a simulated or measured spectrum (course topic 6).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 6
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "An amplitude-modulated and an angle-modulated signal carrying the same message, compared in bandwidth (course topics 6 and 10).",
+          "basis": {
+            "type": "course_topic",
+            "ref": 10
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "Modulation quality of a transmitted signal judged with the error vector magnitude concept.",
+          "basis": {
+            "type": "standard",
+            "ref": "IEEE|1765-2022"
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "IEEE|1765-2022",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Optional resource. Library teaching use: error vector magnitude as a bridge between modulation theory and measurements; relevant only if modulation quality is measured."
+          }
+        ],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Meaning of \"or\"",
+          "question": "Is one kind of method sufficient for each technique, or are all three kinds expected across the course?",
+          "status": "open"
+        },
+        {
+          "id": "u2",
+          "topic": "Characteristics",
+          "question": "Which characteristics of a modulation technique are expected to be evaluated? The CLO names none.",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "proposed_for_academic_review",
+        "basis": "Authored for review following the same schema as the EE 322 profiles; no reviewer-supplied principles apply and every open question stays open",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE351-CLO-3.1",
+      "course": {
+        "course_code": "EE 351",
+        "course_id": 21
+      },
+      "clo": {
+        "clo_number": 3.1,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 351].clos[clo_number=3.1]"
+      },
+      "source": {
+        "clo_text_snapshot": "Design communication systems through team-based laboratory experiments using software-defined radio.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "1907293a2b898ff97b7061e2381f2a07ed5859ca439f3071cb92b3a03f8d131d"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "9ea254a8cc84c9751554dad1c7671f06b960cf7fb51aa372cabb8c936fac0b4d"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Design",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "communication systems",
+            "start": 7,
+            "end": 28
+          }
+        ],
+        "aspects": [],
+        "enumerations": [],
+        "stated_contexts": [
+          {
+            "id": "t1",
+            "kind": "working_mode",
+            "text": "team-based laboratory experiments",
+            "start": 37,
+            "end": 70
+          },
+          {
+            "id": "t2",
+            "kind": "platform",
+            "text": "software-defined radio",
+            "start": 77,
+            "end": 99
+          }
+        ],
+        "stated_conditions": [],
+        "not_stated": [
+          "No software-defined radio hardware, software or tool flow is named.",
+          "No particular communication system (analog or digital, transmitter, receiver or link) is named.",
+          "No specification, requirement or performance target is stated.",
+          "Team size and the way an individual contribution is evidenced are not stated."
+        ]
+      },
+      "interpretation": {
+        "status": "proposed_for_academic_review",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Create/Apply (revised Bloom): \"Design\" asks for producing a communication-system design, here through laboratory work.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student contributes, as part of a team, to the design of communication systems through laboratory experiments that use software-defined radio.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "t1",
+              "t2"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "No software-defined radio platform, tool, communication-system type or specification is made compulsory; they are set by the assessment context. Team-based laboratory work is stated by the CLO; how each student's contribution is evidenced is an assessment decision.",
+            "basis_explicit_ids": [
+              "o1",
+              "t1",
+              "t2"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "foundational_knowledge",
+              "matched_cues": [
+                "define"
+              ]
+            },
+            {
+              "family_id": "design",
+              "matched_cues": [
+                "design"
+              ]
+            },
+            {
+              "family_id": "teamwork",
+              "matched_cues": [
+                "team"
+              ]
+            },
+            {
+              "family_id": "experimentation",
+              "matched_cues": [
+                "experiment",
+                "laborator"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": [
+          {
+            "topic_number": 1,
+            "basis": "title: Introduction to communication systems, analog and digital messages, channel effect, modulation and detection",
+            "status": "proposed_for_academic_review"
+          }
+        ]
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "An analog modulator and demodulator pair implemented on a software-defined radio platform and checked over a short link between two radios.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "A team dividing a laboratory communication-system design into transmitter, channel and receiver parts and integrating them.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "Reception of an FM broadcast signal with a software-defined radio, with the design choices related to the broadcast transmission parameters.",
+          "basis": {
+            "type": "standard",
+            "ref": "ITU-R|BS.450-4"
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [
+          {
+            "ref": "IEEE|1765-2022",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Optional resource. Library teaching use: error vector magnitude as a bridge between modulation theory and transmitter/receiver measurements."
+          },
+          {
+            "ref": "ITU-R|SM.329-13",
+            "library": "data/ee-standards.json",
+            "optional": true,
+            "why": "Optional resource. Library teaching use: unwanted emissions of transmitters; relevant if laboratory radios transmit."
+          }
+        ],
+        "design_context": {
+          "library": "data/ee-design-context.json",
+          "optional": true,
+          "course_code": "EE 351",
+          "factors": [
+            "Safety",
+            "Global"
+          ],
+          "stakeholders": [
+            "Spectrum regulators",
+            "Nearby spectrum users"
+          ],
+          "why": "EE 351 factors on interference and spectrum allocation that matter when laboratory radios transmit, and the stakeholders affected by unwanted emissions."
+        },
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Team basis and Individual classification",
+          "question": "The CLO states team-based experiments. Is an Individual classification acceptable for an assessment of this CLO?",
+          "status": "open"
+        },
+        {
+          "id": "u2",
+          "topic": "Scope of \"design\"",
+          "question": "Is the design of a complete communication system expected, or of subsystems (for example a modulator, demodulator or filter)?",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "proposed_for_academic_review",
+        "basis": "Authored for review following the same schema as the EE 322 profiles; no reviewer-supplied principles apply and every open question stays open",
+        "reviewed_by": null,
+        "reviewed_on": null
+      }
+    },
+    {
+      "profile_id": "EE351-CLO-3.2",
+      "course": {
+        "course_code": "EE 351",
+        "course_id": 21
+      },
+      "clo": {
+        "clo_number": 3.2,
+        "curriculum_path": "data/ee_curriculum.json -> curriculum.courses[course_code=EE 351].clos[clo_number=3.2]"
+      },
+      "source": {
+        "clo_text_snapshot": "Communicate the experimental results of communication systems as part of a team using appropriate techniques adapted to a range of audiences.",
+        "text_fingerprint": {
+          "algorithm": "sha256:nfc+collapse-whitespace:utf-8:v1",
+          "value": "cda3bdf3a6139d995b5c59b92b5e08fdc1f330fb95b481ddba1d96cd3752c8cb"
+        },
+        "mapping_fingerprint": {
+          "algorithm": "sha256:canonical-json(sorted mapped_sos, pi_codes, assessment_methods):v1",
+          "value": "773955bb1c04e64af33ecce342fcf7167b7d345742c0cf43a393829140ef0a40"
+        }
+      },
+      "explicit": {
+        "action_verbs": [
+          {
+            "id": "v1",
+            "text": "Communicate",
+            "start": 0,
+            "end": 11
+          }
+        ],
+        "technical_objects": [
+          {
+            "id": "o1",
+            "role": "object",
+            "text": "experimental results",
+            "start": 16,
+            "end": 36
+          },
+          {
+            "id": "o2",
+            "role": "subject",
+            "text": "communication systems",
+            "start": 40,
+            "end": 61
+          }
+        ],
+        "aspects": [],
+        "enumerations": [],
+        "stated_contexts": [
+          {
+            "id": "t1",
+            "kind": "working_mode",
+            "text": "as part of a team",
+            "start": 62,
+            "end": 79
+          }
+        ],
+        "stated_conditions": [
+          {
+            "id": "c1",
+            "kind": "quality_qualifier",
+            "text": "appropriate techniques",
+            "start": 86,
+            "end": 108
+          },
+          {
+            "id": "c2",
+            "kind": "audience_adaptation",
+            "text": "adapted to a range of audiences",
+            "start": 109,
+            "end": 140
+          }
+        ],
+        "not_stated": [
+          "No form of communication (written report, oral presentation, poster, demonstration) is named.",
+          "The audiences are neither named nor counted.",
+          "No particular experiment or measurement is named.",
+          "The way an individual share of the team communication is evidenced is not stated."
+        ]
+      },
+      "interpretation": {
+        "status": "proposed_for_academic_review",
+        "items": [
+          {
+            "id": "i1",
+            "kind": "cognitive_demand",
+            "statement": "Apply (revised Bloom): \"Communicate\" asks the student to convey experimental results in a form suited to the audience.",
+            "basis_explicit_ids": [
+              "v1"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i2",
+            "kind": "expected_capability",
+            "statement": "The student can present the results of experiments on communication systems, together with a team, using techniques adapted to different audiences.",
+            "basis_explicit_ids": [
+              "v1",
+              "o1",
+              "o2",
+              "t1",
+              "c1",
+              "c2"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "i3",
+            "kind": "scope",
+            "statement": "No communication form, audience or experiment is made compulsory, and \"a range of audiences\" does not say how many or which; the experimental results come from the assessment context.",
+            "basis_explicit_ids": [
+              "o1",
+              "c1",
+              "c2"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "cue_matched_demonstration_families": {
+          "library": "data/ee_alignment_evidence.json#demonstration_families",
+          "families": [
+            {
+              "family_id": "communication",
+              "matched_cues": [
+                "communicate",
+                "audience"
+              ]
+            },
+            {
+              "family_id": "teamwork",
+              "matched_cues": [
+                "team"
+              ]
+            },
+            {
+              "family_id": "experimentation",
+              "matched_cues": [
+                "experiment"
+              ]
+            }
+          ]
+        },
+        "course_topic_correspondence": []
+      },
+      "optional_examples": [
+        {
+          "id": "x1",
+          "kind": "scenario",
+          "text": "A short team presentation of measured modulation results to fellow students.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x2",
+          "kind": "scenario",
+          "text": "A written laboratory summary for a non-specialist reader on the effect of a channel on a received signal.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        },
+        {
+          "id": "x3",
+          "kind": "scenario",
+          "text": "A brief for a technical reviewer with plots and measurement tables from one experiment.",
+          "basis": {
+            "type": "common_practice",
+            "ref": null
+          },
+          "not_a_clo_requirement": true,
+          "instructor_choice": true
+        }
+      ],
+      "resources": {
+        "standards": [],
+        "design_context": null,
+        "ethical_codes": []
+      },
+      "uncertainties": [
+        {
+          "id": "u1",
+          "topic": "Audience range",
+          "question": "How many audiences, and which, are expected in an assessment of this CLO?",
+          "status": "open"
+        },
+        {
+          "id": "u2",
+          "topic": "Team and individual",
+          "question": "How is each student's share of the team communication evidenced?",
+          "status": "open"
+        }
+      ],
+      "academic_review": {
+        "status": "proposed_for_academic_review",
+        "basis": "Authored for review following the same schema as the EE 322 profiles; no reviewer-supplied principles apply and every open question stays open",
         "reviewed_by": null,
         "reviewed_on": null
       }

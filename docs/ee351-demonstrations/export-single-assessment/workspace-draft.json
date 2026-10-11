@@ -1,0 +1,529 @@
+{
+  "format": {
+    "schema": "cip-assessment-workspace-draft",
+    "version": 1
+  },
+  "course": {
+    "code": "EE 351",
+    "title": "Communication Systems"
+  },
+  "saved_at": "2026-10-11T08:51:38.790Z",
+  "integrity": {
+    "content_sha256": "b6c99c4747f33b23018a303839e65acf8e2b3622209634b34fd4747accc391b1",
+    "export_sha256": "3f4d217d31553d939c6213df85501e894b998bc4d1f073a7fe7ccf04a511dec4"
+  },
+  "next_id": 2,
+  "active_id": "A1",
+  "assessments": [
+    {
+      "id": "A1",
+      "label": "Assessment 1",
+      "selection": {
+        "clos": [
+          "2.2",
+          "2.3"
+        ],
+        "method": "Homework and Classwork Assignments",
+        "classification": "Individual",
+        "sos": [
+          "SO1"
+        ],
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13"
+        ],
+        "integration": "recommended"
+      },
+      "selection_at_generation": {
+        "clos": [
+          "2.2",
+          "2.3"
+        ],
+        "method": "Homework and Classwork Assignments",
+        "classification": "Individual",
+        "sos": [
+          "SO1"
+        ],
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13"
+        ],
+        "integration": "recommended"
+      },
+      "individual": {
+        "mechanism": "",
+        "custom_description": "",
+        "confirmed": false
+      },
+      "evidence_claims": {},
+      "revalidation": {
+        "required": false,
+        "reasons": [],
+        "confirmed": false
+      },
+      "source_refs": {
+        "engine_version": "0.2-poc",
+        "curriculum_consolidated_on": "2026-08-16",
+        "clos": {
+          "2.2": {
+            "text_fingerprint": "468e3591431e8d403099e896fd76c2df82ce868b60bc96a75474d6ddac2c6507",
+            "mapping_fingerprint": "2846be0fe25b9026bc073053dfcea4c8366c357d0e6e4663f842e0b9c5567bb7",
+            "profile_id": "EE351-CLO-2.2"
+          },
+          "2.3": {
+            "text_fingerprint": "e4d0029b92df00175228cbd04b5a64ea740b85e4be5dec616698967fe1d91c76",
+            "mapping_fingerprint": "7578991a786f1e5dbc650649dc2aeb929a2b5d4f5d700be78839bee4d23abac2",
+            "profile_id": "EE351-CLO-2.3"
+          }
+        },
+        "rubrics": {
+          "qac-so1-ver01-rubric": {
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01",
+            "content_sha256": "ffd7b1206905109768a825c3c9195e90dd1037759fb90c24f16db21f05efa3e3"
+          }
+        },
+        "rules_sha256": "319042e45b8bebb1277a0826c0c8dbc850fe9057bfdae84bd98f5c03e5420f2c",
+        "bank_sha256": "fed03ce653026230a0bed28a9eb5a73d0482d0da0ea40ed6a499c11afc293529"
+      },
+      "doc": {
+        "title": {
+          "value": "EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link",
+          "generated": "Homework and Classwork Assignments: solution of communication-system problems from specified parameters and evaluation of channel effects on system performance",
+          "pending": null
+        },
+        "objective": {
+          "value": "Demonstrate that you can solve communication system problems from specified system parameters and requirements; and evaluate various channel effects on communication system performance using analytical and simulation methods.",
+          "generated": "Demonstrate that you can solve communication system problems from specified system parameters and requirements; and evaluate various channel effects on communication system performance using analytical and simulation methods.",
+          "pending": null
+        },
+        "description": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "context": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "justification": {
+          "value": "The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13.",
+          "generated": "",
+          "pending": null
+        },
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "solution of communication-system problems from specified parameters and evaluation of channel effects on system performance",
+            "clos": [
+              2.2,
+              2.3
+            ],
+            "integration": {
+              "integrated": true,
+              "shared_subject": "the solved communication-system problem and the evaluation of the channel effects on performance",
+              "justification": [
+                "A communication-system problem solved from specified parameters (CLO 2.2) can include the evaluation of a channel effect on performance (CLO 2.3)."
+              ],
+              "recommended_by_bank": true,
+              "optional": true
+            },
+            "scenario": {
+              "value": "System: [[SYSTEM_1: the single system or problem for this part, giving the solved communication-system problem and the evaluation of the channel effects on performance]]. System parameters: [[SYSTEM_PARAMETERS_1: the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none]]. Requirements: [[REQUIREMENTS_1: the specified requirements that the solution must address; the CLO names none]]. Performance measure: [[PERFORMANCE_MEASURE_1: the performance measure of the communication system; the CLO names none]]. Simulation tool: [[SIMULATION_TOOL_1: the simulation tool or language; the CLO names none]].",
+              "generated": "System: [[SYSTEM_1: the single system or problem for this part, giving the solved communication-system problem and the evaluation of the channel effects on performance]]. System parameters: [[SYSTEM_PARAMETERS_1: the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none]]. Requirements: [[REQUIREMENTS_1: the specified requirements that the solution must address; the CLO names none]]. Performance measure: [[PERFORMANCE_MEASURE_1: the performance measure of the communication system; the CLO names none]]. Simulation tool: [[SIMULATION_TOOL_1: the simulation tool or language; the CLO names none]].",
+              "pending": null
+            },
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": {
+                  "value": "Define the problem and requirements",
+                  "generated": "Define the problem and requirements",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "an1@2.3",
+                    "q_id": "T1.a",
+                    "text": {
+                      "value": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                      "generated": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                      "pending": null
+                    },
+                    "deliverable": "problem identification",
+                    "considerations": [
+                      {
+                        "topic": "variables_kind",
+                        "label": "Interacting variables",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "bandwidths, carrier and message frequencies, powers and noise levels"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "noise level, channel bandwidth, attenuation, signal bandwidth and the chosen performance measure"
+                          }
+                        ]
+                      },
+                      {
+                        "topic": "issues_kind",
+                        "label": "Technical issues",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "bandwidth limits, interference between channels or signal-quality requirements"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "noise, distortion, attenuation or limited bandwidth degrading the received signal"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "an2@2.3",
+                    "q_id": "T1.b",
+                    "text": {
+                      "value": "Explain why these items matter and how the important variables interact.",
+                      "generated": "Explain why these items matter and how the important variables interact.",
+                      "pending": null
+                    },
+                    "deliverable": "explanation of significance and interactions",
+                    "considerations": [
+                      {
+                        "topic": "interaction_kind",
+                        "label": "Interactions",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "how the given parameters determine the signal bandwidth and the received signal quality"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "how each channel effect changes the chosen performance measure"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": {
+                  "value": "Formulate the model",
+                  "generated": "Formulate the model",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "an3@2.3",
+                    "q_id": "T2",
+                    "text": {
+                      "value": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use.",
+                      "generated": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use.",
+                      "pending": null
+                    },
+                    "deliverable": "model formulation",
+                    "considerations": [
+                      {
+                        "topic": "model_kind",
+                        "label": "Model basis",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "the relationships between the specified system parameters and the quantities to be found"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "a model of the channel effect and of the performance measure it changes"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": {
+                  "value": "Solve the problem",
+                  "generated": "Solve the problem",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@2.2",
+                    "q_id": "T3",
+                    "text": {
+                      "value": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "generated": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "pending": null
+                    },
+                    "deliverable": "worked solution",
+                    "considerations": [
+                      {
+                        "topic": "method_kind",
+                        "label": "Solution method",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "analytical calculation from the specified parameters"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "an analytical calculation of the performance measure, checked by simulation"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": {
+                  "value": "Evaluate the channel effects",
+                  "generated": "Evaluate the channel effects",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@2.3",
+                    "q_id": "T4.a",
+                    "text": {
+                      "value": "Evaluate the channel effects in the scenario on the performance of the communication system by an analytical method: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "generated": "Evaluate the channel effects in the scenario on the performance of the communication system by an analytical method: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "pending": null
+                    },
+                    "deliverable": "analytical evaluation of the channel effects",
+                    "considerations": [
+                      {
+                        "topic": "method_kind",
+                        "label": "Solution method",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "analytical calculation from the specified parameters"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "an analytical calculation of the performance measure, checked by simulation"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "c2@2.3",
+                    "q_id": "T4.b",
+                    "text": {
+                      "value": "Evaluate the same channel effects by simulation: describe the simulation model and its settings, present the simulation results, and compare them with your analytical result, stating any difference and its likely cause.",
+                      "generated": "Evaluate the same channel effects by simulation: describe the simulation model and its settings, present the simulation results, and compare them with your analytical result, stating any difference and its likely cause.",
+                      "pending": null
+                    },
+                    "deliverable": "simulation results and comparison with the analytical result",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              }
+            ],
+            "optional_questions": [
+              {
+                "key": "an4@2.3",
+                "q_id": "E1",
+                "text": {
+                  "value": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "generated": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "pending": null
+                },
+                "deliverable": "justification of modelling choices",
+                "considerations": [],
+                "removed": false
+              },
+              {
+                "key": "an6@2.2,2.3",
+                "q_id": "E2",
+                "text": {
+                  "value": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "generated": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "pending": null
+                },
+                "deliverable": "interpretation of the solution",
+                "considerations": [],
+                "removed": false
+              }
+            ]
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": {
+              "value": "Completed assignment",
+              "generated": "Completed assignment",
+              "pending": null
+            },
+            "per": "student",
+            "contents": [
+              "problem identification",
+              "explanation of significance and interactions",
+              "model formulation",
+              "worked solution",
+              "analytical evaluation of the channel effects",
+              "simulation results and comparison with the analytical result"
+            ],
+            "mandatory": true,
+            "include": true
+          }
+        ],
+        "classification": {
+          "classification": "Individual",
+          "text": [
+            {
+              "value": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "generated": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "pending": null
+            }
+          ],
+          "shared_mark_warning": null,
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of the problem analysis",
+              "prompt": {
+                "value": "Walk through how you analysed the problem in your work. Include (i) an important interaction between variables and one key technical issue, and why they matter; (ii) one assumption or governing relationship in your model and why it is appropriate; (iii) the method used to solve the problem and one important step in it.",
+                "generated": "Walk through how you analysed the problem in your work. Include (i) an important interaction between variables and one key technical issue, and why they matter; (ii) one assumption or governing relationship in your model and why it is appropriate; (iii) the method used to solve the problem and one important step in it.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI11.C1",
+                  "pi": "PI11"
+                },
+                {
+                  "criterion_id": "PI12.C1",
+                  "pi": "PI12"
+                },
+                {
+                  "criterion_id": "PI13.C1",
+                  "pi": "PI13"
+                }
+              ],
+              "mandatory": false,
+              "removed": false
+            }
+          ],
+          "recommended_mechanism": null,
+          "alternative_mechanisms": [],
+          "contribution_record": null,
+          "note": null
+        },
+        "resources": [
+          {
+            "ref": "std:ITU-R|P.525-5",
+            "kind": "Standard",
+            "label": "ITU-R|P.525-5",
+            "detail": "Optional resource. Library teaching use: free-space attenuation in link-budget examples; relevant only if a free-space radio channel is chosen.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x1",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The bandwidth and power of an amplitude-modulated signal obtained from the message bandwidth and the modulation parameters (course topics 6 and 8 cover amplitude modulation).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x2",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The bandwidth of an angle-modulated wave obtained from the frequency deviation and the message bandwidth (course topic 10).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x3",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The choice of intermediate and image frequencies for a superheterodyne receiver that must cover a stated band (course topic 9 covers the superheterodyne receiver).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.3:x1",
+            "kind": "Illustrative context (CLO 2.3)",
+            "label": "The effect of additive noise on the output signal quality of a demodulated signal, obtained analytically and compared with a simulated result.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.3:x2",
+            "kind": "Illustrative context (CLO 2.3)",
+            "label": "The effect of channel distortion or limited bandwidth on a modulated signal (course topic 5 covers signal distortion and practical filters).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.3:x3",
+            "kind": "Illustrative context (CLO 2.3)",
+            "label": "A free-space link in which attenuation is calculated and the effect on received power is judged.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          }
+        ],
+        "placeholder_values": {
+          "PERFORMANCE_MEASURE_1": "output signal-to-noise ratio of the demodulated message",
+          "REQUIREMENTS_1": "the message is recovered with an output signal-to-noise ratio that the student must state and justify",
+          "SIMULATION_TOOL_1": "Python with NumPy and SciPy",
+          "SYSTEM_1": "an amplitude-modulated broadcast link in which a 5 kHz message signal is received after transmission over a noisy channel",
+          "SYSTEM_PARAMETERS_1": "message bandwidth 5 kHz, carrier frequency 1 MHz, modulation index 0.8, channel bandwidth 12 kHz and additive white Gaussian noise"
+        },
+        "retained": [],
+        "added": [],
+        "next_added": 1
+      }
+    }
+  ],
+  "export": {
+    "term": "T261",
+    "instructor": "Dr. Mourad Rizk",
+    "so_inputs": {
+      "SO1": {
+        "third_field": "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+        "touched": true
+      },
+      "SO2": {
+        "third_field": "Safety (interference with other radio users); Global (spectrum allocation).",
+        "touched": true
+      },
+      "SO3": {
+        "third_field": "Electrical engineering classmates / peers; Faculty / academic reviewers",
+        "touched": true
+      }
+    },
+    "package_ref": "cb076d1bff28"
+  }
+}

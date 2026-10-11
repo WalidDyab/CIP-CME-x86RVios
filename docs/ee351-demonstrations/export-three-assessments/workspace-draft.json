@@ -1,0 +1,1634 @@
+{
+  "format": {
+    "schema": "cip-assessment-workspace-draft",
+    "version": 1
+  },
+  "course": {
+    "code": "EE 351",
+    "title": "Communication Systems"
+  },
+  "saved_at": "2026-10-11T08:51:37.908Z",
+  "integrity": {
+    "content_sha256": "608b90b18f01d3a4a372875cad0e767be03161a74954ef9d153400abb26697fa",
+    "export_sha256": "17d3a4f9b2b3443b539e2ef531a39d7f12af5b227dcfd591f8bda00f9d59e3f7"
+  },
+  "next_id": 4,
+  "active_id": "A3",
+  "assessments": [
+    {
+      "id": "A1",
+      "label": "Assessment 1",
+      "selection": {
+        "clos": [
+          "2.2",
+          "2.3"
+        ],
+        "method": "Homework and Classwork Assignments",
+        "classification": "Individual",
+        "sos": [
+          "SO1"
+        ],
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13"
+        ],
+        "integration": "recommended"
+      },
+      "selection_at_generation": {
+        "clos": [
+          "2.2",
+          "2.3"
+        ],
+        "method": "Homework and Classwork Assignments",
+        "classification": "Individual",
+        "sos": [
+          "SO1"
+        ],
+        "pis": [
+          "PI11",
+          "PI12",
+          "PI13"
+        ],
+        "integration": "recommended"
+      },
+      "individual": {
+        "mechanism": "",
+        "custom_description": "",
+        "confirmed": false
+      },
+      "evidence_claims": {},
+      "revalidation": {
+        "required": false,
+        "reasons": [],
+        "confirmed": false
+      },
+      "source_refs": {
+        "engine_version": "0.2-poc",
+        "curriculum_consolidated_on": "2026-08-16",
+        "clos": {
+          "2.2": {
+            "text_fingerprint": "468e3591431e8d403099e896fd76c2df82ce868b60bc96a75474d6ddac2c6507",
+            "mapping_fingerprint": "2846be0fe25b9026bc073053dfcea4c8366c357d0e6e4663f842e0b9c5567bb7",
+            "profile_id": "EE351-CLO-2.2"
+          },
+          "2.3": {
+            "text_fingerprint": "e4d0029b92df00175228cbd04b5a64ea740b85e4be5dec616698967fe1d91c76",
+            "mapping_fingerprint": "7578991a786f1e5dbc650649dc2aeb929a2b5d4f5d700be78839bee4d23abac2",
+            "profile_id": "EE351-CLO-2.3"
+          }
+        },
+        "rubrics": {
+          "qac-so1-ver01-rubric": {
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01",
+            "content_sha256": "ffd7b1206905109768a825c3c9195e90dd1037759fb90c24f16db21f05efa3e3"
+          }
+        },
+        "rules_sha256": "319042e45b8bebb1277a0826c0c8dbc850fe9057bfdae84bd98f5c03e5420f2c",
+        "bank_sha256": "fed03ce653026230a0bed28a9eb5a73d0482d0da0ea40ed6a499c11afc293529"
+      },
+      "doc": {
+        "title": {
+          "value": "EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link",
+          "generated": "Homework and Classwork Assignments: solution of communication-system problems from specified parameters and evaluation of channel effects on system performance",
+          "pending": null
+        },
+        "objective": {
+          "value": "Demonstrate that you can solve communication system problems from specified system parameters and requirements; and evaluate various channel effects on communication system performance using analytical and simulation methods.",
+          "generated": "Demonstrate that you can solve communication system problems from specified system parameters and requirements; and evaluate various channel effects on communication system performance using analytical and simulation methods.",
+          "pending": null
+        },
+        "description": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "context": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "justification": {
+          "value": "The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13.",
+          "generated": "",
+          "pending": null
+        },
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "solution of communication-system problems from specified parameters and evaluation of channel effects on system performance",
+            "clos": [
+              2.2,
+              2.3
+            ],
+            "integration": {
+              "integrated": true,
+              "shared_subject": "the solved communication-system problem and the evaluation of the channel effects on performance",
+              "justification": [
+                "A communication-system problem solved from specified parameters (CLO 2.2) can include the evaluation of a channel effect on performance (CLO 2.3)."
+              ],
+              "recommended_by_bank": true,
+              "optional": true
+            },
+            "scenario": {
+              "value": "System: [[SYSTEM_1: the single system or problem for this part, giving the solved communication-system problem and the evaluation of the channel effects on performance]]. System parameters: [[SYSTEM_PARAMETERS_1: the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none]]. Requirements: [[REQUIREMENTS_1: the specified requirements that the solution must address; the CLO names none]]. Performance measure: [[PERFORMANCE_MEASURE_1: the performance measure of the communication system; the CLO names none]]. Simulation tool: [[SIMULATION_TOOL_1: the simulation tool or language; the CLO names none]].",
+              "generated": "System: [[SYSTEM_1: the single system or problem for this part, giving the solved communication-system problem and the evaluation of the channel effects on performance]]. System parameters: [[SYSTEM_PARAMETERS_1: the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none]]. Requirements: [[REQUIREMENTS_1: the specified requirements that the solution must address; the CLO names none]]. Performance measure: [[PERFORMANCE_MEASURE_1: the performance measure of the communication system; the CLO names none]]. Simulation tool: [[SIMULATION_TOOL_1: the simulation tool or language; the CLO names none]].",
+              "pending": null
+            },
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": {
+                  "value": "Define the problem and requirements",
+                  "generated": "Define the problem and requirements",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "an1@2.3",
+                    "q_id": "T1.a",
+                    "text": {
+                      "value": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                      "generated": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                      "pending": null
+                    },
+                    "deliverable": "problem identification",
+                    "considerations": [
+                      {
+                        "topic": "variables_kind",
+                        "label": "Interacting variables",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "bandwidths, carrier and message frequencies, powers and noise levels"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "noise level, channel bandwidth, attenuation, signal bandwidth and the chosen performance measure"
+                          }
+                        ]
+                      },
+                      {
+                        "topic": "issues_kind",
+                        "label": "Technical issues",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "bandwidth limits, interference between channels or signal-quality requirements"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "noise, distortion, attenuation or limited bandwidth degrading the received signal"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "an2@2.3",
+                    "q_id": "T1.b",
+                    "text": {
+                      "value": "Explain why these items matter and how the important variables interact.",
+                      "generated": "Explain why these items matter and how the important variables interact.",
+                      "pending": null
+                    },
+                    "deliverable": "explanation of significance and interactions",
+                    "considerations": [
+                      {
+                        "topic": "interaction_kind",
+                        "label": "Interactions",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "how the given parameters determine the signal bandwidth and the received signal quality"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "how each channel effect changes the chosen performance measure"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": {
+                  "value": "Formulate the model",
+                  "generated": "Formulate the model",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "an3@2.3",
+                    "q_id": "T2",
+                    "text": {
+                      "value": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use.",
+                      "generated": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use.",
+                      "pending": null
+                    },
+                    "deliverable": "model formulation",
+                    "considerations": [
+                      {
+                        "topic": "model_kind",
+                        "label": "Model basis",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "the relationships between the specified system parameters and the quantities to be found"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "a model of the channel effect and of the performance measure it changes"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": {
+                  "value": "Solve the problem",
+                  "generated": "Solve the problem",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@2.2",
+                    "q_id": "T3",
+                    "text": {
+                      "value": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "generated": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "pending": null
+                    },
+                    "deliverable": "worked solution",
+                    "considerations": [
+                      {
+                        "topic": "method_kind",
+                        "label": "Solution method",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "analytical calculation from the specified parameters"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "an analytical calculation of the performance measure, checked by simulation"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": {
+                  "value": "Evaluate the channel effects",
+                  "generated": "Evaluate the channel effects",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@2.3",
+                    "q_id": "T4.a",
+                    "text": {
+                      "value": "Evaluate the channel effects in the scenario on the performance of the communication system by an analytical method: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "generated": "Evaluate the channel effects in the scenario on the performance of the communication system by an analytical method: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "pending": null
+                    },
+                    "deliverable": "analytical evaluation of the channel effects",
+                    "considerations": [
+                      {
+                        "topic": "method_kind",
+                        "label": "Solution method",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.2,
+                            "text": "analytical calculation from the specified parameters"
+                          },
+                          {
+                            "clo": 2.3,
+                            "text": "an analytical calculation of the performance measure, checked by simulation"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "c2@2.3",
+                    "q_id": "T4.b",
+                    "text": {
+                      "value": "Evaluate the same channel effects by simulation: describe the simulation model and its settings, present the simulation results, and compare them with your analytical result, stating any difference and its likely cause.",
+                      "generated": "Evaluate the same channel effects by simulation: describe the simulation model and its settings, present the simulation results, and compare them with your analytical result, stating any difference and its likely cause.",
+                      "pending": null
+                    },
+                    "deliverable": "simulation results and comparison with the analytical result",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              }
+            ],
+            "optional_questions": [
+              {
+                "key": "an4@2.3",
+                "q_id": "E1",
+                "text": {
+                  "value": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "generated": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "pending": null
+                },
+                "deliverable": "justification of modelling choices",
+                "considerations": [],
+                "removed": false
+              },
+              {
+                "key": "an6@2.2,2.3",
+                "q_id": "E2",
+                "text": {
+                  "value": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "generated": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "pending": null
+                },
+                "deliverable": "interpretation of the solution",
+                "considerations": [],
+                "removed": false
+              }
+            ]
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": {
+              "value": "Completed assignment",
+              "generated": "Completed assignment",
+              "pending": null
+            },
+            "per": "student",
+            "contents": [
+              "problem identification",
+              "explanation of significance and interactions",
+              "model formulation",
+              "worked solution",
+              "analytical evaluation of the channel effects",
+              "simulation results and comparison with the analytical result"
+            ],
+            "mandatory": true,
+            "include": true
+          }
+        ],
+        "classification": {
+          "classification": "Individual",
+          "text": [
+            {
+              "value": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "generated": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "pending": null
+            }
+          ],
+          "shared_mark_warning": null,
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of the problem analysis",
+              "prompt": {
+                "value": "Walk through how you analysed the problem in your work. Include (i) an important interaction between variables and one key technical issue, and why they matter; (ii) one assumption or governing relationship in your model and why it is appropriate; (iii) the method used to solve the problem and one important step in it.",
+                "generated": "Walk through how you analysed the problem in your work. Include (i) an important interaction between variables and one key technical issue, and why they matter; (ii) one assumption or governing relationship in your model and why it is appropriate; (iii) the method used to solve the problem and one important step in it.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI11.C1",
+                  "pi": "PI11"
+                },
+                {
+                  "criterion_id": "PI12.C1",
+                  "pi": "PI12"
+                },
+                {
+                  "criterion_id": "PI13.C1",
+                  "pi": "PI13"
+                }
+              ],
+              "mandatory": false,
+              "removed": false
+            }
+          ],
+          "recommended_mechanism": null,
+          "alternative_mechanisms": [],
+          "contribution_record": null,
+          "note": null
+        },
+        "resources": [
+          {
+            "ref": "std:ITU-R|P.525-5",
+            "kind": "Standard",
+            "label": "ITU-R|P.525-5",
+            "detail": "Optional resource. Library teaching use: free-space attenuation in link-budget examples; relevant only if a free-space radio channel is chosen.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x1",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The bandwidth and power of an amplitude-modulated signal obtained from the message bandwidth and the modulation parameters (course topics 6 and 8 cover amplitude modulation).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x2",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The bandwidth of an angle-modulated wave obtained from the frequency deviation and the message bandwidth (course topic 10).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x3",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The choice of intermediate and image frequencies for a superheterodyne receiver that must cover a stated band (course topic 9 covers the superheterodyne receiver).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.3:x1",
+            "kind": "Illustrative context (CLO 2.3)",
+            "label": "The effect of additive noise on the output signal quality of a demodulated signal, obtained analytically and compared with a simulated result.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.3:x2",
+            "kind": "Illustrative context (CLO 2.3)",
+            "label": "The effect of channel distortion or limited bandwidth on a modulated signal (course topic 5 covers signal distortion and practical filters).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.3:x3",
+            "kind": "Illustrative context (CLO 2.3)",
+            "label": "A free-space link in which attenuation is calculated and the effect on received power is judged.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          }
+        ],
+        "placeholder_values": {
+          "PERFORMANCE_MEASURE_1": "output signal-to-noise ratio of the demodulated message",
+          "REQUIREMENTS_1": "the message is recovered with an output signal-to-noise ratio that the student must state and justify",
+          "SIMULATION_TOOL_1": "Python with NumPy and SciPy",
+          "SYSTEM_1": "an amplitude-modulated broadcast link in which a 5 kHz message signal is received after transmission over a noisy channel",
+          "SYSTEM_PARAMETERS_1": "message bandwidth 5 kHz, carrier frequency 1 MHz, modulation index 0.8, channel bandwidth 12 kHz and additive white Gaussian noise"
+        },
+        "retained": [],
+        "added": [],
+        "next_added": 1
+      }
+    },
+    {
+      "id": "A2",
+      "label": "Assessment 2",
+      "selection": {
+        "clos": [
+          "2.1",
+          "2.2"
+        ],
+        "method": "Simulation/Computational Assignments",
+        "classification": "Individual",
+        "sos": [
+          "SO1"
+        ],
+        "pis": [
+          "PI12",
+          "PI13"
+        ],
+        "integration": "recommended"
+      },
+      "selection_at_generation": {
+        "clos": [
+          "2.1",
+          "2.2"
+        ],
+        "method": "Simulation/Computational Assignments",
+        "classification": "Individual",
+        "sos": [
+          "SO1"
+        ],
+        "pis": [
+          "PI12",
+          "PI13"
+        ],
+        "integration": "recommended"
+      },
+      "individual": {
+        "mechanism": "",
+        "custom_description": "",
+        "confirmed": false
+      },
+      "evidence_claims": {},
+      "revalidation": {
+        "required": false,
+        "reasons": [],
+        "confirmed": false
+      },
+      "source_refs": {
+        "engine_version": "0.2-poc",
+        "curriculum_consolidated_on": "2026-08-16",
+        "clos": {
+          "2.1": {
+            "text_fingerprint": "af077ffc7250d6c189657ab2eee006e26c2afedea3fe2e7f49132e1bcb140902",
+            "mapping_fingerprint": "665430dfc89ce59af4e4a04492fc79944c365e0d2a830ce629317fccd46fee9c",
+            "profile_id": "EE351-CLO-2.1"
+          },
+          "2.2": {
+            "text_fingerprint": "468e3591431e8d403099e896fd76c2df82ce868b60bc96a75474d6ddac2c6507",
+            "mapping_fingerprint": "2846be0fe25b9026bc073053dfcea4c8366c357d0e6e4663f842e0b9c5567bb7",
+            "profile_id": "EE351-CLO-2.2"
+          }
+        },
+        "rubrics": {
+          "qac-so1-ver01-rubric": {
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01",
+            "content_sha256": "ffd7b1206905109768a825c3c9195e90dd1037759fb90c24f16db21f05efa3e3"
+          }
+        },
+        "rules_sha256": "319042e45b8bebb1277a0826c0c8dbc850fe9057bfdae84bd98f5c03e5420f2c",
+        "bank_sha256": "fed03ce653026230a0bed28a9eb5a73d0482d0da0ea40ed6a499c11afc293529"
+      },
+      "doc": {
+        "title": {
+          "value": "EE 351 Simulation Assignment: Channel Model and Solution for an FM Link",
+          "generated": "Simulation/Computational Assignments: mathematical models of signal transmission through channels and solution of communication-system problems from specified parameters",
+          "pending": null
+        },
+        "objective": {
+          "value": "Demonstrate that you can formulate mathematical models for signal transmission through various channels; and solve communication system problems from specified system parameters and requirements.",
+          "generated": "Demonstrate that you can formulate mathematical models for signal transmission through various channels; and solve communication system problems from specified system parameters and requirements.",
+          "pending": null
+        },
+        "description": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "context": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "justification": {
+          "value": "Students formulate a mathematical model of a distorting, noisy channel for a frequency-modulated signal and solve a bandwidth and recovery problem from stated parameters using simulation, covering PI12 and PI13.",
+          "generated": "",
+          "pending": null
+        },
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "mathematical models of signal transmission through channels and solution of communication-system problems from specified parameters",
+            "clos": [
+              2.1,
+              2.2
+            ],
+            "integration": {
+              "integrated": true,
+              "shared_subject": "the communication-system model and its solution",
+              "justification": [
+                "A model of signal transmission formulated under CLO 2.1 can be used to solve a communication-system problem under CLO 2.2."
+              ],
+              "recommended_by_bank": true,
+              "optional": true
+            },
+            "scenario": {
+              "value": "System: [[SYSTEM_1: the single system or problem for this part, giving the communication-system model and its solution]]. Specification: [[SPEC_1: the specification (signal parameters, channel characteristics and requirements) that the work must meet]]. Problem: [[PROBLEM_1: a complex engineering problem concerning the signal transmission through the channel]]. System parameters: [[SYSTEM_PARAMETERS_1: the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none]]. Requirements: [[REQUIREMENTS_1: the specified requirements that the solution must address; the CLO names none]].",
+              "generated": "System: [[SYSTEM_1: the single system or problem for this part, giving the communication-system model and its solution]]. Specification: [[SPEC_1: the specification (signal parameters, channel characteristics and requirements) that the work must meet]]. Problem: [[PROBLEM_1: a complex engineering problem concerning the signal transmission through the channel]]. System parameters: [[SYSTEM_PARAMETERS_1: the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none]]. Requirements: [[REQUIREMENTS_1: the specified requirements that the solution must address; the CLO names none]].",
+              "pending": null
+            },
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": {
+                  "value": "Formulate the model",
+                  "generated": "Formulate the model",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@2.1",
+                    "q_id": "T1",
+                    "text": {
+                      "value": "Formulate a mathematical model of the signal transmission through the channel of the system in the scenario: represent the transmitted signal, the channel and the received signal; state the assumptions, the parameters and the governing relationships on which the model rests; and explain why one assumption or relationship is appropriate.",
+                      "generated": "Formulate a mathematical model of the signal transmission through the channel of the system in the scenario: represent the transmitted signal, the channel and the received signal; state the assumptions, the parameters and the governing relationships on which the model rests; and explain why one assumption or relationship is appropriate.",
+                      "pending": null
+                    },
+                    "deliverable": "mathematical model of the signal transmission",
+                    "considerations": [
+                      {
+                        "topic": "model_kind",
+                        "label": "Model basis",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "a channel transfer function or impulse response, with an additive noise term where noise matters"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "the relationships between the specified system parameters and the quantities to be found"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": {
+                  "value": "Solve the problem",
+                  "generated": "Solve the problem",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@2.2",
+                    "q_id": "T2",
+                    "text": {
+                      "value": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "generated": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                      "pending": null
+                    },
+                    "deliverable": "worked solution",
+                    "considerations": [
+                      {
+                        "topic": "method_kind",
+                        "label": "Solution method",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 2.1,
+                            "text": "time-domain or frequency-domain solution for the received signal"
+                          },
+                          {
+                            "clo": 2.2,
+                            "text": "analytical calculation from the specified parameters"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              }
+            ],
+            "optional_questions": [
+              {
+                "key": "an4@2.1",
+                "q_id": "E1",
+                "text": {
+                  "value": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "generated": "Optional extension: justify the key modelling choices and state what the model does and does not represent.",
+                  "pending": null
+                },
+                "deliverable": "justification of modelling choices",
+                "considerations": [],
+                "removed": false
+              },
+              {
+                "key": "an6@2.2",
+                "q_id": "E2",
+                "text": {
+                  "value": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "generated": "Optional extension: interpret your solution and explain how you judged it to be correct and complete.",
+                  "pending": null
+                },
+                "deliverable": "interpretation of the solution",
+                "considerations": [],
+                "removed": false
+              }
+            ]
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": {
+              "value": "Report with the submitted model/source files and results",
+              "generated": "Report with the submitted model/source files and results",
+              "pending": null
+            },
+            "per": "student",
+            "contents": [
+              "mathematical model of the signal transmission",
+              "worked solution"
+            ],
+            "mandatory": true,
+            "include": true
+          }
+        ],
+        "classification": {
+          "classification": "Individual",
+          "text": [
+            {
+              "value": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "generated": "Each student submits their own work; the evidence for every criterion is produced and explained by that student.",
+              "pending": null
+            }
+          ],
+          "shared_mark_warning": null,
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of the problem analysis",
+              "prompt": {
+                "value": "Walk through how you analysed the problem in your work. Include (i) one assumption or governing relationship in your model and why it is appropriate; (ii) the method used to solve the problem and one important step in it.",
+                "generated": "Walk through how you analysed the problem in your work. Include (i) one assumption or governing relationship in your model and why it is appropriate; (ii) the method used to solve the problem and one important step in it.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI12.C1",
+                  "pi": "PI12"
+                },
+                {
+                  "criterion_id": "PI13.C1",
+                  "pi": "PI13"
+                }
+              ],
+              "mandatory": false,
+              "removed": false
+            }
+          ],
+          "recommended_mechanism": null,
+          "alternative_mechanisms": [],
+          "contribution_record": null,
+          "note": null
+        },
+        "resources": [
+          {
+            "ref": "std:ITU-R|P.525-5",
+            "kind": "Standard",
+            "label": "ITU-R|P.525-5",
+            "detail": "Optional resource. Library teaching use: free-space attenuation in link-budget examples; relevant only if a free-space radio channel is chosen.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.1:x1",
+            "kind": "Illustrative context (CLO 2.1)",
+            "label": "A linear time-invariant channel represented by a transfer function or an impulse response acting on the transmitted signal (course topic 5 covers signal transmission and distortion).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.1:x2",
+            "kind": "Illustrative context (CLO 2.1)",
+            "label": "A channel that adds noise to the transmitted signal, written as received signal equal to transmitted signal plus noise.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.1:x3",
+            "kind": "Illustrative context (CLO 2.1)",
+            "label": "A channel of limited bandwidth modelled as an ideal or a practical filter (course topic 5 compares ideal and practical filters).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x1",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The bandwidth and power of an amplitude-modulated signal obtained from the message bandwidth and the modulation parameters (course topics 6 and 8 cover amplitude modulation).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x2",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The bandwidth of an angle-modulated wave obtained from the frequency deviation and the message bandwidth (course topic 10).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:2.2:x3",
+            "kind": "Illustrative context (CLO 2.2)",
+            "label": "The choice of intermediate and image frequencies for a superheterodyne receiver that must cover a stated band (course topic 9 covers the superheterodyne receiver).",
+            "detail": "",
+            "include": false,
+            "note": ""
+          }
+        ],
+        "placeholder_values": {
+          "PROBLEM_1": "recovering the message from the FM signal at the receiver output",
+          "REQUIREMENTS_1": "the channel bandwidth is sufficient for the stated deviation and the received message is recoverable",
+          "SPEC_1": "frequency deviation 75 kHz, message bandwidth 15 kHz, channel bandwidth to be determined and received noise power given",
+          "SYSTEM_1": "an FM link carrying a 15 kHz message over a noisy, band-limited channel",
+          "SYSTEM_PARAMETERS_1": "frequency deviation 75 kHz, message bandwidth 15 kHz, carrier 100 MHz"
+        },
+        "retained": [],
+        "added": [],
+        "next_added": 1
+      }
+    },
+    {
+      "id": "A3",
+      "label": "Assessment 3",
+      "selection": {
+        "clos": [
+          "3.1",
+          "3.2"
+        ],
+        "method": "Design Project Assignment",
+        "classification": "Group",
+        "sos": [
+          "SO2",
+          "SO3"
+        ],
+        "pis": [
+          "PI21",
+          "PI31",
+          "PI32",
+          "PI33"
+        ],
+        "integration": "recommended"
+      },
+      "selection_at_generation": {
+        "clos": [
+          "3.1",
+          "3.2"
+        ],
+        "method": "Design Project Assignment",
+        "classification": "Group",
+        "sos": [
+          "SO2",
+          "SO3"
+        ],
+        "pis": [
+          "PI21",
+          "PI31",
+          "PI32",
+          "PI33"
+        ],
+        "integration": "recommended"
+      },
+      "individual": {
+        "mechanism": "individual_explanation",
+        "custom_description": "",
+        "confirmed": true
+      },
+      "evidence_claims": {},
+      "revalidation": {
+        "required": false,
+        "reasons": [],
+        "confirmed": false
+      },
+      "source_refs": {
+        "engine_version": "0.2-poc",
+        "curriculum_consolidated_on": "2026-08-16",
+        "clos": {
+          "3.1": {
+            "text_fingerprint": "1907293a2b898ff97b7061e2381f2a07ed5859ca439f3071cb92b3a03f8d131d",
+            "mapping_fingerprint": "9ea254a8cc84c9751554dad1c7671f06b960cf7fb51aa372cabb8c936fac0b4d",
+            "profile_id": "EE351-CLO-3.1"
+          },
+          "3.2": {
+            "text_fingerprint": "cda3bdf3a6139d995b5c59b92b5e08fdc1f330fb95b481ddba1d96cd3752c8cb",
+            "mapping_fingerprint": "773955bb1c04e64af33ecce342fcf7167b7d345742c0cf43a393829140ef0a40",
+            "profile_id": "EE351-CLO-3.2"
+          }
+        },
+        "rubrics": {
+          "qac-so2-ver02-group-so2-pi21-rubric": {
+            "template_id": "qac-so2-ver02-group",
+            "workbook_version_label": "ver02",
+            "content_sha256": "bd4acfc4f32ddd9acda493f90d6d088aa6c96efc5a7a598ed5b0d6ed009cb61c"
+          },
+          "qac-so3-ver01-rubric": {
+            "template_id": "qac-so3-ver01",
+            "workbook_version_label": "ver01",
+            "content_sha256": "70508fca7d927efc4322da2e5fd5ebe11febdb1bf44a8e321858fda1ab7c2e88"
+          }
+        },
+        "rules_sha256": "319042e45b8bebb1277a0826c0c8dbc850fe9057bfdae84bd98f5c03e5420f2c",
+        "bank_sha256": "fed03ce653026230a0bed28a9eb5a73d0482d0da0ea40ed6a499c11afc293529"
+      },
+      "doc": {
+        "title": {
+          "value": "EE 351 Laboratory Project: SDR Link Design and Reporting",
+          "generated": "Design Project Assignment: design of communication systems with software-defined radio and communication of experimental results to different audiences",
+          "pending": null
+        },
+        "objective": {
+          "value": "Demonstrate that you can design communication systems through team-based laboratory experiments using software-defined radio; and communicate the experimental results of communication systems as part of a team using appropriate techniques adapted to a range of audiences.",
+          "generated": "Demonstrate that you can design communication systems through team-based laboratory experiments using software-defined radio; and communicate the experimental results of communication systems as part of a team using appropriate techniques adapted to a range of audiences.",
+          "pending": null
+        },
+        "description": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "context": {
+          "value": "",
+          "generated": "",
+          "pending": null
+        },
+        "justification": {
+          "value": "The team designs and tests a small software-defined-radio link in the laboratory and communicates the measured results to two different audiences, which evidences PI21 for design and PI31 to PI33 for communication.",
+          "generated": "",
+          "pending": null
+        },
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "design of communication systems with software-defined radio and communication of experimental results to different audiences",
+            "clos": [
+              3.1,
+              3.2
+            ],
+            "integration": {
+              "integrated": true,
+              "shared_subject": "the communication system designed and tested in the laboratory",
+              "justification": [
+                "The experimental results of the communication system designed under CLO 3.1 are what CLO 3.2 communicates."
+              ],
+              "recommended_by_bank": true,
+              "optional": true
+            },
+            "scenario": {
+              "value": "System: [[SYSTEM_1: the single system or problem for this part, giving the communication system designed and tested in the laboratory]]. Radio platform: [[SDR_PLATFORM_1: the software-defined radio hardware and software; the CLO names none]]. Specification: [[SPEC_1: the specification (signal parameters, channel characteristics and requirements) that the work must meet]]. Audiences: [[AUDIENCES_1: the audiences for which the results are communicated; the CLO says \"a range of audiences\" without naming or counting them]]. Communication form: [[COMM_FORM_1: the form or forms of communication; the CLO says \"appropriate techniques\" and fixes none]].",
+              "generated": "System: [[SYSTEM_1: the single system or problem for this part, giving the communication system designed and tested in the laboratory]]. Radio platform: [[SDR_PLATFORM_1: the software-defined radio hardware and software; the CLO names none]]. Specification: [[SPEC_1: the specification (signal parameters, channel characteristics and requirements) that the work must meet]]. Audiences: [[AUDIENCES_1: the audiences for which the results are communicated; the CLO says \"a range of audiences\" without naming or counting them]]. Communication form: [[COMM_FORM_1: the form or forms of communication; the CLO says \"appropriate techniques\" and fixes none]].",
+              "pending": null
+            },
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": {
+                  "value": "Define the problem and requirements",
+                  "generated": "Define the problem and requirements",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "ds1@3.1",
+                    "q_id": "T1",
+                    "text": {
+                      "value": "Define the need that the communication system designed and tested in the laboratory must satisfy, the requirements, and the stakeholders or other parts of the system that depend on it.",
+                      "generated": "Define the need that the communication system designed and tested in the laboratory must satisfy, the requirements, and the stakeholders or other parts of the system that depend on it.",
+                      "pending": null
+                    },
+                    "deliverable": "problem and requirements definition",
+                    "considerations": [
+                      {
+                        "topic": "requirements_kind",
+                        "label": "Requirements",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 3.1,
+                            "text": "message bandwidth, carrier frequency, occupied bandwidth and required signal quality"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": {
+                  "value": "Design",
+                  "generated": "Design",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@3.1",
+                    "q_id": "T2",
+                    "text": {
+                      "value": "Design the communication system in the scenario through team laboratory experiments using software-defined radio. Present the design of the communication system and show how its parts address the stated requirements.",
+                      "generated": "Design the communication system in the scenario through team laboratory experiments using software-defined radio. Present the design of the communication system and show how its parts address the stated requirements.",
+                      "pending": null
+                    },
+                    "deliverable": "communication-system design",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": {
+                  "value": "Laboratory experiments using software-defined radio",
+                  "generated": "Laboratory experiments using software-defined radio",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c2@3.1",
+                    "q_id": "T3",
+                    "text": {
+                      "value": "Describe the laboratory experiments with software-defined radio on which the design rests: what was configured, what was measured or observed, and how the results informed the design.",
+                      "generated": "Describe the laboratory experiments with software-defined radio on which the design rests: what was configured, what was measured or observed, and how the results informed the design.",
+                      "pending": null
+                    },
+                    "deliverable": "description of the laboratory experiments",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": {
+                  "value": "Alternatives, principles and analysis",
+                  "generated": "Alternatives, principles and analysis",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "ds3@3.1",
+                    "q_id": "T4.a",
+                    "text": {
+                      "value": "Describe the alternatives that you considered, compare them, and justify your selection.",
+                      "generated": "Describe the alternatives that you considered, compare them, and justify your selection.",
+                      "pending": null
+                    },
+                    "deliverable": "alternatives and justification",
+                    "considerations": [
+                      {
+                        "topic": "alternatives_kind",
+                        "label": "Alternatives",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 3.1,
+                            "text": "different modulation techniques or receiver structures"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "ds4@3.1",
+                    "q_id": "T4.b",
+                    "text": {
+                      "value": "Identify the engineering, science and mathematics principles that you applied and show where their results support a design decision.",
+                      "generated": "Identify the engineering, science and mathematics principles that you applied and show where their results support a design decision.",
+                      "pending": null
+                    },
+                    "deliverable": "principles, working and links to decisions",
+                    "considerations": [
+                      {
+                        "topic": "principles_kind",
+                        "label": "Principles",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 3.1,
+                            "text": "modulation, spectrum and filtering relationships"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "ds5@3.1",
+                    "q_id": "T4.c",
+                    "text": {
+                      "value": "Analyse the communication system designed and tested in the laboratory and show how its main elements work together.",
+                      "generated": "Analyse the communication system designed and tested in the laboratory and show how its main elements work together.",
+                      "pending": null
+                    },
+                    "deliverable": "analysis and integration",
+                    "considerations": [
+                      {
+                        "topic": "analysis_kind",
+                        "label": "Analysis focus",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 3.1,
+                            "text": "how the transmitter, channel and receiver stages work together"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T5",
+                "title": {
+                  "value": "Verify and evaluate",
+                  "generated": "Verify and evaluate",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c3@3.1",
+                    "q_id": "T5",
+                    "text": {
+                      "value": "Evaluate the communication system in the scenario against each requirement that you stated, using the results of your laboratory experiments with software-defined radio, and report the results, including any limitation or unmet requirement.",
+                      "generated": "Evaluate the communication system in the scenario against each requirement that you stated, using the results of your laboratory experiments with software-defined radio, and report the results, including any limitation or unmet requirement.",
+                      "pending": null
+                    },
+                    "deliverable": "evaluation against the requirements",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T6",
+                "title": {
+                  "value": "Risks, trade-offs and improvement",
+                  "generated": "Risks, trade-offs and improvement",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "ds7@3.1",
+                    "q_id": "T6.a",
+                    "text": {
+                      "value": "Identify the relevant risks and explain the important trade-offs and how they influenced your decisions.",
+                      "generated": "Identify the relevant risks and explain the important trade-offs and how they influenced your decisions.",
+                      "pending": null
+                    },
+                    "deliverable": "risks and trade-offs",
+                    "considerations": [
+                      {
+                        "topic": "risk_kind",
+                        "label": "Risks",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 3.1,
+                            "text": "interference, limited bandwidth or degraded signal quality in the radio link"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "ds8@3.1",
+                    "q_id": "T6.b",
+                    "text": {
+                      "value": "Describe a change that you made to the communication system designed and tested in the laboratory as a result of evaluation, testing or feedback, and justify it.",
+                      "generated": "Describe a change that you made to the communication system designed and tested in the laboratory as a result of evaluation, testing or feedback, and justify it.",
+                      "pending": null
+                    },
+                    "deliverable": "design iteration record",
+                    "considerations": [
+                      {
+                        "topic": "iteration_trigger",
+                        "label": "Reasons for design change",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 3.1,
+                            "text": "a mismatch between the expected and the observed spectrum or signal quality"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  }
+                ]
+              },
+              {
+                "task_id": "T7",
+                "title": {
+                  "value": "Communicate the work",
+                  "generated": "Communicate the work",
+                  "pending": null
+                },
+                "questions": [
+                  {
+                    "key": "c1@3.2",
+                    "q_id": "T7.a",
+                    "text": {
+                      "value": "Communicate the experimental results of the communication-system experiments in the scenario as a team, adapting the content and form to each audience named in the scenario, and explain why the techniques that you chose suit each audience.",
+                      "generated": "Communicate the experimental results of the communication-system experiments in the scenario as a team, adapting the content and form to each audience named in the scenario, and explain why the techniques that you chose suit each audience.",
+                      "pending": null
+                    },
+                    "deliverable": "communication of experimental results",
+                    "considerations": [],
+                    "removed": false
+                  },
+                  {
+                    "key": "cm1@3.2",
+                    "q_id": "T7.b",
+                    "text": {
+                      "value": "In your [[COMMUNICATION_PRODUCT: report, presentation, poster or other]], include the essential engineering information with appropriate technical content, explain the key concepts and results, and support your conclusions with evidence.",
+                      "generated": "In your [[COMMUNICATION_PRODUCT: report, presentation, poster or other]], include the essential engineering information with appropriate technical content, explain the key concepts and results, and support your conclusions with evidence.",
+                      "pending": null
+                    },
+                    "deliverable": "communication product",
+                    "considerations": [],
+                    "removed": false
+                  },
+                  {
+                    "key": "cm2@3.2",
+                    "q_id": "T7.c",
+                    "text": {
+                      "value": "Use suitable engineering representations; make each readable (labels, units and captions where needed) and explain what it shows.",
+                      "generated": "Use suitable engineering representations; make each readable (labels, units and captions where needed) and explain what it shows.",
+                      "pending": null
+                    },
+                    "deliverable": "engineering representations",
+                    "considerations": [
+                      {
+                        "topic": "representations_kind",
+                        "label": "Representations",
+                        "optional": true,
+                        "items": [
+                          {
+                            "clo": 3.1,
+                            "text": "block diagrams, spectra and measured plots"
+                          },
+                          {
+                            "clo": 3.2,
+                            "text": "plots of measured signals, spectra, block diagrams and tables of results"
+                          }
+                        ]
+                      }
+                    ],
+                    "removed": false
+                  },
+                  {
+                    "key": "cm3@3.2",
+                    "q_id": "T7.d",
+                    "text": {
+                      "value": "State your intended audience, adapt the terminology and technical depth to it, and explain the concepts that are unfamiliar to that audience.",
+                      "generated": "State your intended audience, adapt the terminology and technical depth to it, and explain the concepts that are unfamiliar to that audience.",
+                      "pending": null
+                    },
+                    "deliverable": "audience-adapted explanation",
+                    "considerations": [],
+                    "removed": false
+                  }
+                ]
+              }
+            ],
+            "optional_questions": []
+          }
+        ],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": {
+              "value": "Project report with the sections requested above",
+              "generated": "Project report with the sections requested above",
+              "pending": null
+            },
+            "per": "team",
+            "contents": [
+              "problem and requirements definition",
+              "communication-system design",
+              "description of the laboratory experiments",
+              "alternatives and justification",
+              "principles, working and links to decisions",
+              "analysis and integration",
+              "evaluation against the requirements",
+              "risks and trade-offs",
+              "design iteration record",
+              "communication of experimental results",
+              "communication product",
+              "engineering representations",
+              "audience-adapted explanation"
+            ],
+            "mandatory": true,
+            "include": true
+          },
+          {
+            "id": "D2",
+            "title": {
+              "value": "Contribution record (optional; who produced which part)",
+              "generated": "Contribution record (optional; who produced which part)",
+              "pending": null
+            },
+            "per": "team",
+            "contents": [],
+            "mandatory": false,
+            "include": false
+          },
+          {
+            "id": "D3",
+            "title": {
+              "value": "Individual explanation (one per student)",
+              "generated": "Individual explanation (one per student)",
+              "pending": null
+            },
+            "per": "student",
+            "contents": [
+              "I1",
+              "I2",
+              "I3"
+            ],
+            "mandatory": true,
+            "include": true
+          }
+        ],
+        "classification": {
+          "classification": "Group",
+          "text": [
+            {
+              "value": "The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.",
+              "generated": "The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.",
+              "pending": null
+            },
+            {
+              "value": "Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]].",
+              "generated": "Team size: [[TEAM_SIZE: team size]]. Allocation of parts to members: [[PART_ALLOCATION: how identified parts are allocated]].",
+              "pending": null
+            }
+          ],
+          "shared_mark_warning": "A shared group mark does not establish an individual student's PI attainment. Each student therefore also provides individual evidence for every selected rubric criterion (see the individual explanation); one activity may support several criteria.",
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of a key decision",
+              "prompt": {
+                "value": "Walk through one important decision in your team's work: what it was and why it was chosen. Include (i) the requirement behind it; (ii) the alternative you rejected and why; (iii) the principle or analysis that supported it.",
+                "generated": "Walk through one important decision in your team's work: what it was and why it was chosen. Include (i) the requirement behind it; (ii) the alternative you rejected and why; (iii) the principle or analysis that supported it.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI21.C2",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C1",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C3",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C4",
+                  "pi": "PI21"
+                }
+              ],
+              "mandatory": true,
+              "removed": false
+            },
+            {
+              "activity_id": "I2",
+              "title": "Walkthrough of checking and improvement",
+              "prompt": {
+                "value": "Describe how your team's work was checked and improved. Include (i) how one part of the design affects another; (ii) one requirement and how the design was evaluated against it; (iii) one risk or trade-off and its effect on the design; (iv) one change made and why.",
+                "generated": "Describe how your team's work was checked and improved. Include (i) how one part of the design affects another; (ii) one requirement and how the design was evaluated against it; (iii) one risk or trade-off and its effect on the design; (iv) one change made and why.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI21.C5",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C6",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C7",
+                  "pi": "PI21"
+                },
+                {
+                  "criterion_id": "PI21.C8",
+                  "pi": "PI21"
+                }
+              ],
+              "mandatory": true,
+              "removed": false
+            },
+            {
+              "activity_id": "I3",
+              "title": "Explanation of the assigned part",
+              "prompt": {
+                "value": "Explain your assigned part of your team's work. Include (i) the technical content you were responsible for, and answer related technical questions; (ii) one representation you used and why it suits the information; (iii) at a level suited to the stated audience, explaining any unfamiliar terms.",
+                "generated": "Explain your assigned part of your team's work. Include (i) the technical content you were responsible for, and answer related technical questions; (ii) one representation you used and why it suits the information; (iii) at a level suited to the stated audience, explaining any unfamiliar terms.",
+                "pending": null
+              },
+              "supports": [
+                {
+                  "criterion_id": "PI31.C1",
+                  "pi": "PI31"
+                },
+                {
+                  "criterion_id": "PI32.C1",
+                  "pi": "PI32"
+                },
+                {
+                  "criterion_id": "PI33.C1",
+                  "pi": "PI33"
+                }
+              ],
+              "mandatory": true,
+              "removed": false
+            }
+          ],
+          "recommended_mechanism": {
+            "id": "individual_explanation",
+            "title": "Individual explanation (written, or oral at the instructor's choice)",
+            "recommended": true,
+            "evidence_value": "direct",
+            "description": "Each student answers the short walkthrough activities listed for the selected criteria, in their own words.",
+            "limitation": "Needs the instructor to choose written or oral delivery and a time allowance."
+          },
+          "alternative_mechanisms": [
+            {
+              "id": "individually_evaluated_section",
+              "title": "Individually evaluated section of the team report",
+              "recommended": false,
+              "evidence_value": "direct for the criteria evidenced in the assigned section",
+              "description": "Each student is assigned a section of the shared deliverable that is evaluated for that student alone.",
+              "limitation": "Every selected criterion must appear in at least one assigned section; sections must be of comparable demand."
+            },
+            {
+              "id": "individual_demonstration",
+              "title": "Individual demonstration with questions",
+              "recommended": false,
+              "evidence_value": "direct",
+              "description": "Each student demonstrates their part and answers questions on it.",
+              "limitation": "Requires scheduled time per student."
+            }
+          ],
+          "contribution_record": {
+            "id": "contribution_record",
+            "title": "Contribution record (optional)",
+            "recommended": false,
+            "optional": true,
+            "evidence_value": "attribution only",
+            "description": "An optional record of who produced which part, kept with the shared deliverable.",
+            "limitation": "Shows who did what but does not by itself show that a student attained a criterion."
+          },
+          "note": "One activity may support several criteria; every supported criterion is listed. The instructor may replace the recommended mechanism by an alternative that still evidences each listed criterion for each student."
+        },
+        "resources": [
+          {
+            "ref": "std:IEEE|1765-2022",
+            "kind": "Standard",
+            "label": "IEEE|1765-2022",
+            "detail": "Optional resource. Library teaching use: error vector magnitude as a bridge between modulation theory and transmitter/receiver measurements.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "std:ITU-R|SM.329-13",
+            "kind": "Standard",
+            "label": "ITU-R|SM.329-13",
+            "detail": "Optional resource. Library teaching use: unwanted emissions of transmitters; relevant if laboratory radios transmit.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "dc:Global",
+            "kind": "Design context",
+            "label": "Global",
+            "detail": "Spectrum allocation and radio interfaces have international context.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "dc:Safety",
+            "kind": "Design context",
+            "label": "Safety",
+            "detail": "Unreliable emergency communication or harmful interference can affect safety.",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "sh:Nearby spectrum users",
+            "kind": "Stakeholder",
+            "label": "Nearby spectrum users",
+            "detail": "Avoidance of harmful interference",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "sh:Spectrum regulators",
+            "kind": "Stakeholder",
+            "label": "Spectrum regulators",
+            "detail": "Responsible use of assigned bands",
+            "include": true,
+            "note": ""
+          },
+          {
+            "ref": "ex:3.1:x1",
+            "kind": "Illustrative context (CLO 3.1)",
+            "label": "An analog modulator and demodulator pair implemented on a software-defined radio platform and checked over a short link between two radios.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:3.1:x2",
+            "kind": "Illustrative context (CLO 3.1)",
+            "label": "A team dividing a laboratory communication-system design into transmitter, channel and receiver parts and integrating them.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:3.1:x3",
+            "kind": "Illustrative context (CLO 3.1)",
+            "label": "Reception of an FM broadcast signal with a software-defined radio, with the design choices related to the broadcast transmission parameters.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:3.2:x1",
+            "kind": "Illustrative context (CLO 3.2)",
+            "label": "A short team presentation of measured modulation results to fellow students.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:3.2:x2",
+            "kind": "Illustrative context (CLO 3.2)",
+            "label": "A written laboratory summary for a non-specialist reader on the effect of a channel on a received signal.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          },
+          {
+            "ref": "ex:3.2:x3",
+            "kind": "Illustrative context (CLO 3.2)",
+            "label": "A brief for a technical reviewer with plots and measurement tables from one experiment.",
+            "detail": "",
+            "include": false,
+            "note": ""
+          }
+        ],
+        "placeholder_values": {
+          "AUDIENCES_1": "fellow students and the course instructor as a technical reviewer",
+          "COMMUNICATION_PRODUCT": "written report with a short team presentation",
+          "COMM_FORM_1": "a written report and a short team presentation",
+          "PART_ALLOCATION": "each member owns one stage: transmitter, channel and measurement, receiver, or reporting",
+          "SDR_PLATFORM_1": "the software-defined radio kit used in the laboratory sessions",
+          "SPEC_1": "carrier frequency in the permitted laboratory band, occupied bandwidth within the stated limit and an audible recovered message",
+          "SYSTEM_1": "a two-radio analog link that transmits and receives a short audio message using software-defined radios",
+          "TEAM_SIZE": "four students"
+        },
+        "retained": [],
+        "added": [],
+        "next_added": 1
+      }
+    }
+  ],
+  "export": {
+    "term": "T261",
+    "instructor": "Dr. Mourad Rizk",
+    "so_inputs": {
+      "SO1": {
+        "third_field": "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+        "touched": true
+      },
+      "SO2": {
+        "third_field": "Safety (interference with other radio users); Global (spectrum allocation).",
+        "touched": true
+      },
+      "SO3": {
+        "third_field": "Electrical engineering classmates / peers; Faculty / academic reviewers",
+        "touched": true
+      }
+    },
+    "package_ref": "f91aba902baa"
+  }
+}

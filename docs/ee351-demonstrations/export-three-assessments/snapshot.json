@@ -1,0 +1,1418 @@
+{
+  "format": "cip-assessment-package-snapshot/1",
+  "course": {
+    "code": "EE 351",
+    "title": "Communication Systems"
+  },
+  "term": "T261",
+  "instructor": "Dr. Mourad Rizk",
+  "so_inputs": {
+    "SO1": {
+      "third_field": "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+      "touched": true
+    },
+    "SO2": {
+      "third_field": "Safety (interference with other radio users); Global (spectrum allocation).",
+      "touched": true
+    },
+    "SO3": {
+      "third_field": "Electrical engineering classmates / peers; Faculty / academic reviewers",
+      "touched": true
+    }
+  },
+  "assessments": [
+    {
+      "id": "A1",
+      "number": 1,
+      "ref": "A1",
+      "label": "Assessment 1",
+      "readiness": {
+        "level": "ready",
+        "blockers": [],
+        "missing": [],
+        "info": [
+          "1 academic warning(s) to review (for example CLO verb versus PI demand)."
+        ],
+        "revalidation_required": false
+      },
+      "content": {
+        "title": "EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link",
+        "objective": "Demonstrate that you can solve communication system problems from specified system parameters and requirements; and evaluate various channel effects on communication system performance using analytical and simulation methods.",
+        "description": "",
+        "context": "",
+        "justification": "The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13.",
+        "method": "Homework and Classwork Assignments",
+        "classification": "Individual",
+        "integration": "recommended",
+        "clos": [
+          {
+            "clo_number": "2.2",
+            "text": "Solve communication system problems from specified system parameters and requirements.",
+            "mapped_sos": [
+              "SO1"
+            ],
+            "pi_codes": [
+              "PI13"
+            ]
+          },
+          {
+            "clo_number": "2.3",
+            "text": "Evaluate various channel effects on communication system performance using analytical and simulation methods.",
+            "mapped_sos": [
+              "SO1"
+            ],
+            "pi_codes": [
+              "PI11",
+              "PI12",
+              "PI13"
+            ]
+          }
+        ],
+        "sos": [
+          {
+            "id": "SO1",
+            "statement": "Ability to identify, formulate, and solve complex engineering problems by applying principles of engineering, science, and mathematics."
+          }
+        ],
+        "pis": [
+          {
+            "id": "PI11",
+            "so": "SO1",
+            "statement": "Identify the key requirements, interacting variables, and technical issues of a complex engineering problem."
+          },
+          {
+            "id": "PI12",
+            "so": "SO1",
+            "statement": "Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "id": "PI13",
+            "so": "SO1",
+            "statement": "Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "solution of communication-system problems from specified parameters and evaluation of channel effects on system performance",
+            "clos": [
+              "2.2",
+              "2.3"
+            ],
+            "scenario": "System: an amplitude-modulated broadcast link in which a 5 kHz message signal is received after transmission over a noisy channel. System parameters: message bandwidth 5 kHz, carrier frequency 1 MHz, modulation index 0.8, channel bandwidth 12 kHz and additive white Gaussian noise. Requirements: the message is recovered with an output signal-to-noise ratio that the student must state and justify. Performance measure: output signal-to-noise ratio of the demodulated message. Simulation tool: Python with NumPy and SciPy.",
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": "Define the problem and requirements",
+                "questions": [
+                  {
+                    "q_id": "T1.a",
+                    "text": "For the problem defined by the scenario above, identify the key requirements, the interacting variables and the technical issues that it involves.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [
+                      "PI11"
+                    ],
+                    "criteria": [
+                      "PI11.C1"
+                    ]
+                  },
+                  {
+                    "q_id": "T1.b",
+                    "text": "Explain why these items matter and how the important variables interact.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [
+                      "PI11"
+                    ],
+                    "criteria": [
+                      "PI11.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": "Formulate the model",
+                "questions": [
+                  {
+                    "q_id": "T2",
+                    "text": "Formulate a model of the problem: state the assumptions, parameters and governing relationships that you use.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [
+                      "PI12"
+                    ],
+                    "criteria": [
+                      "PI12.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": "Solve the problem",
+                "questions": [
+                  {
+                    "q_id": "T3",
+                    "text": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI13"
+                    ],
+                    "criteria": [
+                      "PI13.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": "Evaluate the channel effects",
+                "questions": [
+                  {
+                    "q_id": "T4.a",
+                    "text": "Evaluate the channel effects in the scenario on the performance of the communication system by an analytical method: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [
+                      "PI13"
+                    ],
+                    "criteria": [
+                      "PI13.C1"
+                    ]
+                  },
+                  {
+                    "q_id": "T4.b",
+                    "text": "Evaluate the same channel effects by simulation: describe the simulation model and its settings, present the simulation results, and compare them with your analytical result, stating any difference and its likely cause.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.3"
+                    ],
+                    "pis": [],
+                    "criteria": []
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "added": [],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": "Completed assignment",
+            "per": "student",
+            "contents": [
+              "problem identification",
+              "explanation of significance and interactions",
+              "model formulation",
+              "worked solution",
+              "analytical evaluation of the channel effects",
+              "simulation results and comparison with the analytical result"
+            ],
+            "mandatory": true
+          }
+        ],
+        "instructions": [
+          "Each student submits their own work; the evidence for every criterion is produced and explained by that student."
+        ],
+        "shared_mark_warning": null,
+        "individual_evidence": null,
+        "resources": [
+          {
+            "kind": "Standard",
+            "label": "ITU-R|P.525-5",
+            "detail": "Optional resource. Library teaching use: free-space attenuation in link-budget examples; relevant only if a free-space radio channel is chosen.",
+            "note": ""
+          }
+        ],
+        "placeholders": [
+          {
+            "id": "PERFORMANCE_MEASURE_1",
+            "description": "the performance measure of the communication system; the CLO names none",
+            "value": "output signal-to-noise ratio of the demodulated message"
+          },
+          {
+            "id": "REQUIREMENTS_1",
+            "description": "the specified requirements that the solution must address; the CLO names none",
+            "value": "the message is recovered with an output signal-to-noise ratio that the student must state and justify"
+          },
+          {
+            "id": "SIMULATION_TOOL_1",
+            "description": "the simulation tool or language; the CLO names none",
+            "value": "Python with NumPy and SciPy"
+          },
+          {
+            "id": "SYSTEM_1",
+            "description": "the single system or problem for this part, giving the solved communication-system problem and the evaluation of the channel effects on performance",
+            "value": "an amplitude-modulated broadcast link in which a 5 kHz message signal is received after transmission over a noisy channel"
+          },
+          {
+            "id": "SYSTEM_PARAMETERS_1",
+            "description": "the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none",
+            "value": "message bandwidth 5 kHz, carrier frequency 1 MHz, modulation index 0.8, channel bandwidth 12 kHz and additive white Gaussian noise"
+          }
+        ],
+        "retained": [],
+        "evidence": [
+          {
+            "evidence_key": "PI11.C1.a",
+            "criterion_id": "PI11.C1",
+            "pi": "PI11",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1.a"
+            ],
+            "expected_evidence": "Labelled list or table of requirements, variables and technical issues tied to the stated problem.",
+            "criterion_label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem"
+          },
+          {
+            "evidence_key": "PI11.C1.b",
+            "criterion_id": "PI11.C1",
+            "pi": "PI11",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1.b"
+            ],
+            "expected_evidence": "Explanation naming the important interactions and their effect on the solution.",
+            "criterion_label": "PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem"
+          },
+          {
+            "evidence_key": "PI12.C1.a",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T2"
+            ],
+            "expected_evidence": "Model description with assumptions, parameters and governing relationships stated explicitly.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI12.C1.b",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E1"
+            ],
+            "expected_evidence": "Justification of key modelling choices and a statement of model scope.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI13.C1.a",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T3",
+              "T4.a"
+            ],
+            "expected_evidence": "Worked solution or recorded procedure with the principles and method named.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          },
+          {
+            "evidence_key": "PI13.C1.b",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E2"
+            ],
+            "expected_evidence": "Interpretation of the result and the stated basis for judging it correct and complete.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "rubric_versions": [
+          {
+            "id": "qac-so1-ver01-rubric",
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01"
+          }
+        ],
+        "open_qac_questions": [
+          {
+            "id": "QAC-08",
+            "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+          },
+          {
+            "id": "QAC-13",
+            "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+          },
+          {
+            "id": "QAC-LEVEL",
+            "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+          }
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "number": 2,
+      "ref": "A2",
+      "label": "Assessment 2",
+      "readiness": {
+        "level": "ready",
+        "blockers": [],
+        "missing": [],
+        "info": [],
+        "revalidation_required": false
+      },
+      "content": {
+        "title": "EE 351 Simulation Assignment: Channel Model and Solution for an FM Link",
+        "objective": "Demonstrate that you can formulate mathematical models for signal transmission through various channels; and solve communication system problems from specified system parameters and requirements.",
+        "description": "",
+        "context": "",
+        "justification": "Students formulate a mathematical model of a distorting, noisy channel for a frequency-modulated signal and solve a bandwidth and recovery problem from stated parameters using simulation, covering PI12 and PI13.",
+        "method": "Simulation/Computational Assignments",
+        "classification": "Individual",
+        "integration": "recommended",
+        "clos": [
+          {
+            "clo_number": "2.1",
+            "text": "Formulate mathematical models for signal transmission through various channels.",
+            "mapped_sos": [
+              "SO1"
+            ],
+            "pi_codes": [
+              "PI12"
+            ]
+          },
+          {
+            "clo_number": "2.2",
+            "text": "Solve communication system problems from specified system parameters and requirements.",
+            "mapped_sos": [
+              "SO1"
+            ],
+            "pi_codes": [
+              "PI13"
+            ]
+          }
+        ],
+        "sos": [
+          {
+            "id": "SO1",
+            "statement": "Ability to identify, formulate, and solve complex engineering problems by applying principles of engineering, science, and mathematics."
+          }
+        ],
+        "pis": [
+          {
+            "id": "PI12",
+            "so": "SO1",
+            "statement": "Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "id": "PI13",
+            "so": "SO1",
+            "statement": "Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "mathematical models of signal transmission through channels and solution of communication-system problems from specified parameters",
+            "clos": [
+              "2.1",
+              "2.2"
+            ],
+            "scenario": "System: an FM link carrying a 15 kHz message over a noisy, band-limited channel. Specification: frequency deviation 75 kHz, message bandwidth 15 kHz, channel bandwidth to be determined and received noise power given. Problem: recovering the message from the FM signal at the receiver output. System parameters: frequency deviation 75 kHz, message bandwidth 15 kHz, carrier 100 MHz. Requirements: the channel bandwidth is sufficient for the stated deviation and the received message is recoverable.",
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": "Formulate the model",
+                "questions": [
+                  {
+                    "q_id": "T1",
+                    "text": "Formulate a mathematical model of the signal transmission through the channel of the system in the scenario: represent the transmitted signal, the channel and the received signal; state the assumptions, the parameters and the governing relationships on which the model rests; and explain why one assumption or relationship is appropriate.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.1"
+                    ],
+                    "pis": [
+                      "PI12"
+                    ],
+                    "criteria": [
+                      "PI12.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": "Solve the problem",
+                "questions": [
+                  {
+                    "q_id": "T2",
+                    "text": "Solve the communication-system problem in the scenario using the system parameters and requirements stated in the scenario: name the principles and the method that you apply, show the working, and state and interpret the result.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "2.2"
+                    ],
+                    "pis": [
+                      "PI13"
+                    ],
+                    "criteria": [
+                      "PI13.C1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "added": [],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": "Report with the submitted model/source files and results",
+            "per": "student",
+            "contents": [
+              "mathematical model of the signal transmission",
+              "worked solution"
+            ],
+            "mandatory": true
+          }
+        ],
+        "instructions": [
+          "Each student submits their own work; the evidence for every criterion is produced and explained by that student."
+        ],
+        "shared_mark_warning": null,
+        "individual_evidence": null,
+        "resources": [
+          {
+            "kind": "Standard",
+            "label": "ITU-R|P.525-5",
+            "detail": "Optional resource. Library teaching use: free-space attenuation in link-budget examples; relevant only if a free-space radio channel is chosen.",
+            "note": ""
+          }
+        ],
+        "placeholders": [
+          {
+            "id": "PROBLEM_1",
+            "description": "a complex engineering problem concerning the signal transmission through the channel",
+            "value": "recovering the message from the FM signal at the receiver output"
+          },
+          {
+            "id": "REQUIREMENTS_1",
+            "description": "the specified requirements that the solution must address; the CLO names none",
+            "value": "the channel bandwidth is sufficient for the stated deviation and the received message is recoverable"
+          },
+          {
+            "id": "SPEC_1",
+            "description": "the specification (signal parameters, channel characteristics and requirements) that the work must meet",
+            "value": "frequency deviation 75 kHz, message bandwidth 15 kHz, channel bandwidth to be determined and received noise power given"
+          },
+          {
+            "id": "SYSTEM_1",
+            "description": "the single system or problem for this part, giving the communication-system model and its solution",
+            "value": "an FM link carrying a 15 kHz message over a noisy, band-limited channel"
+          },
+          {
+            "id": "SYSTEM_PARAMETERS_1",
+            "description": "the specified system parameters (for example bandwidths, frequencies, powers or noise levels); the CLO names none",
+            "value": "frequency deviation 75 kHz, message bandwidth 15 kHz, carrier 100 MHz"
+          }
+        ],
+        "retained": [],
+        "evidence": [
+          {
+            "evidence_key": "PI12.C1.a",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1"
+            ],
+            "expected_evidence": "Model description with assumptions, parameters and governing relationships stated explicitly.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI12.C1.b",
+            "criterion_id": "PI12.C1",
+            "pi": "PI12",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E1"
+            ],
+            "expected_evidence": "Justification of key modelling choices and a statement of model scope.",
+            "criterion_label": "PI12  Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships."
+          },
+          {
+            "evidence_key": "PI13.C1.a",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T2"
+            ],
+            "expected_evidence": "Worked solution or recorded procedure with the principles and method named.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          },
+          {
+            "evidence_key": "PI13.C1.b",
+            "criterion_id": "PI13.C1",
+            "pi": "PI13",
+            "requirement_status": "optional_guidance",
+            "status": "carried",
+            "carried_by": [
+              "E2"
+            ],
+            "expected_evidence": "Interpretation of the result and the stated basis for judging it correct and complete.",
+            "criterion_label": "PI13  Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods."
+          }
+        ],
+        "rubric_versions": [
+          {
+            "id": "qac-so1-ver01-rubric",
+            "template_id": "qac-so1-ver01",
+            "workbook_version_label": "ver01"
+          }
+        ],
+        "open_qac_questions": [
+          {
+            "id": "QAC-08",
+            "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+          },
+          {
+            "id": "QAC-13",
+            "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+          },
+          {
+            "id": "QAC-LEVEL",
+            "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+          }
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "number": 3,
+      "ref": "A3",
+      "label": "Assessment 3",
+      "readiness": {
+        "level": "ready",
+        "blockers": [],
+        "missing": [],
+        "info": [],
+        "revalidation_required": false
+      },
+      "content": {
+        "title": "EE 351 Laboratory Project: SDR Link Design and Reporting",
+        "objective": "Demonstrate that you can design communication systems through team-based laboratory experiments using software-defined radio; and communicate the experimental results of communication systems as part of a team using appropriate techniques adapted to a range of audiences.",
+        "description": "",
+        "context": "",
+        "justification": "The team designs and tests a small software-defined-radio link in the laboratory and communicates the measured results to two different audiences, which evidences PI21 for design and PI31 to PI33 for communication.",
+        "method": "Design Project Assignment",
+        "classification": "Group",
+        "integration": "recommended",
+        "clos": [
+          {
+            "clo_number": "3.1",
+            "text": "Design communication systems through team-based laboratory experiments using software-defined radio.",
+            "mapped_sos": [
+              "SO2",
+              "SO5",
+              "SO6"
+            ],
+            "pi_codes": [
+              "PI21"
+            ]
+          },
+          {
+            "clo_number": "3.2",
+            "text": "Communicate the experimental results of communication systems as part of a team using appropriate techniques adapted to a range of audiences.",
+            "mapped_sos": [
+              "SO3",
+              "SO5"
+            ],
+            "pi_codes": [
+              "PI31",
+              "PI32",
+              "PI33"
+            ]
+          }
+        ],
+        "sos": [
+          {
+            "id": "SO2",
+            "statement": "An ability to apply engineering design to produce solutions that meet specified needs with consideration of public health, safety, and welfare, as well as global, cultural, social, environmental, and economic factors."
+          },
+          {
+            "id": "SO3",
+            "statement": "An ability to communicate effectively with a range of audiences"
+          }
+        ],
+        "pis": [
+          {
+            "id": "PI21",
+            "so": "SO2",
+            "statement": "Apply engineering design to produce a solution that meets specified needs"
+          },
+          {
+            "id": "PI31",
+            "so": "SO3",
+            "statement": "Communicate engineering information using appropriate technical content."
+          },
+          {
+            "id": "PI32",
+            "so": "SO3",
+            "statement": "Use appropriate communication methods and engineering representations to effectively convey information."
+          },
+          {
+            "id": "PI33",
+            "so": "SO3",
+            "statement": "Adapt communication to the knowledge and needs of different audiences."
+          }
+        ],
+        "parts": [
+          {
+            "part_id": "A",
+            "title": "design of communication systems with software-defined radio and communication of experimental results to different audiences",
+            "clos": [
+              "3.1",
+              "3.2"
+            ],
+            "scenario": "System: a two-radio analog link that transmits and receives a short audio message using software-defined radios. Radio platform: the software-defined radio kit used in the laboratory sessions. Specification: carrier frequency in the permitted laboratory band, occupied bandwidth within the stated limit and an audible recovered message. Audiences: fellow students and the course instructor as a technical reviewer. Communication form: a written report and a short team presentation.",
+            "tasks": [
+              {
+                "task_id": "T1",
+                "title": "Define the problem and requirements",
+                "questions": [
+                  {
+                    "q_id": "T1",
+                    "text": "Define the need that the communication system designed and tested in the laboratory must satisfy, the requirements, and the stakeholders or other parts of the system that depend on it.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T2",
+                "title": "Design",
+                "questions": [
+                  {
+                    "q_id": "T2",
+                    "text": "Design the communication system in the scenario through team laboratory experiments using software-defined radio. Present the design of the communication system and show how its parts address the stated requirements.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T3",
+                "title": "Laboratory experiments using software-defined radio",
+                "questions": [
+                  {
+                    "q_id": "T3",
+                    "text": "Describe the laboratory experiments with software-defined radio on which the design rests: what was configured, what was measured or observed, and how the results informed the design.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [],
+                    "criteria": []
+                  }
+                ]
+              },
+              {
+                "task_id": "T4",
+                "title": "Alternatives, principles and analysis",
+                "questions": [
+                  {
+                    "q_id": "T4.a",
+                    "text": "Describe the alternatives that you considered, compare them, and justify your selection.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C3"
+                    ]
+                  },
+                  {
+                    "q_id": "T4.b",
+                    "text": "Identify the engineering, science and mathematics principles that you applied and show where their results support a design decision.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C4"
+                    ]
+                  },
+                  {
+                    "q_id": "T4.c",
+                    "text": "Analyse the communication system designed and tested in the laboratory and show how its main elements work together.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C5"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T5",
+                "title": "Verify and evaluate",
+                "questions": [
+                  {
+                    "q_id": "T5",
+                    "text": "Evaluate the communication system in the scenario against each requirement that you stated, using the results of your laboratory experiments with software-defined radio, and report the results, including any limitation or unmet requirement.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T6",
+                "title": "Risks, trade-offs and improvement",
+                "questions": [
+                  {
+                    "q_id": "T6.a",
+                    "text": "Identify the relevant risks and explain the important trade-offs and how they influenced your decisions.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C7"
+                    ]
+                  },
+                  {
+                    "q_id": "T6.b",
+                    "text": "Describe a change that you made to the communication system designed and tested in the laboratory as a result of evaluation, testing or feedback, and justify it.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.1"
+                    ],
+                    "pis": [
+                      "PI21"
+                    ],
+                    "criteria": [
+                      "PI21.C8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "task_id": "T7",
+                "title": "Communicate the work",
+                "questions": [
+                  {
+                    "q_id": "T7.a",
+                    "text": "Communicate the experimental results of the communication-system experiments in the scenario as a team, adapting the content and form to each audience named in the scenario, and explain why the techniques that you chose suit each audience.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.2"
+                    ],
+                    "pis": [],
+                    "criteria": []
+                  },
+                  {
+                    "q_id": "T7.b",
+                    "text": "In your written report with a short team presentation, include the essential engineering information with appropriate technical content, explain the key concepts and results, and support your conclusions with evidence.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.2"
+                    ],
+                    "pis": [
+                      "PI31"
+                    ],
+                    "criteria": [
+                      "PI31.C1"
+                    ]
+                  },
+                  {
+                    "q_id": "T7.c",
+                    "text": "Use suitable engineering representations; make each readable (labels, units and captions where needed) and explain what it shows.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.2"
+                    ],
+                    "pis": [
+                      "PI32"
+                    ],
+                    "criteria": [
+                      "PI32.C1"
+                    ]
+                  },
+                  {
+                    "q_id": "T7.d",
+                    "text": "State your intended audience, adapt the terminology and technical depth to it, and explain the concepts that are unfamiliar to that audience.",
+                    "edited": false,
+                    "source": "suggested",
+                    "clos": [
+                      "3.2"
+                    ],
+                    "pis": [
+                      "PI33"
+                    ],
+                    "criteria": [
+                      "PI33.C1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "added": [],
+        "deliverables": [
+          {
+            "id": "D1",
+            "title": "Project report with the sections requested above",
+            "per": "team",
+            "contents": [
+              "problem and requirements definition",
+              "communication-system design",
+              "description of the laboratory experiments",
+              "alternatives and justification",
+              "principles, working and links to decisions",
+              "analysis and integration",
+              "evaluation against the requirements",
+              "risks and trade-offs",
+              "design iteration record",
+              "communication of experimental results",
+              "communication product",
+              "engineering representations",
+              "audience-adapted explanation"
+            ],
+            "mandatory": true
+          },
+          {
+            "id": "D3",
+            "title": "Individual explanation (one per student)",
+            "per": "student",
+            "contents": [
+              "I1",
+              "I2",
+              "I3"
+            ],
+            "mandatory": true
+          }
+        ],
+        "instructions": [
+          "The team produces one shared deliverable. Each member is assigned an identified part; the instructor states how the parts are integrated. A contribution record is optional.",
+          "Team size: four students. Allocation of parts to members: each member owns one stage: transmitter, channel and measurement, receiver, or reporting."
+        ],
+        "shared_mark_warning": "A shared group mark does not establish an individual student's PI attainment. Each student therefore also provides individual evidence for every selected rubric criterion (see the individual explanation); one activity may support several criteria.",
+        "individual_evidence": {
+          "mechanism": {
+            "id": "individual_explanation",
+            "title": "Individual explanation (written, or oral at the instructor's choice)",
+            "description": "Each student answers the short walkthrough activities listed for the selected criteria, in their own words.",
+            "confirmed_by_instructor": true
+          },
+          "activities": [
+            {
+              "activity_id": "I1",
+              "title": "Walkthrough of a key decision",
+              "prompt": "Walk through one important decision in your team's work: what it was and why it was chosen. Include (i) the requirement behind it; (ii) the alternative you rejected and why; (iii) the principle or analysis that supported it.",
+              "mandatory": true,
+              "supports": [
+                "PI21.C2",
+                "PI21.C1",
+                "PI21.C3",
+                "PI21.C4"
+              ]
+            },
+            {
+              "activity_id": "I2",
+              "title": "Walkthrough of checking and improvement",
+              "prompt": "Describe how your team's work was checked and improved. Include (i) how one part of the design affects another; (ii) one requirement and how the design was evaluated against it; (iii) one risk or trade-off and its effect on the design; (iv) one change made and why.",
+              "mandatory": true,
+              "supports": [
+                "PI21.C5",
+                "PI21.C6",
+                "PI21.C7",
+                "PI21.C8"
+              ]
+            },
+            {
+              "activity_id": "I3",
+              "title": "Explanation of the assigned part",
+              "prompt": "Explain your assigned part of your team's work. Include (i) the technical content you were responsible for, and answer related technical questions; (ii) one representation you used and why it suits the information; (iii) at a level suited to the stated audience, explaining any unfamiliar terms.",
+              "mandatory": true,
+              "supports": [
+                "PI31.C1",
+                "PI32.C1",
+                "PI33.C1"
+              ]
+            }
+          ]
+        },
+        "resources": [
+          {
+            "kind": "Standard",
+            "label": "IEEE|1765-2022",
+            "detail": "Optional resource. Library teaching use: error vector magnitude as a bridge between modulation theory and transmitter/receiver measurements.",
+            "note": ""
+          },
+          {
+            "kind": "Standard",
+            "label": "ITU-R|SM.329-13",
+            "detail": "Optional resource. Library teaching use: unwanted emissions of transmitters; relevant if laboratory radios transmit.",
+            "note": ""
+          },
+          {
+            "kind": "Design context",
+            "label": "Global",
+            "detail": "Spectrum allocation and radio interfaces have international context.",
+            "note": ""
+          },
+          {
+            "kind": "Design context",
+            "label": "Safety",
+            "detail": "Unreliable emergency communication or harmful interference can affect safety.",
+            "note": ""
+          },
+          {
+            "kind": "Stakeholder",
+            "label": "Nearby spectrum users",
+            "detail": "Avoidance of harmful interference",
+            "note": ""
+          },
+          {
+            "kind": "Stakeholder",
+            "label": "Spectrum regulators",
+            "detail": "Responsible use of assigned bands",
+            "note": ""
+          }
+        ],
+        "placeholders": [
+          {
+            "id": "AUDIENCES_1",
+            "description": "the audiences for which the results are communicated; the CLO says \"a range of audiences\" without naming or counting them",
+            "value": "fellow students and the course instructor as a technical reviewer"
+          },
+          {
+            "id": "COMMUNICATION_PRODUCT",
+            "description": "report, presentation, poster or other",
+            "value": "written report with a short team presentation"
+          },
+          {
+            "id": "COMM_FORM_1",
+            "description": "the form or forms of communication; the CLO says \"appropriate techniques\" and fixes none",
+            "value": "a written report and a short team presentation"
+          },
+          {
+            "id": "PART_ALLOCATION",
+            "description": "how identified parts are allocated",
+            "value": "each member owns one stage: transmitter, channel and measurement, receiver, or reporting"
+          },
+          {
+            "id": "SDR_PLATFORM_1",
+            "description": "the software-defined radio hardware and software; the CLO names none",
+            "value": "the software-defined radio kit used in the laboratory sessions"
+          },
+          {
+            "id": "SPEC_1",
+            "description": "the specification (signal parameters, channel characteristics and requirements) that the work must meet",
+            "value": "carrier frequency in the permitted laboratory band, occupied bandwidth within the stated limit and an audible recovered message"
+          },
+          {
+            "id": "SYSTEM_1",
+            "description": "the single system or problem for this part, giving the communication system designed and tested in the laboratory",
+            "value": "a two-radio analog link that transmits and receives a short audio message using software-defined radios"
+          },
+          {
+            "id": "TEAM_SIZE",
+            "description": "team size",
+            "value": "four students"
+          }
+        ],
+        "retained": [],
+        "evidence": [
+          {
+            "evidence_key": "PI21.C1.1",
+            "criterion_id": "PI21.C1",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T1"
+            ],
+            "expected_evidence": "Problem definition with needs, requirements and stakeholders.",
+            "criterion_label": "1. Problem, Needs & Requirements"
+          },
+          {
+            "evidence_key": "PI21.C2.2",
+            "criterion_id": "PI21.C2",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T2"
+            ],
+            "expected_evidence": "Design description or drawings mapped to the requirements.",
+            "criterion_label": "2. System / Component / Process Design"
+          },
+          {
+            "evidence_key": "PI21.C3.3",
+            "criterion_id": "PI21.C3",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T4.a"
+            ],
+            "expected_evidence": "Alternatives, a comparison and a justified selection.",
+            "criterion_label": "3. Alternatives & Creativity"
+          },
+          {
+            "evidence_key": "PI21.C4.4",
+            "criterion_id": "PI21.C4",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T4.b"
+            ],
+            "expected_evidence": "Named principles with calculations or results linked to design decisions.",
+            "criterion_label": "4. Application of Engineering, Science & Mathematics"
+          },
+          {
+            "evidence_key": "PI21.C5.5",
+            "criterion_id": "PI21.C5",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T4.c"
+            ],
+            "expected_evidence": "Analysis results and an integration description (for example interfaces or interactions between parts).",
+            "criterion_label": "5. Analysis & System Integration"
+          },
+          {
+            "evidence_key": "PI21.C6.6",
+            "criterion_id": "PI21.C6",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T5"
+            ],
+            "expected_evidence": "Requirement-by-requirement evaluation with results and limitations.",
+            "criterion_label": "6. Evaluation Against Requirements"
+          },
+          {
+            "evidence_key": "PI21.C7.7",
+            "criterion_id": "PI21.C7",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T6.a"
+            ],
+            "expected_evidence": "Risk list and explained trade-offs linked to decisions.",
+            "criterion_label": "7. Risks & Trade-offs"
+          },
+          {
+            "evidence_key": "PI21.C8.8",
+            "criterion_id": "PI21.C8",
+            "pi": "PI21",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T6.b"
+            ],
+            "expected_evidence": "Documented iteration: the change, the trigger and the justification.",
+            "criterion_label": "8. Iteration & Improvement"
+          },
+          {
+            "evidence_key": "PI31.C1.a",
+            "criterion_id": "PI31.C1",
+            "pi": "PI31",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T7.b"
+            ],
+            "expected_evidence": "Communication product containing the essential information with appropriate technical content.",
+            "criterion_label": " PI31 – Communicate engineering information using appropriate technical content"
+          },
+          {
+            "evidence_key": "PI31.C1.b",
+            "criterion_id": "PI31.C1",
+            "pi": "PI31",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T7.b"
+            ],
+            "expected_evidence": "Explanations and evidence-linked conclusions.",
+            "criterion_label": " PI31 – Communicate engineering information using appropriate technical content"
+          },
+          {
+            "evidence_key": "PI32.C1.a",
+            "criterion_id": "PI32.C1",
+            "pi": "PI32",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T7.c"
+            ],
+            "expected_evidence": "Representations that are readable, labelled (axes, units, legends, captions where needed) and referenced.",
+            "criterion_label": "PI32 – Use appropriate communication methods and engineering representations to effectively convey information.."
+          },
+          {
+            "evidence_key": "PI32.C1.b",
+            "criterion_id": "PI32.C1",
+            "pi": "PI32",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T7.c"
+            ],
+            "expected_evidence": "Explanations that tie each representation to the information it conveys.",
+            "criterion_label": "PI32 – Use appropriate communication methods and engineering representations to effectively convey information.."
+          },
+          {
+            "evidence_key": "PI33.C1.a",
+            "criterion_id": "PI33.C1",
+            "pi": "PI33",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T7.d"
+            ],
+            "expected_evidence": "Stated audience and a communication product whose terminology and depth fit it.",
+            "criterion_label": "PI33 – Adapt communication to the knowledge and needs of different audiences"
+          },
+          {
+            "evidence_key": "PI33.C1.b",
+            "criterion_id": "PI33.C1",
+            "pi": "PI33",
+            "requirement_status": "required",
+            "status": "carried",
+            "carried_by": [
+              "T7.d"
+            ],
+            "expected_evidence": "Audience-suited explanations, examples or visuals.",
+            "criterion_label": "PI33 – Adapt communication to the knowledge and needs of different audiences"
+          }
+        ],
+        "rubric_versions": [
+          {
+            "id": "qac-so2-ver02-group-so2-pi21-rubric",
+            "template_id": "qac-so2-ver02-group",
+            "workbook_version_label": "ver02"
+          },
+          {
+            "id": "qac-so3-ver01-rubric",
+            "template_id": "qac-so3-ver01",
+            "workbook_version_label": "ver01"
+          }
+        ],
+        "open_qac_questions": [
+          {
+            "id": "QAC-08",
+            "text": "How QAC intends the Team checklist to apply to a wholly Individual work product, and whether SO1/SO3/SO4 need Group variants, is unresolved."
+          },
+          {
+            "id": "QAC-13",
+            "text": "How several assessments for one SO are delimited in the Main sheet is undefined; this request describes one assessment."
+          },
+          {
+            "id": "QAC-LEVEL",
+            "text": "Required evidence rests on the Meet-level descriptor and the QAC checklist; whether QAC also requires Above-level evidence (marked optional guidance here) is not stated."
+          }
+        ]
+      }
+    }
+  ],
+  "sos": [
+    "SO1",
+    "SO2",
+    "SO3"
+  ],
+  "workbooks": [
+    {
+      "so": "SO1",
+      "assessments": [
+        "A1",
+        "A2"
+      ],
+      "pis": [
+        "PI11",
+        "PI12",
+        "PI13"
+      ],
+      "clos": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ],
+      "texts": {
+        "course_name": "Communication Systems",
+        "course_code": "EE 351",
+        "semester": "T261",
+        "instructor": "Dr. Mourad Rizk",
+        "mapped_pis_row5": "PI11 – Identify the key requirements, interacting variables, and technical issues of a complex engineering problem.\nPI12 – Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.\nPI13 – Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+        "mapped_clos_row5": "CLO 2.1 – Formulate mathematical models for signal transmission through various channels.\nCLO 2.2 – Solve communication system problems from specified system parameters and requirements.\nCLO 2.3 – Evaluate various channel effects on communication system performance using analytical and simulation methods.",
+        "assessment_instruments": "A1 - EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link (Homework and Classwork Assignments; Individual)\n1 individual deliverable\n\nA2 - EE 351 Simulation Assignment: Channel Model and Solution for an FM Link (Simulation/Computational Assignments; Individual)\n1 individual deliverable",
+        "third_field": "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+        "pi_assessment_justification": "PI11:\nA1: criteria: PI11 Identify the key requirements, interacting variables, and technical issues of a complex engineering problem – tasks T1.\n\nPI12:\nA1, A2: criteria: PI12 Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships. – A1 tasks T2; A2 tasks T1.\n\nPI13:\nA1, A2: criteria: PI13 Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods. – A1 tasks T3, T4; A2 tasks T2.\n\nInstructor justification of the assessment selection:\nA1 (EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link): The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13.\nA2 (EE 351 Simulation Assignment: Channel Model and Solution for an FM Link): Students formulate a mathematical model of a distorting, noisy channel for a frequency-modulated signal and solve a bandwidth and recovery problem from stated parameters using simulation, covering PI12 and PI13."
+      },
+      "clo_ids_text": "CLO 2.1\nCLO 2.2\nCLO 2.3",
+      "issues": []
+    },
+    {
+      "so": "SO2",
+      "assessments": [
+        "A3"
+      ],
+      "pis": [
+        "PI21"
+      ],
+      "clos": [
+        "3.1"
+      ],
+      "texts": {
+        "course_name": "Communication Systems",
+        "course_code": "EE 351",
+        "semester": "T261",
+        "instructor": "Dr. Mourad Rizk",
+        "mapped_pis_row5": "PI21 – Apply engineering design to produce a solution that meets specified needs",
+        "mapped_clos_row5": "CLO 3.1 – Design communication systems through team-based laboratory experiments using software-defined radio.",
+        "assessment_instruments": "A3 - EE 351 Laboratory Project: SDR Link Design and Reporting (Design Project Assignment; Group)\n1 team deliverable; 1 individual deliverable; individual evidence by Individual explanation",
+        "third_field": "Safety (interference with other radio users); Global (spectrum allocation).",
+        "pi_assessment_justification": "PI21:\nA3: criteria: Problem, Needs & Requirements; System / Component / Process Design; Alternatives & Creativity; Application of Engineering, Science & Mathematics; Analysis & System Integration; Evaluation Against Requirements; Risks & Trade-offs; Iteration & Improvement – tasks T1, T2, T4, T5, T6.\n\nInstructor justification of the assessment selection:\nA3 (EE 351 Laboratory Project: SDR Link Design and Reporting): The team designs and tests a small software-defined-radio link in the laboratory and communicates the measured results to two different audiences, which evidences PI21 for design and PI31 to PI33 for communication."
+      },
+      "clo_ids_text": "CLO 3.1",
+      "issues": []
+    },
+    {
+      "so": "SO3",
+      "assessments": [
+        "A3"
+      ],
+      "pis": [
+        "PI31",
+        "PI32",
+        "PI33"
+      ],
+      "clos": [
+        "3.2"
+      ],
+      "texts": {
+        "course_name": "Communication Systems",
+        "course_code": "EE 351",
+        "semester": "T261",
+        "instructor": "Dr. Mourad Rizk",
+        "mapped_pis_row5": "PI31 – Communicate engineering information using appropriate technical content.\nPI32 – Use appropriate communication methods and engineering representations to effectively convey information.\nPI33 – Adapt communication to the knowledge and needs of different audiences.",
+        "mapped_clos_row5": "CLO 3.2 – Communicate the experimental results of communication systems as part of a team using appropriate techniques adapted to a range of audiences.",
+        "assessment_instruments": "A3 - EE 351 Laboratory Project: SDR Link Design and Reporting (Design Project Assignment; Group)\n1 team deliverable; 1 individual deliverable; individual evidence by Individual explanation",
+        "third_field": "Electrical engineering classmates / peers; Faculty / academic reviewers",
+        "pi_assessment_justification": "PI31:\nA3: criteria: PI31 – Communicate engineering information using appropriate technical content – tasks T7.\n\nPI32:\nA3: criteria: PI32 – Use appropriate communication methods and engineering representations to effectively convey information.. – tasks T7.\n\nPI33:\nA3: criteria: PI33 – Adapt communication to the knowledge and needs of different audiences – tasks T7.\n\nInstructor justification of the assessment selection:\nA3 (EE 351 Laboratory Project: SDR Link Design and Reporting): The team designs and tests a small software-defined-radio link in the laboratory and communicates the measured results to two different audiences, which evidences PI21 for design and PI31 to PI33 for communication."
+      },
+      "clo_ids_text": "CLO 3.2",
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "notices": [
+    {
+      "scope": "SO1",
+      "message": "Deliverable titles do not fit cell A10:B10; each assessment is listed with its method, Individual/Group classification, the number of team and individual deliverables and, for Group assessments, the individual-evidence arrangement. The deliverable titles are in the Word document."
+    },
+    {
+      "scope": "SO1",
+      "message": "CLO wording does not fit the narrow Mapped CLO cell (J5); only the CLO numbers are shown there. The approved wording is in the Word document."
+    },
+    {
+      "scope": "SO3",
+      "message": "CLO wording does not fit the narrow Mapped CLO cell (J5); only the CLO numbers are shown there. The approved wording is in the Word document."
+    }
+  ],
+  "gate": {
+    "level": "ready",
+    "label": "Structurally Ready",
+    "note": "Readiness is a structural check only. It is not academic review or QAC approval, and instructor confirmations are not independently verified.",
+    "reasons": [],
+    "can_preview": true,
+    "can_draft": false,
+    "can_final": true,
+    "blocking_issues": []
+  },
+  "id": "f91aba902baa"
+}

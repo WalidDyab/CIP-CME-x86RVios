@@ -42,9 +42,11 @@ def run_node(requests):
     return [canon(r) for r in json.loads(out.stdout)]
 
 
-def grid():
+def grid(code='EE 322', max_size=None):
+    COURSE = next(c for c in ENGINE.curriculum['curriculum']['courses'] if c['course_code'] == code)
+    CLOS = [c['clo_number'] for c in COURSE['clos']]
     reqs = []
-    for k in range(1, len(CLOS) + 1):
+    for k in range(1, (max_size or len(CLOS)) + 1):
         for subset in itertools.combinations(CLOS, k):
             mapped = sorted({s for c in COURSE['clos'] if c['clo_number'] in subset for s in c['mapped_sos']})
             sos = [s for s in mapped if s in ('SO1', 'SO2', 'SO3', 'SO4')]
@@ -54,9 +56,9 @@ def grid():
             for method in picks:
                 for cls in ('Individual', 'Group'):
                     for mode in ('recommended', 'integrated', 'separate'):
-                        reqs.append(dict(course_code='EE 322', clo_numbers=[str(c) for c in subset], method=method, classification=cls, sos=sos, pis=pis, integration=mode))
+                        reqs.append(dict(course_code=code, clo_numbers=[str(c) for c in subset], method=method, classification=cls, sos=sos, pis=pis, integration=mode))
                         if len(pis) > 2:
-                            reqs.append(dict(course_code='EE 322', clo_numbers=[str(c) for c in subset], method=method, classification=cls, sos=sos[:1],
+                            reqs.append(dict(course_code=code, clo_numbers=[str(c) for c in subset], method=method, classification=cls, sos=sos[:1],
                                              pis=[p for p in pis if ABET['performance_indicators'][p]['so'] == sos[0]][:2], integration=mode))
     return reqs
 
@@ -99,6 +101,20 @@ class EngineEquivalenceTests(unittest.TestCase):
         results = self.compare(reqs)
         self.assertGreater(sum(1 for r in results if r['status'] == 'ok'), 100)
         self.assertGreater(sum(1 for r in results if r['status'] == 'rejected'), 100)
+
+    def test_ee351_special_and_grid_requests(self):
+        base = dict(course_code='EE 351', clo_numbers=['2.2', '2.3'], method='Homework and Classwork Assignments', classification='Individual', sos=['SO1'], pis=['PI11', 'PI12', 'PI13'])
+        special351 = [base, dict(base, method='Quizzes'), dict(base, method='Major and Final Exams'), dict(base, method='Oral Technical Presentation'),
+                      dict(base, clo_numbers=['3.1', '3.2'], method='Design Project Assignment', classification='Group', sos=['SO2', 'SO3'], pis=['PI21', 'PI31', 'PI32', 'PI33']),
+                      dict(base, clo_numbers=['2.4'], sos=['SO6'], pis=['PI62']), dict(base, clo_numbers=['3.1'], method='Laboratory Practical Assessment', sos=['SO2'], pis=['PI21']),
+                      dict(base, clo_numbers=['3.1'], sos=['SO5'], pis=['PI51']), dict(base, clo_numbers=['1.1'], classification='Group'), dict(base, course_code='EE 352')]
+        results = self.compare(special351)
+        self.assertEqual({r['status'] for r in results}, {'ok', 'rejected'})
+        reqs = grid('EE 351', max_size=3)
+        self.assertGreater(len(reqs), 400)
+        results = self.compare(reqs)
+        self.assertGreater(sum(1 for r in results if r['status'] == 'ok'), 100)
+        self.assertGreater(sum(1 for r in results if r['status'] == 'rejected'), 50)
 
     def test_fingerprints_match_python(self):
         texts = ['Model digital components using HDL.', ' Design  control' + chr(10) + 'units ', 'caf' + chr(0xe9) + ' vs cafe' + chr(0x301), 'Recognize ' + chr(0x201c) + 'various' + chr(0x201d) + ' memory technologies']

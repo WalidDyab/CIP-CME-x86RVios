@@ -1,0 +1,147 @@
+﻿[
+    {
+        "file":  "PI-SO1 Assessment-EE351-T261 ver01.xlsx",
+        "app":  "Excel",
+        "opened":  true,
+        "sheets":  [
+                       "Main",
+                       "Rubric",
+                       "SO4 Rubric (hidden)",
+                       "SO1 Assessment Results",
+                       "SO4 Assessment Results (hidden)",
+                       "Student work Description (hidden)",
+                       "SO4 (hidden)",
+                       "SO5 (hidden)",
+                       "SO6 (hidden)",
+                       "SO7 (hidden)",
+                       "SO8 (hidden)",
+                       "Lookup Tables (hidden)"
+                   ],
+        "main":  {
+                     "C1":  "Communication Systems",
+                     "C2":  "EE 351",
+                     "H1":  "T261",
+                     "H2":  "Dr. Mourad Rizk",
+                     "A5":  "SO1",
+                     "B5":  "Ability to identify, formulate, and solve complex engineering problems by applying principles of engineering, science, and mathematics.",
+                     "F5":  "PI11 – Identify the key requirements, interacting variables, and technical issues of a complex engineering problem.\nPI12 – Formulate an engineering or mathematical model of a complex engineering problem using appropriate assumptions, parameters, and governing relationships.\nPI13 – Solve the formulated complex engineering problem by applying appropriate principles of engineering, science, and mathematics using suitable analytical, computational, or experimental methods.",
+                     "J5":  "CLO 2.1\nCLO 2.2\nCLO 2.3",
+                     "A10":  "A1 - EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link (Homework and Classwork Assignments; Individual)\n1 individual deliverable\n\nA2 - EE 351 Simulation Assignment: Channel Model and Solution for an FM Link (Simulation/Computational Assignments; Individual)\n1 individual deliverable",
+                     "C10":  "Many component parts or sub-problems (message source, modulator, channel and receiver).",
+                     "F10":  "PI11:\nA1: students show: Labelled list or table of requirements, variables and technical issues tied to the stated problem; Explanation naming the important interactions and their effect on the solution – tasks T1.\n\nPI12:\nA1, A2: students show: Model description with assumptions, parameters and governing relationships stated explicitly; Justification of key modelling choices and a statement of model scope – A1 tasks T2; A2 tasks T1.\n\nPI13:\nA1, A2: students show: Worked solution or recorded procedure with the principles and method named; Interpretation of the result and the stated basis for judging it correct and complete – A1 tasks T3, T4; A2 tasks T2.\n\nInstructor justification of the assessment selection:\nA1 (EE 351 Homework: Noise and Bandwidth in an Amplitude-Modulated Link): The assignment asks each student to solve a specified amplitude-modulated link problem and to evaluate the effect of channel noise and limited bandwidth on the received signal analytically and by simulation, which covers PI11 to PI13.\nA2 (EE 351 Simulation Assignment: Channel Model and Solution for an FM Link): Students formulate a mathematical model of a distorting, noisy channel for a frequency-modulated signal and solve a bandwidth and recovery problem from stated parameters using simulation, covering PI12 and PI13."
+                 },
+        "row6":  [
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     ""
+                 ],
+        "row6_hidden":  true,
+        "calc_errors":  [
+
+                        ]
+    },
+    {
+        "file":  "PI-SO2 Assessment-EE351-T261 ver02 - Group.xlsx",
+        "app":  "Excel",
+        "opened":  true,
+        "sheets":  [
+                       "Main",
+                       "SO2-PI21 Rubric",
+                       "SO2-PI22,PI23\u0026PI24 Rubric",
+                       "SO4 Rubric (hidden)",
+                       "SO2 Assessment Results",
+                       "SO4 Assessment Results (hidden)",
+                       "Student work Description (hidden)",
+                       "SO4 (hidden)",
+                       "SO5 (hidden)",
+                       "SO6 (hidden)",
+                       "SO7 (hidden)",
+                       "SO8 (hidden)",
+                       "Lookup Tables (hidden)"
+                   ],
+        "main":  {
+                     "C1":  "Communication Systems",
+                     "C2":  "EE 351",
+                     "H1":  "T261",
+                     "H2":  "Dr. Mourad Rizk",
+                     "A5":  "SO2",
+                     "B5":  "An ability to apply engineering design to produce solutions that meet specified needs with consideration of public health, safety, and welfare, as well as global, cultural, social, environmental, and economic factors.",
+                     "F5":  "PI21 – Apply engineering design to produce a solution that meets specified needs",
+                     "J5":  "CLO 3.1 – Design communication systems through team-based laboratory experiments using software-defined radio.",
+                     "A10":  "A3 - EE 351 Laboratory Project: SDR Link Design and Reporting (Design Project Assignment; Group)\nTeam-based: Project report with the sections requested above\nIndividual: Individual explanation (one per student)",
+                     "C10":  "Safety (interference with other radio users); Global (spectrum allocation).",
+                     "F10":  "PI21:\nA3: students show: Problem definition with needs, requirements and stakeholders; Design description or drawings mapped to the requirements; Alternatives, a comparison and a justified selection; Named principles with calculations or results linked to design decisions; Analysis results and an integration description (for example interfaces or interactions between parts); Requirement-by-requirement evaluation with results and limitations; Risk list and explained trade-offs linked to decisions; Documented iteration: the change, the trigger and the justification – tasks T1, T2, T4, T5, T6.\n\nInstructor justification of the assessment selection:\nA3 (EE 351 Laboratory Project: SDR Link Design and Reporting): The team designs and tests a small software-defined-radio link in the laboratory and communicates the measured results to two different audiences, which evidences PI21 for design and PI31 to PI33 for communication."
+                 },
+        "row6":  [
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     ""
+                 ],
+        "row6_hidden":  true,
+        "calc_errors":  [
+
+                        ]
+    },
+    {
+        "file":  "PI-SO3 Assessment-EE351-T261 ver01.xlsx",
+        "app":  "Excel",
+        "opened":  true,
+        "sheets":  [
+                       "Main",
+                       "Rubric",
+                       "SO4 Rubric (hidden)",
+                       "SO3 Assessment Results",
+                       "SO4 Assessment Results (hidden)",
+                       "Student work Description (hidden)",
+                       "SO4 (hidden)",
+                       "SO5 (hidden)",
+                       "SO6 (hidden)",
+                       "SO7 (hidden)",
+                       "SO8 (hidden)",
+                       "Lookup Tables (hidden)"
+                   ],
+        "main":  {
+                     "C1":  "Communication Systems",
+                     "C2":  "EE 351",
+                     "H1":  "T261",
+                     "H2":  "Dr. Mourad Rizk",
+                     "A5":  "SO3",
+                     "B5":  "An ability to communicate effectively with a range of audiences.",
+                     "F5":  "PI31 – Communicate engineering information using appropriate technical content.\nPI32 – Use appropriate communication methods and engineering representations to effectively convey information.\nPI33 – Adapt communication to the knowledge and needs of different audiences.",
+                     "J5":  "CLO 3.2",
+                     "A10":  "A3 - EE 351 Laboratory Project: SDR Link Design and Reporting (Design Project Assignment; Group)\nTeam-based: Project report with the sections requested above\nIndividual: Individual explanation (one per student)",
+                     "C10":  "Electrical engineering classmates / peers; Faculty / academic reviewers",
+                     "F10":  "PI31:\nA3: students show: Communication product containing the essential information with appropriate technical content; Explanations and evidence-linked conclusions – tasks T7.\n\nPI32:\nA3: students show: Representations that are readable, labelled (axes, units, legends, captions where needed) and referenced; Explanations that tie each representation to the information it conveys – tasks T7.\n\nPI33:\nA3: students show: Stated audience and a communication product whose terminology and depth fit it; Audience-suited explanations, examples or visuals – tasks T7.\n\nInstructor justification of the assessment selection:\nA3 (EE 351 Laboratory Project: SDR Link Design and Reporting): The team designs and tests a small software-defined-radio link in the laboratory and communicates the measured results to two different audiences, which evidences PI21 for design and PI31 to PI33 for communication."
+                 },
+        "row6":  [
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     "",
+                     ""
+                 ],
+        "row6_hidden":  true,
+        "calc_errors":  [
+
+                        ]
+    }
+]

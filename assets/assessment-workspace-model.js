@@ -10,6 +10,7 @@
   const SCHEMA = 'cip-assessment-workspace-draft/1';
   const MAX_ASSESSMENTS = 5;
   const PILOT_COURSE = 'EE 322';
+  const SUPPORTED_COURSES = ['EE 322', 'EE 351'];
   const MODES = ['recommended', 'integrated', 'separate'];
   const MECHANISMS = ['individual_explanation', 'individually_evaluated_section', 'individual_demonstration', 'custom'];
   const E = () => root.AssessmentEngine || require('./assessment-engine.js');
@@ -24,8 +25,8 @@
   function emptySelection() {
     return { clos: [], method: '', classification: '', sos: [], pis: [], integration: 'recommended' };
   }
-  function createWorkspace(courseCode) {
-    return { schema: SCHEMA, course_code: courseCode || PILOT_COURSE, next_id: 1, active_id: null, assessments: [] };
+  function createWorkspace(courseCode, courseTitle) {
+    return { schema: SCHEMA, course_code: courseCode || PILOT_COURSE, course_title: courseTitle || '', next_id: 1, active_id: null, assessments: [] };
   }
   function newAssessment(state) {
     const id = 'A' + state.next_id;
@@ -532,7 +533,7 @@
   function serialize(state, exportSettings) {
     const assessments = state.assessments.map(a => ({ id: a.id, label: a.label, selection: a.selection, selection_at_generation: a.selection_at_generation, individual: a.individual,
       evidence_claims: a.evidence_claims, revalidation: a.revalidation, source_refs: a.source_refs, doc: a.doc || a.pending_import_doc || null }));
-    const doc = { format: { schema: FORMAT, version: FORMAT_VERSION }, course: { code: state.course_code, title: 'Microprocessors Design' }, saved_at: new Date().toISOString(),
+    const doc = { format: { schema: FORMAT, version: FORMAT_VERSION }, course: { code: state.course_code, title: state.course_title || '' }, saved_at: new Date().toISOString(),
       integrity: { content_sha256: hashOf(assessments) }, next_id: state.next_id, active_id: state.active_id, assessments };
     if (exportSettings) {
       const soInputs = {};
@@ -673,7 +674,8 @@
    */
   function prepareImport(text, ctx) {
     const data = ctx.data, engine = ctx.engine;
-    const course = courseOf(data, PILOT_COURSE);
+    const courseCode = ctx.course_code || PILOT_COURSE;
+    const course = courseOf(data, courseCode);
     if (typeof text !== 'string') return rejectedImport(['The file could not be read as text.']);
     if (text.length > MAX_DRAFT_CHARS) return rejectedImport(['The file is too large to be an assessment draft (limit about 3 MB).']);
     let obj;
@@ -682,7 +684,7 @@
     if (!Number.isInteger(obj.format.version)) return rejectedImport(['The draft has no valid version number.']);
     if (obj.format.version > FORMAT_VERSION) return rejectedImport(['This draft was saved by a newer version of the portal (draft version ' + obj.format.version + '). It cannot be opened here.']);
     if (obj.format.version < FORMAT_VERSION) return rejectedImport(['This draft version (' + obj.format.version + ') is no longer supported.']);
-    if (!isObj(obj.course) || E().normalizeCourseCode(String(obj.course.code)) !== E().normalizeCourseCode(PILOT_COURSE)) return rejectedImport(['This draft belongs to a different course (' + String(isObj(obj.course) ? obj.course.code : 'unknown').slice(0, 40) + '). Prepare Assessment currently supports EE 322 only.']);
+    if (!isObj(obj.course) || E().normalizeCourseCode(String(obj.course.code)) !== E().normalizeCourseCode(courseCode)) return rejectedImport(['This draft belongs to a different course (' + String(isObj(obj.course) ? obj.course.code : 'unknown').slice(0, 40) + '). This workspace is for ' + courseCode + '.']);
     if (!Array.isArray(obj.assessments)) return rejectedImport(['The draft contains no list of assessments.']);
     if (obj.assessments.length > MAX_ASSESSMENTS) return rejectedImport(['The draft contains ' + obj.assessments.length + ' assessments; a session holds at most ' + MAX_ASSESSMENTS + '.']);
     if (!isObj(obj.integrity) || !HEX_RE.test(String(obj.integrity.content_sha256)) || hashOf(obj.assessments) !== obj.integrity.content_sha256) {
@@ -697,7 +699,7 @@
     if (!Number.isInteger(obj.next_id) || obj.next_id < 1 || obj.next_id > 1000000) V.fail('next_id', 'must be a whole number');
     if (V.errors.length) return rejectedImport(['The draft is invalid: ' + V.errors.slice(0, 5).join(' ')]);
 
-    const state = createWorkspace(PILOT_COURSE);
+    const state = createWorkspace(courseCode, course.course_title);
     state.next_id = Math.max(obj.next_id, 1 + Math.max(0, ...ids.map(id => Number(id.slice(1)))));
     const summary = [];
     for (const c of cleaned) {
@@ -745,7 +747,7 @@
     return { status: outdated ? 'outdated' : 'compatible', state, summary, export_settings: exp.settings };
   }
 
-  const api = { SCHEMA, FORMAT, FORMAT_VERSION, MAX_DRAFT_CHARS, MAX_ASSESSMENTS, PILOT_COURSE, MODES, MECHANISMS, LEVEL_TEXT, LEVEL_NOTE, createWorkspace, addAssessment, duplicateAssessment,
+  const api = { SCHEMA, FORMAT, FORMAT_VERSION, MAX_DRAFT_CHARS, MAX_ASSESSMENTS, PILOT_COURSE, SUPPORTED_COURSES, MODES, MECHANISMS, LEVEL_TEXT, LEVEL_NOTE, createWorkspace, addAssessment, duplicateAssessment,
     removeAssessment, moveAssessment, getAssessment, courseOf, selectedClos, methodOptions, methodIntersection, soOptions, piOptions, ruleSupport, validateSelection, selectionComplete,
     emptySelection, generate, isGenerationStale, buildDoc, mergeDocs, isEdited, acceptPending, keepMine, resetField, confirmRevalidation, placeholdersOf, substitute, evidenceStatus,
     assessmentReadiness, individualEvidenceProblem, sessionSummary, checkDrift, driftItems, driftFromRefs, sourceRefs, serialize, prepareImport, requestFor, questionIndex,

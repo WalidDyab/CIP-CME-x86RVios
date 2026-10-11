@@ -176,8 +176,9 @@ class TechnicalComponentBankTests(unittest.TestCase):
 
     def test_one_core_component_per_approved_ee322_clo(self):
         course = next(c for c in CUR['curriculum']['courses'] if c['course_code'] == 'EE 322')
-        self.assertEqual(sorted(c['clo_number'] for c in BANK['components']), sorted(c['clo_number'] for c in course['clos']))
-        for comp in BANK['components']:
+        comps = [c for c in BANK['components'] if c['course_code'] == 'EE 322']
+        self.assertEqual(sorted(c['clo_number'] for c in comps), sorted(c['clo_number'] for c in course['clos']))
+        for comp in comps:
             clo = next(c for c in course['clos'] if c['clo_number'] == comp['clo_number'])
             prof = ENGINE.profiles.get_profile('EE 322', comp['clo_number'])
             self.assertEqual(comp['profile_id'], prof['profile_id'])
@@ -189,7 +190,7 @@ class TechnicalComponentBankTests(unittest.TestCase):
     def test_core_steps_keep_the_clo_stated_conditions(self):
         keyword = {'HDL': 'HDL', 'RTL level': 'RTL level', 'finite state machines': 'finite state machine',
                    'system control applications': 'control application', 'FPGA hardware': 'FPGA hardware'}
-        for comp in BANK['components']:
+        for comp in [c for c in BANK['components'] if c['course_code'] == 'EE 322']:
             text = ' '.join(s['text'] for s in comp['core_steps']) + ' ' + ' '.join(sl['label'] + ' ' + sl['description'] for sl in comp['scenario_slots'])
             for ctx in comp['derived_from']['stated_contexts']:
                 self.assertIn(keyword[ctx].lower(), text.lower(), (comp['clo_number'], ctx))
@@ -741,21 +742,21 @@ class ExtensibilityTests(unittest.TestCase):
         course.update(course_code='XX 101', course_id=999, course_title='Synthetic Course')
         cur['curriculum']['courses'].append(course)
         lib = copy.deepcopy(load(csp.LIBRARY_FILE))
-        for p in list(lib['profiles']):
+        for p in [x for x in lib['profiles'] if x['course']['course_code'] == 'EE 322']:
             q = copy.deepcopy(p)
             q['course']['course_code'] = 'XX 101'
             q['course']['course_id'] = 999
             q['profile_id'] = q['profile_id'].replace('EE322', 'XX101')
             lib['profiles'].append(q)
         bank = copy.deepcopy(BANK)
-        for c in list(bank['components']):
+        for c in [x for x in bank['components'] if x['course_code'] == 'EE 322']:
             d = copy.deepcopy(c)
             d['course_code'] = 'XX 101'
             d['component_id'] = d['component_id'].replace('EE322', 'XX101')
             d['profile_id'] = d['profile_id'].replace('EE322', 'XX101')
             bank['components'].append(d)
         for key in ('integrated_pairs', 'artifact_phrases'):
-            for x in list(bank['integration'][key]):
+            for x in [y for y in bank['integration'][key] if y['course_code'] == 'EE 322']:
                 y = copy.deepcopy(x)
                 y['course_code'] = 'XX 101'
                 bank['integration'][key].append(y)

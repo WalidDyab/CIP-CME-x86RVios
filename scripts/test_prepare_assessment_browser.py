@@ -545,10 +545,126 @@ def main():
         pkgr.wait_for_selector('html[data-prepare-assessment-ready]')
         assert pkgr.locator('input[data-action="pkg-term"]').input_value() == 'T262'
         shutil.rmtree(pk, ignore_errors=True)
+        pk_ee351 = Path(tempfile.mkdtemp())
         for pg in (pkgp, pkgr, again):
             pg.context.close()
 
-        # ---- 12. layout at common desktop widths (no horizontal overflow) ---------------------------------
+        # ---- 12. EE 351 Communication Systems -------------------------------------------------------------
+        e351 = new_page(1440, 1000)
+        e351.goto(origin + '/undergraduate-ee/course-dashboard.html?course=EE%20351')
+        e351.locator('#prepareAssessmentLink').wait_for()
+        assert e351.locator('#prepareAssessmentLink').get_attribute('href') == 'prepare-assessment.html?course=EE%20351'
+        shot(e351, '.course-actions', 'ee351-dashboard-entry-point.png')
+        e351.click('#prepareAssessmentLink')
+        e351.wait_for_selector('html[data-prepare-assessment-ready]')
+        assert 'EE 351 Communication Systems' in e351.locator('#paCourseName').inner_text()
+        assert e351.locator('#paBackLink').get_attribute('href') == 'course-dashboard.html?course=EE%20351'
+        assert 'Microprocessors' not in e351.locator('body').inner_text()
+        # approved CLO wording and per-CLO methods come from the curriculum
+        clo_text = e351.locator('#paRoot').inner_text()
+        assert 'Explain modulation and demodulation techniques using time- and frequency-domain representations.' in clo_text
+        assert e351.locator('input[data-action="toggle-clo"]').count() == 7
+        # method filtering by the approved intersection
+        e351.check('input[data-action="toggle-clo"][value="1.1"]')
+        enabled = [e351.locator('input[name^="method-"]').nth(i).get_attribute('value') for i in range(e351.locator('input[name^="method-"]').count()) if e351.locator('input[name^="method-"]').nth(i).is_enabled()]
+        assert sorted(enabled) == ['Homework and Classwork Assignments', 'Major and Final Exams', 'Quizzes', 'Simulation/Computational Assignments'], enabled
+        e351.check('input[data-action="toggle-clo"][value="3.2"]')
+        assert all(e351.locator('input[name^="method-"]').nth(i).is_disabled() for i in range(e351.locator('input[name^="method-"]').count())), 'CLO 1.1 and 3.2 share no approved method'
+        e351.uncheck('input[data-action="toggle-clo"][value="1.1"]')
+        e351.uncheck('input[data-action="toggle-clo"][value="3.2"]')
+        # SOs without a QAC rubric stay disabled with a reason
+        e351.check('input[data-action="toggle-clo"][value="3.1"]')
+        e351.check('input[data-action="toggle-clo"][value="3.2"]')
+        e351.check('input[name^="method-"][value="Design Project Assignment"]')
+        e351.check('input[name^="class-"][value="Group"]')
+        for so in ('SO5', 'SO6'):
+            assert e351.locator('input[data-action="toggle-so"][value="%s"]' % so).is_disabled()
+            assert 'No official QAC rubric' in e351.locator('label.pa-option', has=e351.locator('input[data-action="toggle-so"][value="%s"]' % so)).inner_text()
+        for so in ('SO2', 'SO3'):
+            e351.check('input[data-action="toggle-so"][value="%s"]' % so)
+        for pi in ('PI21', 'PI31', 'PI32', 'PI33'):
+            e351.check('input[data-action="toggle-pi"][value="%s"]' % pi)
+        shot(e351, '.pa-active', 'ee351-setup-sdr-design.png')
+        e351.click('button[data-action="generate"]')
+        e351.wait_for_selector('.pa-part')
+        editor = e351.locator('[data-id^="editor-"]')
+        titles = [e351.locator('input[data-ref^="tt:"]').nth(i).input_value() for i in range(e351.locator('input[data-ref^="tt:"]').count())]
+        assert 'Laboratory experiments using software-defined radio' in titles and 'Communicate the work' in titles, titles
+        assert 'Individual explanation' in e351.locator('.pa-active').inner_text()
+        questions = e351.locator('.pa-question textarea').all_text_contents()
+        assert not any(re.search(r'PI\d\d|rubric|QAC|criterion', q, re.I) for q in questions)
+        assert not any(re.search(r'microprocessor|datapath|FPGA|HDL', q, re.I) for q in questions), 'no EE 322 content in EE 351 questions'
+        shot(e351, '[data-id^="editor-"]', 'ee351-editor-sdr-design.png', 1500)
+        rubric = e351.locator('[data-id^="rubric-"]')
+        rubric.locator(':scope > summary').click()
+        assert rubric.locator('.pa-criterion').count() == 11  # PI21: 8 criteria, PI31-PI33: one each
+        assert 'Official QAC rubric' in rubric.inner_text() or 'not a QAC approval' in rubric.inner_text()
+        shot(e351, '[data-id^="rubric-"]', 'ee351-rubric-evidence.png', 1400)
+        # an unsupported combination is explained, not generated
+        e351.click('button[data-action="add"]')
+        e351.check('input[data-action="toggle-clo"][value="2.2"]')
+        e351.check('input[name^="method-"][value="Oral Technical Presentation"]')
+        e351.check('input[name^="class-"][value="Individual"]')
+        e351.check('input[data-action="toggle-so"][value="SO1"]')
+        pi13 = e351.locator('input[data-action="toggle-pi"][value="PI13"]')
+        assert pi13.is_disabled(), 'an oral presentation has no design rule: the PI is not offered'
+        assert re.search(r'rule|not supported|no ', e351.locator('label.pa-option', has=pi13).inner_text(), re.I)
+        assert e351.locator('button[data-action="generate"]').is_disabled()
+        # Save draft carries the course; EE 322 refuses it, EE 351 reopens it
+        with e351.expect_download() as dl:
+            e351.click('button[data-action="save"]')
+        assert dl.value.suggested_filename == 'EE351-assessment-draft.json'
+        draft351 = Path(tempfile.mkdtemp()) / 'ee351.json'
+        dl.value.save_as(str(draft351))
+        assert json.loads(draft351.read_text(encoding='utf-8'))['course'] == {'code': 'EE 351', 'title': 'Communication Systems'}
+        other322 = new_page(1440, 1000)
+        open_workspace(other322)
+        assert 'EE 322 Microprocessors Design' in other322.locator('#paCourseName').inner_text()
+        before322 = other322.locator('#paRoot').inner_html()
+        other322.once('dialog', lambda d: d.accept())
+        other322.set_input_files('#paFile', str(draft351))
+        other322.locator('#paNotice', has_text='different course (EE 351)').wait_for()
+        assert 'unchanged' in other322.locator('#paNotice').inner_text()
+        assert other322.locator('#paRoot').inner_html() == before322
+        again351 = new_page(1440, 1000)
+        again351.goto(origin + PAGE + '?course=EE%20351')
+        again351.wait_for_selector('html[data-prepare-assessment-ready]')
+        again351.once('dialog', lambda d: d.accept())
+        again351.set_input_files('#paFile', str(draft351))
+        again351.locator('#paNotice', has_text='Draft opened').wait_for()
+        assert again351.locator('.pa-tab').count() == 2
+        # storage is per course: the EE 322 page never sees EE 351 work
+        again322 = new_page(1440, 1000)
+        open_workspace(again322)
+        assert again322.locator('.pa-tab').count() == 1 and again322.locator('.pa-part').count() == 0
+        # the package section names EE 351 in every file
+        e351_ready = new_page(1440, 1000)
+        subprocess.run([node, str(ROOT / 'scripts' / 'export_package_runner.js'), str(pk_ee351), 'ee351'], check=True, capture_output=True)
+        e351_ready.goto(origin + PAGE + '?course=EE%20351')
+        e351_ready.wait_for_selector('html[data-prepare-assessment-ready]')
+        e351_ready.once('dialog', lambda d: d.accept())
+        e351_ready.set_input_files('#paFile', str(pk_ee351 / 'workspace-draft.json'))
+        e351_ready.locator('#paPackageSummary .pa-level', has_text='Structurally Ready').wait_for()
+        names = [e351_ready.locator('.pa-files > li strong').nth(i).inner_text() for i in range(e351_ready.locator('.pa-files > li strong').count())]
+        assert 'Assessment Descriptions-EE351-T261.docx' in names and 'PI-SO1 Assessment-EE351-T261 ver01.xlsx' in names and 'PI-SO3 Assessment-EE351-T261 ver01.xlsx' in names, names
+        assert e351_ready.locator('input[data-action="pkg-instructor"]').input_value() == 'Dr. Mourad Rizk'
+        shot(e351_ready, '#paPackage', 'ee351-download-package.png', 1500)
+        with e351_ready.expect_download() as dl:
+            e351_ready.click('button[data-action="pkg-xlsx"][data-so="SO1"]')
+        x351 = pk_ee351 / dl.value.suggested_filename
+        dl.value.save_as(str(x351))
+        m351 = openpyxl.load_workbook(x351)['Main']
+        assert m351['C2'].value == 'EE 351' and m351['C1'].value == 'Communication Systems' and m351['A5'].value == 'SO1'
+        assert all(m351[c + '6'].value is None for c in 'ABCDEFGHIJ')
+        with e351_ready.expect_download() as dl:
+            e351_ready.click('button[data-action="pkg-word"]')
+        with zipfile.ZipFile(dl.value.path()) as z:
+            doc_xml = z.read('word/document.xml').decode('utf-8')
+        assert 'Communication Systems' in doc_xml and 'Microprocessors' not in doc_xml
+        for pg in (e351, other322, again351, again322, e351_ready):
+            pg.context.close()
+
+        # ---- 13. layout at common desktop widths (no horizontal overflow) ---------------------------------
         for width, height in ((1920, 1080), (1440, 900), (1366, 768), (1280, 800), (1024, 768)):
             v = new_page(width, height)
             open_workspace(v)
