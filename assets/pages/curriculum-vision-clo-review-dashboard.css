@@ -1,0 +1,87 @@
+/* CLO Review Dashboard. Academic SO/PI colours come unchanged from portal.css (.heatmap-table .so-soN / .pi-piNN);
+   review states use neutral slate tones and a separate outline channel for change markers. */
+.clo-dash { --st-line: rgba(255,255,255,.22); --st-bg: rgba(255,255,255,.07); --add: #1faa59; --del: #e5534b; --mod: #d9a400; }
+.clo-dash .card { margin-top: 16px; }
+.clo-dash h4 { margin: 18px 0 6px; font-size: 14px; }
+.clo-dash .small { font-size: 12.5px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dash-toolbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 8px 0 12px; }
+.dash-toolbar .select { min-width: 220px; max-width: 100%; }
+.file-btn { cursor: pointer; }
+
+/* neutral state chips */
+.state-chip { display: inline-block; padding: 2px 9px; border: 1px solid var(--st-line); border-radius: 999px; background: var(--st-bg); font-size: 11.5px; color: var(--text); white-space: normal; }
+.state-legend { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.state-base { border-style: solid; } .state-qac { border-style: dashed; } .state-cc { border-width: 2px; }
+.st-pending { border-style: dashed; color: var(--muted); }
+.st-done { border-width: 2px; }
+.action-chip { font-weight: 700; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0; }
+.tile { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--st-bg); }
+.tile-v { font-size: 20px; font-weight: 800; } .tile-l { font-size: 11.5px; color: var(--muted); }
+
+/* CLO cards */
+.clo-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; background: rgba(255,255,255,.035); }
+.clo-card header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.clo-card h4 { margin: 0 6px 0 0; font-size: 15px; }
+.clo-card.act-omit { border-left: 4px solid var(--del); }
+.clo-card.act-new { border-left: 4px solid var(--add); }
+.clo-card.act-modify { border-left: 4px solid var(--mod); }
+table.cmp { width: 100%; table-layout: fixed; font-size: 12.5px; }
+table.cmp th, table.cmp td { vertical-align: top; padding: 6px 8px; overflow-wrap: anywhere; }
+table.cmp thead th:first-child, table.cmp tbody th { width: 11%; }
+table.cmp tr.diff td { background: rgba(217,164,0,.12); }
+table.cmp tr.diff th { box-shadow: inset 3px 0 0 var(--mod); }
+.cmp ins { background: rgba(31,170,89,.28); text-decoration: none; border-radius: 3px; padding: 0 2px; }
+.cmp del { background: rgba(229,83,75,.25); border-radius: 3px; padding: 0 2px; }
+.chip { display: inline-block; margin: 1px 3px 1px 0; padding: 1px 7px; border: 1px solid var(--line); border-radius: 8px; font-size: 11.5px; }
+.chip-add { background: rgba(31,170,89,.28); border-color: var(--add); }
+.chip-del { background: rgba(229,83,75,.22); border-color: var(--del); text-decoration: line-through; }
+.removal { display: inline-block; padding: 2px 8px; border: 1px dashed var(--del); border-radius: 8px; color: #ffb4ae; font-weight: 700; }
+.just { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--st-line); background: var(--st-bg); border-radius: 6px; font-size: 12.5px; }
+.dec-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+.dec-btn, .dec-clear { font: inherit; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--st-line); background: var(--st-bg); color: var(--text); cursor: pointer; }
+.dec-btn:hover { background: var(--panel2); }
+.dec-btn.on { background: #e8edf3; color: #0d1624; font-weight: 700; border-color: #fff; }
+.dec-clear { background: transparent; color: var(--muted); border-style: dashed; }
+.rev-in { width: 100%; }
+.clo-card textarea.input { width: 100%; }
+
+/* alignment / heat-map tables (colours themselves are portal.css) */
+.clo-dash .heatmap-table .course-column { width: 132px; min-width: 132px; max-width: 132px; white-space: normal; }
+.clo-dash .heatmap-wrap { max-height: 640px; }
+.heatmap-table td { position: relative; }
+.heatmap-table .cell-gained { box-shadow: inset 0 0 0 3px var(--add); }
+.heatmap-table .cell-lost { box-shadow: inset 0 0 0 3px var(--del); background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(229,83,75,.28) 5px 7px); }
+.heatmap-table .cell-modified { box-shadow: inset 0 0 0 3px var(--mod); }
+.heatmap-table .cell-gained::after, .heatmap-table .cell-lost::after, .heatmap-table .cell-modified::after { position: absolute; top: 0; right: 2px; font-size: 10px; font-weight: 900; line-height: 1; }
+.heatmap-table .cell-gained::after { content: '+'; color: #0a5f33; }
+.heatmap-table .cell-lost::after { content: '\2212'; color: #a31f19; }
+.heatmap-table .cell-modified::after { content: '\0394'; color: #7a5b00; }
+.heatmap-table td.cell-dim { background: #f1f1f1; }
+.heatmap-table tr.sel-row td.course-column { box-shadow: inset 4px 0 0 var(--orange); }
+.legend-line { font-size: 12px; color: var(--muted); margin: 8px 0; }
+.lg { display: inline-block; min-width: 18px; padding: 0 5px; text-align: center; border: 1px solid var(--st-line); border-radius: 4px; font-weight: 800; color: var(--text); }
+.lg-gained { box-shadow: inset 0 0 0 2px var(--add); } .lg-lost { box-shadow: inset 0 0 0 2px var(--del); } .lg-mod { box-shadow: inset 0 0 0 2px var(--mod); }
+
+/* statistics */
+.stats-table { width: 100%; font-size: 12.5px; }
+.stats-table td { text-align: center; } .stats-table th[scope=row] { text-align: left; font-weight: 600; }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 10px; }
+.bar-row { display: grid; grid-template-columns: 50px 1fr 90px; gap: 8px; align-items: center; margin: 4px 0; font-size: 12px; }
+.bar-track { display: flex; height: 14px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; }
+.bar-track.two { flex-direction: column; height: 14px; gap: 2px; background: none; }
+.bar-track.two .seg { height: 6px; }
+.seg { display: block; height: 100%; min-width: 2px; }
+.seg-same { background: #8a97a6; } .seg-mod { background: #d9a400; } .seg-omit { background: #e5534b; } .seg-new { background: #1faa59; }
+.seg-base { background: #8a97a6; } .seg-after { background: #79d7ff; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin: 0 3px 0 10px; vertical-align: -1px; }
+.summary-text { width: 100%; font-family: var(--mono); font-size: 12px; }
+
+@media (max-width: 760px) {
+  table.cmp, table.cmp tbody, table.cmp tr, table.cmp td, table.cmp th { display: block; width: 100% !important; }
+  table.cmp thead { display: none; }
+  table.cmp td::before { content: attr(data-h); display: block; font-size: 11px; color: var(--muted); }
+  .state-legend { margin-left: 0; }
+}

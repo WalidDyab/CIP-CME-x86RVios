@@ -1,0 +1,1092 @@
+{
+ "source": "QAC CLO Review PDFs (Term 261 CLO adjustment)",
+ "courses": {
+  "EE 101": {
+   "code": "EE 101",
+   "file": "EE_101_CLO_Review_Dr_Iqbal_2026-11-04.pdf",
+   "reviewer": "Dr Iqbal",
+   "review_date": "2026-11-04",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "2.1",
+     "action": "MODIFY",
+     "text": "Explain the logic of Python programs using appropriate communication methods",
+     "so": [
+      "SO3"
+     ],
+     "pi": [
+      "PI31",
+      "PI32",
+      "PI33"
+     ],
+     "teaching": [
+      "Technical Communication Activities",
+      "Independent/Self-Directed Learning"
+     ],
+     "assessment": [
+      "Oral Technical Presentation",
+      "Prototype/System Demonstration",
+      "Laboratory Practical Assessment",
+      "Laboratory Reports"
+     ],
+     "justification": "Better wording. Also adding PI33"
+    },
+    {
+     "id": "2.2",
+     "action": "MODIFY",
+     "text": "Develop a Python program for a given algorithm or logic.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI12"
+     ],
+     "teaching": [
+      "Simulation and Computer-Based Learning",
+      "Guided Problem Solving and Tutorials",
+      "Interactive Lectures",
+      "Laboratory Experimentation",
+      "Case-Based Learning and Technical Discussion",
+      "Independent/Self-Directed Learning"
+     ],
+     "assessment": [
+      "Simulation/Computational Assignments",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams",
+      "Laboratory Practical Assessment",
+      "Laboratory Reports"
+     ],
+     "justification": "Updated teaching strategies and assessment methods"
+    },
+    {
+     "id": "2.3",
+     "action": "MODIFY",
+     "text": "Identify logical and technical errors in Python program code",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11"
+     ],
+     "teaching": [
+      "Simulation and Computer-Based Learning",
+      "Guided Problem Solving and Tutorials",
+      "Case-Based Learning and Technical Discussion",
+      "Independent/Self-Directed Learning"
+     ],
+     "assessment": [
+      "Simulation/Computational Assignments",
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams",
+      "Laboratory Practical Assessment"
+     ],
+     "justification": "Better wording to map PI11"
+    }
+   ],
+   "new": [],
+   "source_check": []
+  },
+  "EE 211": {
+   "code": "EE 211",
+   "file": "EE_211_CLO_Review_Dr_Mahmoud_Abdelrahim_2026-11-05.pdf",
+   "reviewer": "Dr Mahmoud Abdelrahim",
+   "review_date": "2026-11-05",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "1.2",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "to reduce the number of CLOs/SOs assigned to this course (agreed with Dr. Maged)"
+    },
+    {
+     "id": "2.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "2.2",
+     "action": "MODIFY",
+     "text": "Verify theoretical electronic circuit behavior through laboratory experiments and data analysis.",
+     "so": [
+      "SO6"
+     ],
+     "pi": [
+      "PI63",
+      "PI64"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "modify the CLO to include only one verb instead of two verbs. (agreed with Dr. Maged)"
+    },
+    {
+     "id": "2.3",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    }
+   ],
+   "new": [],
+   "source_check": []
+  },
+  "EE 231": {
+   "code": "EE 231",
+   "file": "EE_231_CLO_Review_Dr_Maged_2026-11-08.pdf",
+   "reviewer": "Dr Maged",
+   "review_date": "2026-11-08",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "MODIFY",
+     "text": "Describe continuous- and discrete-time signals and systems, their properties, classifications, and sampling principles.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "teaching": [
+      "Interactive Lectures",
+      "Laboratory Experimentation"
+     ],
+     "assessment": [
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams"
+     ],
+     "justification": "Merge it with CLO1.2"
+    },
+    {
+     "id": "1.2",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "Merged with CLO1.1"
+    },
+    {
+     "id": "2.1",
+     "action": "MODIFY",
+     "text": "Analyze continuous- and discrete-time LTI systems using time-domain methods.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "teaching": [
+      "Guided Problem Solving and Tutorials",
+      "Interactive Lectures"
+     ],
+     "assessment": [
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams"
+     ],
+     "justification": "Update statement and mapping. Also removing SO6"
+    },
+    {
+     "id": "2.2",
+     "action": "MODIFY",
+     "text": "Analyze continuous- and discrete-time LTI systems using Fourier-transform methods.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "teaching": [
+      "Guided Problem Solving and Tutorials",
+      "Interactive Lectures"
+     ],
+     "assessment": [
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams"
+     ],
+     "justification": "Update statement and mapping. Also removing SO6"
+    },
+    {
+     "id": "2.3",
+     "action": "MODIFY",
+     "text": "Analyze discrete-time LTI systems using z-transform methods.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "teaching": [
+      "Guided Problem Solving and Tutorials",
+      "Interactive Lectures"
+     ],
+     "assessment": [
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams"
+     ],
+     "justification": "Update statement and mapping. Also removing SO6"
+    },
+    {
+     "id": "2.4",
+     "action": "MODIFY",
+     "text": "Investigate continuous- and discrete-time LTI system behavior through simulation-based experimentation and engineering judgment.",
+     "so": [
+      "SO6"
+     ],
+     "pi": [
+      "PI63",
+      "PI64"
+     ],
+     "teaching": [
+      "Simulation and Computer-Based Learning",
+      "Laboratory Experimentation"
+     ],
+     "assessment": [
+      "Simulation/Computational Assignments",
+      "Prototype/System Demonstration",
+      "Laboratory Practical Assessment",
+      "Laboratory Reports"
+     ],
+     "justification": "Update the statement. Remove SO7"
+    }
+   ],
+   "new": [
+    {
+     "id": "N1",
+     "text": "Apply independently acquired simulation techniques to signals-and-systems analysis.",
+     "so": [
+      "SO7"
+     ],
+     "pi": [
+      "PI71"
+     ],
+     "teaching": [
+      "Independent/Self-Directed Learning"
+     ],
+     "assessment": [
+      "Oral Technical Presentation",
+      "Laboratory Practical Assessment"
+     ],
+     "justification": "New CLO for SO7."
+    }
+   ],
+   "source_check": []
+  },
+  "EE 304": {
+   "code": "EE 304",
+   "file": "EE_304_CLO_Review_Dr_Sagar_2026-11-17.pdf",
+   "reviewer": "Dr Sagar",
+   "review_date": "2026-11-17",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "1.2",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "Already covered in the updated CLOs"
+    },
+    {
+     "id": "2.1",
+     "action": "MODIFY",
+     "text": "Analyze the parameters of various DC and AC machines.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "teaching": [
+      "Guided Problem Solving and Tutorials",
+      "Interactive Lectures"
+     ],
+     "assessment": [
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams"
+     ],
+     "justification": "Rephrase to have one verb"
+    },
+    {
+     "id": "2.2",
+     "action": "MODIFY",
+     "text": "Design DC and AC machines for speed control applications",
+     "so": [
+      "SO2"
+     ],
+     "pi": [
+      "PI21",
+      "PI22",
+      "PI23",
+      "PI24"
+     ],
+     "teaching": [
+      "Simulation and Computer-Based Learning",
+      "Design- and Project-Based Learning"
+     ],
+     "assessment": [
+      "Simulation/Computational Assignments",
+      "Design Project Assignment"
+     ],
+     "justification": "Rephrase to have one verb"
+    },
+    {
+     "id": "3.1",
+     "action": "MODIFY",
+     "text": "Apply newly acquired knowledge of electrical machines and transformers to engineering problems.",
+     "so": [
+      "SO7"
+     ],
+     "pi": [
+      "PI71",
+      "PI72"
+     ],
+     "teaching": [
+      "Simulation and Computer-Based Learning",
+      "Independent/Self-Directed Learning"
+     ],
+     "assessment": [
+      "Simulation/Computational Assignments",
+      "Oral Technical Presentation"
+     ],
+     "justification": "Rephrase to have one verb"
+    }
+   ],
+   "new": [],
+   "source_check": []
+  },
+  "EE 305": {
+   "code": "EE 305",
+   "file": "EE_305_CLO_Review_Dr_Ahmad_Alnakhli_2026-11-08.pdf",
+   "reviewer": "Dr Ahmad Alnakhli",
+   "review_date": "2026-11-08",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "2.1",
+     "action": "MODIFY",
+     "text": "Analyze the performance of AC–DC and DC–DC converters under different operating conditions.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Better wording, alignment and mapping to SO1."
+    },
+    {
+     "id": "2.2",
+     "action": "MODIFY",
+     "text": "Analyze the configurations and operating characteristics of DC–AC and AC–AC converters.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Better wording, alignment and mapping to SO1."
+    },
+    {
+     "id": "2.3",
+     "action": "MODIFY",
+     "text": "Design power converter circuits considering specified constraints.",
+     "so": [
+      "SO2"
+     ],
+     "pi": [
+      "PI21",
+      "PI22",
+      "PI23",
+      "PI24"
+     ],
+     "teaching": [
+      "Design- and Project-Based Learning",
+      "Guided Problem Solving and Tutorials"
+     ],
+     "assessment": [
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams",
+      "Design Project Assignment",
+      "Prototype/System Demonstration"
+     ],
+     "justification": "Better wording for SO2 assessment."
+    },
+    {
+     "id": "2.4",
+     "action": "MODIFY",
+     "text": "Present power electronics concepts using appropriate engineering representations.",
+     "so": [
+      "SO3"
+     ],
+     "pi": [
+      "PI31",
+      "PI32",
+      "PI33"
+     ],
+     "teaching": [
+      "Simulation and Computer-Based Learning",
+      "Technical Communication Activities",
+      "Laboratory Experimentation",
+      "Design- and Project-Based Learning"
+     ],
+     "assessment": [
+      "Oral Technical Presentation",
+      "Design Project Assignment",
+      "Prototype/System Demonstration",
+      "Laboratory Practical Assessment",
+      "Laboratory Reports"
+     ],
+     "justification": "Needed to assess SO3."
+    },
+    {
+     "id": "3.1",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "Not needed as values doesnt apply here."
+    }
+   ],
+   "new": [
+    {
+     "id": "N1",
+     "text": "Collaborate effectively in teams to conduct power electronics laboratory experiments and projects.",
+     "so": [
+      "SO5"
+     ],
+     "pi": [
+      "PI51",
+      "PI52"
+     ],
+     "teaching": [
+      "Technical Communication Activities",
+      "Interactive Lectures",
+      "Collaborative/Team-Based Learning",
+      "Design- and Project-Based Learning"
+     ],
+     "assessment": [
+      "Oral Technical Presentation",
+      "Design Project Assignment",
+      "Prototype/System Demonstration",
+      "Laboratory Practical Assessment",
+      "Laboratory Reports",
+      "Teamwork/Peer Assessment"
+     ],
+     "justification": "Needed for SO5 assessment"
+    },
+    {
+     "id": "N2",
+     "text": "Investigate the performance of power electronic circuits through simulation and experimental waveform analysis.",
+     "so": [
+      "SO6"
+     ],
+     "pi": [
+      "PI61",
+      "PI62",
+      "PI63",
+      "PI64"
+     ],
+     "teaching": [
+      "Guided Problem Solving and Tutorials",
+      "Technical Communication Activities",
+      "Laboratory Experimentation",
+      "Design- and Project-Based Learning"
+     ],
+     "assessment": [
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams",
+      "Design Project Assignment",
+      "Prototype/System Demonstration",
+      "Laboratory Practical Assessment",
+      "Laboratory Reports"
+     ],
+     "justification": "Needed for SO6 assessment."
+    }
+   ],
+   "source_check": []
+  },
+  "EE 312": {
+   "code": "EE 312",
+   "file": "EE_312_CLO_Review_Dr_Sagar_2026-11-17.pdf",
+   "reviewer": "Dr Sagar",
+   "review_date": "2026-11-17",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "MODIFY",
+     "text": "Identify the feature of various amplifier circuits, active filters, and oscillators.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "change the PIs to PI13 only"
+    },
+    {
+     "id": "2.1",
+     "action": "MODIFY",
+     "text": "Analyze the DC and AC parameters of BJT, FET, and MOSFET amplifier circuits",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Rephrase to better cover the course content"
+    },
+    {
+     "id": "2.2",
+     "action": "MODIFY",
+     "text": "Evaluate the performance of amplifier circuits using simulation tools",
+     "so": [
+      "SO6"
+     ],
+     "pi": [
+      "PI63",
+      "PI64"
+     ],
+     "teaching": [
+      "Simulation and Computer-Based Learning",
+      "Interactive Lectures"
+     ],
+     "assessment": [
+      "Simulation/Computational Assignments",
+      "Homework and Classwork Assignments"
+     ],
+     "justification": "Rephrase to cover SO6"
+    },
+    {
+     "id": "2.3",
+     "action": "MODIFY",
+     "text": "Design CMOS circuit such as NAND Gates, Tranmsission Gates and memory elements",
+     "so": [
+      "SO2"
+     ],
+     "pi": [
+      "PI21",
+      "PI22"
+     ],
+     "teaching": [
+      "Design- and Project-Based Learning",
+      "Interactive Lectures",
+      "Guided Problem Solving and Tutorials"
+     ],
+     "assessment": [
+      "Homework and Classwork Assignments",
+      "Major and Final Exams",
+      "Design Project Assignment"
+     ],
+     "justification": "Minor change in assessment"
+    }
+   ],
+   "new": [],
+   "source_check": []
+  },
+  "EE 332": {
+   "code": "EE 332",
+   "file": "EE_332_CLO_Review_Dr_Mahmoud_Abdelrahim_2026-11-05.pdf",
+   "reviewer": "Dr Mahmoud Abdelrahim",
+   "review_date": "2026-11-05",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "MODIFY",
+     "text": "Explain the principles of feedback control systems and stability",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Better statement of CLO"
+    },
+    {
+     "id": "2.1",
+     "action": "MODIFY",
+     "text": "Model dynamic systems using transfer functions and block diagrams",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "teaching": [
+      "Guided Problem Solving and Tutorials",
+      "Interactive Lectures"
+     ],
+     "assessment": [
+      "Quizzes",
+      "Homework and Classwork Assignments",
+      "Major and Final Exams"
+     ],
+     "justification": "better statement of CLOs"
+    },
+    {
+     "id": "2.2",
+     "action": "MODIFY",
+     "text": "Evaluate the behavior of dynamic systems using numerical simulation.",
+     "so": [
+      "SO6"
+     ],
+     "pi": [
+      "PI63",
+      "PI64"
+     ],
+     "teaching": [
+      "Simulation and Computer-Based Learning",
+      "Guided Problem Solving and Tutorials"
+     ],
+     "assessment": [
+      "Simulation/Computational Assignments",
+      "Quizzes",
+      "Homework and Classwork Assignments"
+     ],
+     "justification": "better statement and to emphasize that this CLO is related to simulations not lab experiments since it is mapped with SO6"
+    },
+    {
+     "id": "2.3",
+     "action": "MODIFY",
+     "text": "Design feedback controllers to meet specified stability and performance requirements.",
+     "so": [
+      "SO2"
+     ],
+     "pi": [
+      "PI21",
+      "PI23"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "better statement of CLO"
+    },
+    {
+     "id": "3.1",
+     "action": "MODIFY",
+     "text": "Analyze the stability and time- and frequency-domain performance of control systems.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "better statement of CLO"
+    }
+   ],
+   "new": [],
+   "source_check": []
+  },
+  "EE 403": {
+   "code": "EE 403",
+   "file": "EE_403_CLO_Review_Dr_Ahmad_Alnakhli_2026-11-08.pdf",
+   "reviewer": "Dr Ahmad Alnakhli",
+   "review_date": "2026-11-08",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "Not needed."
+    },
+    {
+     "id": "1.2",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "Not needed as it is covered under other CLOs."
+    },
+    {
+     "id": "2.1",
+     "action": "MODIFY",
+     "text": "Analyze balanced three-phase and transformer networks using per-phase equivalent circuits and per-unit representation",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Mapped to only SO1."
+    },
+    {
+     "id": "2.2",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "2.3",
+     "action": "MODIFY",
+     "text": "Evaluate the steady-state performance of short, medium, and long transmission lines.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Mapped to only SO1."
+    },
+    {
+     "id": "3.1",
+     "action": "MODIFY",
+     "text": "Evaluate ethical and professional responsibilities in power systems engineering practices.",
+     "so": [
+      "SO4"
+     ],
+     "pi": [
+      "PI41",
+      "PI42"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Better targeting of SO4."
+    },
+    {
+     "id": "3.2",
+     "action": "MODIFY",
+     "text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
+     "so": [
+      "SO7"
+     ],
+     "pi": [
+      "PI71",
+      "PI72"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "This should be under skills, not values."
+    }
+   ],
+   "new": [],
+   "source_check": []
+  },
+  "EE 490": {
+   "code": "EE 490",
+   "file": "EE_490_CLO_Review_Dr_Moustafa_Nasralla_2026-11-03 (19).pdf",
+   "reviewer": "Dr Moustafa Nasralla",
+   "review_date": "2026-11-03",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "2.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "2.2",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "2.3",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "To remove duplicates."
+    },
+    {
+     "id": "2.4",
+     "action": "MODIFY",
+     "text": "Communicate engineering design solutions effectively using appropriate methods.",
+     "so": [
+      "SO3"
+     ],
+     "pi": [
+      "PI31",
+      "PI32",
+      "PI33"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "This resolves the duplication and reduces the number of CLOs."
+    },
+    {
+     "id": "2.5",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "3.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "3.2",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "3.3",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    }
+   ],
+   "new": [],
+   "source_check": []
+  },
+  "EE 492": {
+   "code": "EE 492",
+   "file": "EE_492_CLO_Review_Maged_2026-11-03.pdf",
+   "reviewer": "Maged",
+   "review_date": "2026-11-03",
+   "existing": [
+    {
+     "id": "1.1",
+     "action": "MODIFY",
+     "text": "Demonstrate a comprehensive understanding of their academic studies through general education and their areas of specializations.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Better wording"
+    },
+    {
+     "id": "1.2",
+     "action": "MODIFY",
+     "text": "Solve engineering problems encountered in the workplace using principles of engineering, science, and mathematics",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Modify wording"
+    },
+    {
+     "id": "2.1",
+     "action": "NO_CHANGE",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": ""
+    },
+    {
+     "id": "2.2",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "It should not have SO6 in this course. Not all the student do experimentation."
+    },
+    {
+     "id": "2.3",
+     "action": "OMIT",
+     "text": null,
+     "so": null,
+     "pi": null,
+     "teaching": null,
+     "assessment": null,
+     "justification": "already there is a CLO mapped to SO4"
+    },
+    {
+     "id": "3.1",
+     "action": "MODIFY",
+     "text": "Contribute effectively to team performance by sharing responsibilities, coordinating tasks, and achieving common goals.",
+     "so": [
+      "SO5"
+     ],
+     "pi": [
+      "PI51",
+      "PI52"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "1- was not mapped. 2- wording improvement"
+    },
+    {
+     "id": "3.2",
+     "action": "MODIFY",
+     "text": "Demonstrate professional and ethical responsibility in engineering practice and decision-making.",
+     "so": [
+      "SO4"
+     ],
+     "pi": [
+      "PI41",
+      "PI42"
+     ],
+     "teaching": null,
+     "assessment": null,
+     "justification": "Better wording"
+    }
+   ],
+   "new": [
+    {
+     "id": "N1",
+     "text": "Apply new engineering knowledge and skills acquired through self-directed learning to address workplace challenges.",
+     "so": [
+      "SO7"
+     ],
+     "pi": [
+      "PI71",
+      "PI72"
+     ],
+     "teaching": [
+      "Field Experience"
+     ],
+     "assessment": [
+      "Employer Assessment",
+      "Final Report",
+      "Final Oral Presentation"
+     ],
+     "justification": "Better fits SO7"
+    }
+   ],
+   "source_check": []
+  }
+ }
+}

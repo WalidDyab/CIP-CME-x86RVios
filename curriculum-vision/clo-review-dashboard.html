@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CLO Review Dashboard | Curriculum Intelligence Portal</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+  <script defer src="../assets/portal.js"></script>
+  <script defer src="../assets/clo-review-dashboard-engine.js"></script>
+  <script defer src="../assets/pages/curriculum-vision-clo-review-dashboard.js"></script>
+  <link rel="stylesheet" href="../assets/pages/curriculum-vision-clo-review-dashboard.css">
+<link rel="stylesheet" href="../assets/runtime-utilities.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <main class="page-inset-top wrap clo-dash">
+
+    <section class="hero" aria-labelledby="dash-title">
+      <span class="kicker">Curriculum Vision · Term 261 CLO Adjustment</span>
+      <h2 id="dash-title">CLO Review Dashboard</h2>
+      <p class="muted">Review the QAC proposals against the approved curriculum, record Curriculum Committee decisions, and preview the effect on course and program SO/PI alignment. The approved baseline is read-only; nothing here changes an approved course specification.</p>
+    </section>
+
+    <div id="loadError" class="alert hidden"></div>
+
+    <!-- 1. Course selector and review overview -->
+    <section class="card" id="sec-overview" aria-labelledby="h-overview">
+      <h3 id="h-overview">1 · Course and review overview</h3>
+      <div class="toolbar dash-toolbar">
+        <label for="courseSelect">Course</label>
+        <select id="courseSelect" class="select"></select>
+        <span class="state-legend" aria-label="Review states">
+          <span class="state-chip state-base">Approved baseline</span>
+          <span class="state-chip state-qac">QAC proposal</span>
+          <span class="state-chip state-cc">CC working revision</span>
+        </span>
+      </div>
+      <div id="overview"></div>
+      <div id="sourceNotes"></div>
+    </section>
+
+    <!-- 2. CLO-by-CLO comparison -->
+    <section class="card" id="sec-clos" aria-labelledby="h-clos">
+      <h3 id="h-clos">2 · CLO comparison and Curriculum Committee decisions</h3>
+      <p class="muted">Nothing is accepted automatically: until a decision is recorded, the approved CLO stays in force in the CC working revision. Highlighted rows differ between the approved and proposed versions.</p>
+      <div id="cloList"></div>
+    </section>
+
+    <!-- 3. Course alignment rows -->
+    <section class="card" id="sec-align" aria-labelledby="h-align">
+      <h3 id="h-align">3 · Current versus proposed course alignment</h3>
+      <div class="toolbar dash-toolbar">
+        <label for="proposedBasis">Proposed row shows</label>
+        <select id="proposedBasis" class="select">
+          <option value="qac">QAC proposal (all items adopted)</option>
+          <option value="cc">CC working revision</option>
+        </select>
+      </div>
+      <div id="alignRows"></div>
+      <div id="alignLegend"></div>
+    </section>
+
+    <!-- 4. Program heat maps -->
+    <section class="card" id="sec-heat" aria-labelledby="h-heat">
+      <h3 id="h-heat">4 · Program alignment heat maps — before and after</h3>
+      <div class="toolbar dash-toolbar">
+        <label for="heatLevel">View</label>
+        <select id="heatLevel" class="select"><option value="so">SO level</option><option value="pi">PI level</option></select>
+        <label for="heatBasis">After =</label>
+        <select id="heatBasis" class="select"><option value="qac">QAC proposal</option><option value="cc">CC working revision</option></select>
+        <label for="heatScope">Applied to</label>
+        <select id="heatScope" class="select"><option value="all">All ten reviewed courses</option><option value="selected">Selected course only</option></select>
+      </div>
+      <div id="heatSummary"></div>
+      <h4>Before — approved baseline</h4><div id="heatBefore"></div>
+      <h4>After — proposed alignment</h4><div id="heatAfter"></div>
+      <h4>Difference — affected courses and indicators</h4><div id="heatDiff"></div>
+      <div id="heatLegend"></div>
+    </section>
+
+    <!-- 5. Statistics -->
+    <section class="card" id="sec-stats" aria-labelledby="h-stats">
+      <h3 id="h-stats">5 · Impact statistics and coverage changes</h3>
+      <div id="stats"></div>
+    </section>
+
+    <!-- 6. Summary and export -->
+    <section class="card" id="sec-summary" aria-labelledby="h-summary">
+      <h3 id="h-summary">6 · Review summary and decision export</h3>
+      <div class="toolbar dash-toolbar">
+        <button class="btn" id="exportJson" type="button">Export decisions (JSON)</button>
+        <label class="btn file-btn" for="importJson">Import decisions…</label>
+        <input id="importJson" class="visually-hidden" type="file" accept="application/json,.json">
+        <button class="btn" id="copySummary" type="button">Copy summary</button>
+        <button class="btn" id="downloadSummary" type="button">Download summary (.txt)</button>
+        <button class="btn" id="resetCourse" type="button">Reset this course’s decisions</button>
+        <button class="btn" id="resetAll" type="button">Reset all decisions</button>
+      </div>
+      <p id="ioStatus" class="muted" role="status" aria-live="polite"></p>
+      <textarea id="summaryText" class="input summary-text" readonly rows="18" aria-label="Review summary for QAC"></textarea>
+    </section>
+
+  </main>
+</body>
+</html>
