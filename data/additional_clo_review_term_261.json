@@ -1,0 +1,321 @@
+{
+ "source": "CLOs_Dr. Walid.docx",
+ "courses": {
+  "EE 322": {
+   "code": "EE 322",
+   "reviewer": "Dr. Walid",
+   "recommendations": [
+    "Current SOs: SO1, SO2, SO3, SO4, SO5, SO6, SO7",
+    "New SOs: SO1, SO2, SO4, SO6",
+    "Recommendations:",
+    "-Merge clo1.1 and 1.2",
+    "-Rephrase clo 3.1",
+    "-Add one clo for so4",
+    "-Update the mapping, each CLO is mapped to on SO.",
+    "-Drop SO3, SO5, and SO7 to reduce the amount of assessment load on the instructor and the students in the course"
+   ],
+   "notes": [],
+   "so1_rows": [],
+   "proposed": [
+    {
+     "row": 1,
+     "domain": "Knowledge",
+     "text": "Explain microprocessor architecture, memory organization, and addressing techniques.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "mapping_as_written": "SO1\nPI13",
+     "matches": [
+      "1.1",
+      "1.2"
+     ],
+     "basis": "The recommendation “Merge clo1.1 and 1.2”.",
+     "flag": ""
+    },
+    {
+     "row": 2,
+     "domain": "Skills",
+     "text": "Model digital components of microprocessor-based systems using HDL at the RTL level.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "mapping_as_written": "SO1\nPI11, 12, 13",
+     "matches": [
+      "1.3"
+     ],
+     "basis": "Identical wording.",
+     "flag": ""
+    },
+    {
+     "row": 3,
+     "domain": "Skills",
+     "text": "Design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits.",
+     "so": [
+      "SO2"
+     ],
+     "pi": [
+      "PI21",
+      "PI22",
+      "PI23",
+      "PI24"
+     ],
+     "mapping_as_written": "SO2\nPI21,22,23,24",
+     "matches": [
+      "2.1"
+     ],
+     "basis": "Identical wording.",
+     "flag": ""
+    },
+    {
+     "row": 4,
+     "domain": "Skills",
+     "text": "Design control units and sequential systems using finite state machines for system control applications.",
+     "so": [
+      "SO2"
+     ],
+     "pi": [
+      "PI21",
+      "PI22",
+      "PI23",
+      "PI24"
+     ],
+     "mapping_as_written": "SO2\nPI21,22,23,24",
+     "matches": [
+      "2.2"
+     ],
+     "basis": "Identical wording.",
+     "flag": ""
+    },
+    {
+     "row": 5,
+     "domain": "Skills",
+     "text": "Implement an integrated datapath and control system on FPGA hardware through experimental testing.",
+     "so": [
+      "SO6"
+     ],
+     "pi": [
+      "PI61",
+      "PI62",
+      "PI63",
+      "PI64"
+     ],
+     "mapping_as_written": "SO6\nPI61,62,63,64",
+     "matches": [
+      "3.1"
+     ],
+     "basis": "The recommendation “Rephrase clo 3.1”; both are the FPGA datapath-and-control implementation outcome.",
+     "flag": ""
+    },
+    {
+     "row": 6,
+     "domain": "values",
+     "text": "Demonstrate ethical and professional responsibility in digital system design",
+     "so": [
+      "SO4"
+     ],
+     "pi": [
+      "PI41",
+      "PI42"
+     ],
+     "mapping_as_written": "SO4\nPI41, PI42",
+     "matches": [],
+     "basis": "The recommendation “Add one clo for so4”.",
+     "flag": ""
+    }
+   ],
+   "to_confirm": []
+  },
+  "EE 351": {
+   "code": "EE 351",
+   "reviewer": "Dr. Walid",
+   "recommendations": [
+    "Current SOs: SO1, SO2, SO3, SO5, SO6",
+    "Reduce SO1 CLOs into 2",
+    "Have dedicate CLOs for SO3, 5, and 6",
+    "Rephrase CLOs and correct the Mapping"
+   ],
+   "notes": [
+    "The document recommends “Reduce SO1 CLOs into 2”, but its table maps three CLOs to SO1 (rows 1, 2 and 4, shown below as submitted).",
+    "Row 3 (AM and FM systems) has no SO/PI mapping: it is shown as “Not specified” and none has been inferred.",
+    "The document does not say which approved CLOs are to be omitted or replaced."
+   ],
+   "so1_rows": [
+    1,
+    2,
+    4
+   ],
+   "proposed": [
+    {
+     "row": 1,
+     "domain": "Knowledge",
+     "text": "Explain communication-system principles, including signal representations, transmission characteristics, and modulation and demodulation techniques.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI13"
+     ],
+     "mapping_as_written": "SO1\nPI13",
+     "matches": [
+      "1.1"
+     ],
+     "basis": "Inferred from the wording: the only Knowledge CLO in both versions, both “Explain … modulation and demodulation techniques”.",
+     "flag": "One of three proposed CLOs mapped to SO1, although the document recommends reducing the SO1 CLOs to two."
+    },
+    {
+     "row": 2,
+     "domain": "Skills",
+     "text": "Analyze communication signals, transmission characteristics, and channel effects using Fourier methods, filtering, and bandwidth principles.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "mapping_as_written": "SO1\nPI11, 12, 13",
+     "matches": [],
+     "basis": "",
+     "flag": "One of three proposed CLOs mapped to SO1, although the document recommends reducing the SO1 CLOs to two."
+    },
+    {
+     "row": 3,
+     "domain": "Skills",
+     "text": "Analyze AM and FM communication systems, including modulation, demodulation, multiplexing, and reception.",
+     "so": [],
+     "pi": [],
+     "mapping_as_written": "",
+     "matches": [],
+     "basis": "",
+     "flag": ""
+    },
+    {
+     "row": 4,
+     "domain": "Skills",
+     "text": "Evaluate various channel effects on communication system performance using analytical and simulation methods.",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI12",
+      "PI13"
+     ],
+     "mapping_as_written": "SO1\nPI11, 12, 13",
+     "matches": [
+      "2.3"
+     ],
+     "basis": "Identical wording.",
+     "flag": "One of three proposed CLOs mapped to SO1, although the document recommends reducing the SO1 CLOs to two."
+    },
+    {
+     "row": 5,
+     "domain": "Skills",
+     "text": "Apply various modulation techniques and evaluate their characteristics using analytical, simulation, or laboratory methods.",
+     "so": [
+      "SO6"
+     ],
+     "pi": [
+      "PI61",
+      "PI62",
+      "PI63",
+      "PI64"
+     ],
+     "mapping_as_written": "SO6\nPI61,62,63,64",
+     "matches": [
+      "2.4"
+     ],
+     "basis": "Identical wording.",
+     "flag": ""
+    },
+    {
+     "row": 6,
+     "domain": "Skills",
+     "text": "Design communication systems through laboratory experiments using software-defined radio.",
+     "so": [
+      "SO2"
+     ],
+     "pi": [
+      "PI21",
+      "PI22",
+      "PI23",
+      "PI24"
+     ],
+     "mapping_as_written": "SO2\nPI21,22,23,24",
+     "matches": [
+      "3.1"
+     ],
+     "basis": "Near-identical wording: design of communication systems in software-defined-radio laboratory experiments.",
+     "flag": ""
+    },
+    {
+     "row": 7,
+     "domain": "Skills",
+     "text": "Collaborate effectively within a team on communication-system projects and activities.",
+     "so": [
+      "SO5"
+     ],
+     "pi": [
+      "PI51",
+      "PI52"
+     ],
+     "mapping_as_written": "SO5\nPI51, PI52",
+     "matches": [],
+     "basis": "",
+     "flag": ""
+    },
+    {
+     "row": 8,
+     "domain": "Skills",
+     "text": "Present communication-system information using appropriate engineering representations.",
+     "so": [
+      "SO3"
+     ],
+     "pi": [
+      "PI31",
+      "PI32",
+      "PI33"
+     ],
+     "mapping_as_written": "SO3\nPI31, 32, 33",
+     "matches": [],
+     "basis": "",
+     "flag": ""
+    }
+   ],
+   "to_confirm": [
+    {
+     "title": "Teamwork and communication outcomes",
+     "approved": [
+      "3.2"
+     ],
+     "rows": [
+      7,
+      8
+     ],
+     "note": "Rows 7 (teamwork) and 8 (communication) are separate in the submission. Each may be related to approved CLO 3.2, which combines communication and teamwork. The document does not state any such relationship."
+    },
+    {
+     "title": "Other CLOs with no stated correspondence",
+     "approved": [
+      "2.1",
+      "2.2"
+     ],
+     "rows": [
+      2,
+      3
+     ],
+     "note": "These are listed together only because the document states no correspondence for any of them. No pairing, replacement or removal is implied."
+    }
+   ]
+  }
+ }
+}

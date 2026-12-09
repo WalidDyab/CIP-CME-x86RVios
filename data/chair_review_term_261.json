@@ -1,0 +1,467 @@
+{
+ "reviewer": "Dr. Walid Dyab — Curriculum Committee Chair",
+ "statement": "Draft Chair's review for personal inspection; not an approved Curriculum Committee decision. I support QAC's aims of clearer CLO wording, simpler mappings and lighter assessment load, and for the current revision I adopt the QAC's one-to-one principle: each CLO maps to one Student Outcome. Reservation: restricting each CLO to a single Student Outcome simplifies mapping and assessment. However, it may limit the flexibility to use the same CLO as evidence in different Student Outcome assessment cycles. The Curriculum Committee recommends that this limitation be considered in future assessment planning and curriculum reviews. This is an observation for future consideration, not a reason to reject the current QAC proposals. Recommended mappings and the EE351 resolution are shown separately from the QAC proposals.",
+ "observations": [
+  "One-to-one adopted: all 56 QAC proposals already map each CLO to one SO, so no revision is requested to keep extra SOs; the earlier dual-mapping recommendations for EE312 and EE322 are withdrawn.",
+  "EE322: SO7 is not dual-mapped. A separate single-SO7 CLO (independent acquisition and application of microprocessor, HDL and FPGA-tool knowledge) is optional rather than required, since EE322 is not an SO7 assessment course in the current plan; the CC may add it if EE322 is to carry SO7 evidence.",
+  "EE351: resolved as seven single-SO CLOs (three SO1, plus SO2, SO3, SO5 and SO6) and the seven clarification items are answered; PI-level confirmations still needed are listed on the EE351 tab.",
+  "EE304 and EE403 each need one coverage correction: transformers in EE304 CLO 2.1, and a retained Knowledge CLO (1.1) in EE403.",
+  "Unchanged EE305 CLO 1.1 still maps to SO1 and SO2; it is outside the QAC proposals, so the one-to-one rule is not yet met for it.",
+  "EE231: the Fourier and z-transform content swaps between CLOs 2.2 and 2.3, so assessment records must follow the new numbering."
+ ],
+ "soRule": "lowest",
+ "items": {
+  "EE101-2.1": {
+   "decision": "accept",
+   "comment": "Rewording makes the SO3 communication element explicit, and adding PI33 matches the audience-adapted presentation and demonstration evidence in the revised assessments."
+  },
+  "EE101-2.2": {
+   "decision": "accept",
+   "comment": "Wording and SO1 PI12 stay valid, and the updated simulation, laboratory and exam assessments give measurable evidence of program development."
+  },
+  "EE101-2.3": {
+   "decision": "accept",
+   "comment": "\"Identify\" is a measurable verb that fits PI11 (identifying technical issues) better than the vaguer \"examine\"."
+  },
+  "EE211-1.2": {
+   "decision": "accept",
+   "comment": "Omission is acceptable: SO3 was introductory-level only in a course not selected for SO3 assessment, and device operation remains covered by CLOs 1.1 and 2.1."
+  },
+  "EE211-2.2": {
+   "decision": "accept",
+   "comment": "One-verb wording is measurable and keeps SO6; dropping PI62 is reasonable because the CLO now centres on verification and data analysis (PI63–64)."
+  },
+  "EE231-1.1": {
+   "decision": "accept",
+   "comment": "Folding sampling principles into the signal and system description CLO removes a thin standalone CLO while keeping SO1 PI13 coverage."
+  },
+  "EE231-1.2": {
+   "decision": "accept",
+   "comment": "Omission follows the merger into CLO 1.1, so sampling principles are still assessed."
+  },
+  "EE231-2.1": {
+   "decision": "accept",
+   "comment": "Naming time-domain methods gives a measurable scope, and removing SO6 fits the exam and homework assessments that now carry no laboratory evidence."
+  },
+  "EE231-2.2": {
+   "decision": "accept",
+   "comment": "Fourier-transform analysis becomes a separate measurable outcome from z-transform analysis (now CLO 2.3), and SO6 is carried by CLO 2.4."
+  },
+  "EE231-2.3": {
+   "decision": "accept",
+   "comment": "Z-transform analysis is now its own measurable CLO; it swaps content with CLO 2.2, so assessment records must follow the new numbering."
+  },
+  "EE231-2.4": {
+   "decision": "accept",
+   "comment": "Simulation-based investigation with engineering judgment suits SO6 PI63–64, and SO7 is not lost because independent learning gets its own CLO (N1)."
+  },
+  "EE231-N1": {
+   "decision": "accept",
+   "comment": "A dedicated SO7 CLO gives independently assessable evidence of independent learning that was previously bundled into the MATLAB CLO."
+  },
+  "EE304-1.2": {
+   "decision": "accept",
+   "comment": "Omission is acceptable only if transformers and machine operation are carried by the revised CLO 2.1 (see its revision request)."
+  },
+  "EE304-2.1": {
+   "decision": "revision",
+   "comment": "Add transformers to the wording (e.g. \"Analyze the parameters of DC and AC machines and transformers\"); otherwise transformers lose all CLO coverage once CLO 1.2 is omitted.",
+   "rec": {
+    "text": "Analyze the parameters of DC and AC machines and transformers.",
+    "so": [
+     "SO1"
+    ],
+    "pi": [
+     "PI11",
+     "PI12",
+     "PI13"
+    ],
+    "note": "Wording addition only; SO1 mapping as proposed by QAC."
+   }
+  },
+  "EE304-2.2": {
+   "decision": "accept",
+   "comment": "Designing machines for speed-control applications is a measurable SO2 design outcome, and SO2 stays valid because it is the only design CLO left."
+  },
+  "EE304-3.1": {
+   "decision": "accept",
+   "comment": "One-verb rewording keeps SO7 PI71–72 and is measurable through application of new knowledge to engineering problems."
+  },
+  "EE305-2.1": {
+   "decision": "accept",
+   "comment": "Analyzing AC–DC and DC–DC converter performance under operating conditions is more measurable than listing configurations, and SO1 suits an analytical outcome."
+  },
+  "EE305-2.2": {
+   "decision": "accept",
+   "comment": "Grouping DC–AC and AC–AC analysis reduces repetition, and SO1 replaces SO2 because the CLO analyzes rather than designs."
+  },
+  "EE305-2.3": {
+   "decision": "accept",
+   "comment": "Design under specified constraints gives SO2 a dedicated, assessable CLO through the design project."
+  },
+  "EE305-2.4": {
+   "decision": "accept",
+   "comment": "A presentation CLO gives SO3 its own evidence (oral presentation, lab reports) instead of leaving communication unassessed."
+  },
+  "EE305-3.1": {
+   "decision": "accept",
+   "comment": "Omission is acceptable because its broad five-SO mapping is replaced by focused CLOs for SO3 (2.4), SO5 (N1) and SO6 (N2); SO4 and SO7 lose coverage, as no evidence supports them here."
+  },
+  "EE305-N1": {
+   "decision": "accept",
+   "comment": "A teamwork CLO gives SO5 independently assessable laboratory evidence that the broad omitted CLO 3.1 could not isolate."
+  },
+  "EE305-N2": {
+   "decision": "accept",
+   "comment": "Simulation and waveform investigation preserves the experimental core of the omitted CLO 3.1 as a single-SO6 CLO."
+  },
+  "EE312-1.1": {
+   "decision": "accept",
+   "comment": "SO1 is retained; PI13-only is acceptable if exam items require applying circuit principles, since \"identify\" alone would fit PI11 more literally."
+  },
+  "EE312-2.1": {
+   "decision": "accept",
+   "comment": "Covering BJT, FET and MOSFET amplifiers in one analysis CLO matches the course content, and SO6 remains in CLO 2.2 so no dual mapping is needed."
+  },
+  "EE312-2.2": {
+   "decision": "accept",
+   "comment": "Simulation-based performance evaluation gives SO6 PI63–64 a dedicated measurable CLO and absorbs the earlier SO6 evidence."
+  },
+  "EE312-2.3": {
+   "decision": "accept",
+   "comment": "The SO2 design CLO is unchanged apart from a minor assessment adjustment; correct the \"Tranmsission\" typo in the wording."
+  },
+  "EE322-1.1+1.2": {
+   "decision": "accept",
+   "comment": "Merging architecture and memory outcomes removes overlap, and SO3 and SO7 are not retained since SO1 is the dominant evidence and neither is a selected SO assessment for EE322."
+  },
+  "EE322-1.3": {
+   "decision": "accept",
+   "comment": "HDL/RTL modeling is a clear single-SO1 skills CLO; SO7 is not dual-mapped under the one-to-one rule (a separate SO7 CLO is optional, see the Overview)."
+  },
+  "EE322-2.1": {
+   "decision": "accept",
+   "comment": "A single-SO2 mapping fits the ALU, register and timing design outcome, with the other earlier SOs better assessed in dedicated CLOs."
+  },
+  "EE322-2.2": {
+   "decision": "accept",
+   "comment": "FSM-based control-unit design is a clear SO2 outcome, and trimming the 18-PI mapping to PI21–24 is evidence-based."
+  },
+  "EE322-3.1": {
+   "decision": "accept",
+   "comment": "FPGA implementation and testing fits SO6 PI61–64, and SO2 is not lost because CLOs 2.1 and 2.2 retain it."
+  },
+  "EE322-N6": {
+   "decision": "accept",
+   "comment": "A dedicated SO4 CLO supplies the ethics assessment evidence that was previously diluted across the design CLOs."
+  },
+  "EE332-1.1": {
+   "decision": "accept",
+   "comment": "\"Explain\" replaces \"recognize\", making the feedback and stability knowledge outcome measurable without changing SO1 PI11–12."
+  },
+  "EE332-2.1": {
+   "decision": "accept",
+   "comment": "Modeling with transfer functions and block diagrams states the method actually assessed and keeps SO1 PI13."
+  },
+  "EE332-2.2": {
+   "decision": "accept",
+   "comment": "Stating numerical simulation makes clear that the SO6 evidence is simulation-based and measurable."
+  },
+  "EE332-2.3": {
+   "decision": "accept",
+   "comment": "Naming stability and performance requirements makes the SO2 design outcome measurable and justifies adding PI23 (constraints)."
+  },
+  "EE332-3.1": {
+   "decision": "accept",
+   "comment": "Analyzing stability and time- and frequency-domain performance is measurable, though it overlaps CLO 2.2 so exam items should distinguish them."
+  },
+  "EE351-1.1": {
+   "decision": "revision",
+   "comment": "Keep the QAC wording but map PI11 rather than PI13, since this Knowledge CLO is \"explain\" not \"solve\" and PI13 is carried by final CLOs 2.1 and 2.2.",
+   "rec": {
+    "so": [
+     "SO1"
+    ],
+    "pi": [
+     "PI11"
+    ],
+    "note": "Final CLO 1.1 — QAC wording, PI11 instead of PI13."
+   }
+  },
+  "EE351-2.4": {
+   "decision": "revision",
+   "comment": "Remove \"analytical\" and state \"simulation and laboratory (including SDR) measurements\", because SO6 PI61–64 needs experimental evidence and analytical evaluation belongs to the SO1 CLOs.",
+   "rec": {
+    "text": "Evaluate the characteristics of modulation techniques through simulation and laboratory (including SDR) measurements, and interpret the results.",
+    "so": [
+     "SO6"
+    ],
+    "pi": [
+     "PI61",
+     "PI62",
+     "PI63",
+     "PI64"
+    ],
+    "note": "Final CLO 2.3."
+   }
+  },
+  "EE351-3.1": {
+   "decision": "accept",
+   "comment": "SO2 PI21–PI24 is accepted as proposed because the major design project explicitly addresses design constraints (safety, societal, cultural and other factors) and applicable standards; the \"design and implement\" wording is only a suggested refinement.",
+   "rec": {
+    "text": "Design and implement a software-defined-radio communication system that meets specified requirements, constraints and applicable standards.",
+    "so": [
+     "SO2"
+    ],
+    "pi": [
+     "PI21",
+     "PI22",
+     "PI23",
+     "PI24"
+    ],
+    "note": "Final CLO 2.4: mapping as proposed by QAC; wording refinement is optional."
+   }
+  },
+  "EE403-1.1": {
+   "decision": "revision",
+   "comment": "Fundamental power-system concepts would lose all Knowledge-domain coverage; retain this CLO (SO1 PI12) or recast CLO 2.1 as Knowledge.",
+   "rec": {
+    "so": [
+     "SO1"
+    ],
+    "pi": [
+     "PI12"
+    ],
+    "note": "Retain CLO 1.1 with its approved SO1 PI12 mapping."
+   }
+  },
+  "EE403-1.2": {
+   "decision": "accept",
+   "comment": "Omission is acceptable because equivalent-circuit modeling of transformers and lines is assessed in CLOs 2.1 and 2.3."
+  },
+  "EE403-2.1": {
+   "decision": "accept",
+   "comment": "A single-SO1 mapping suits an analytical per-phase and per-unit CLO, with design retained in CLO 2.2."
+  },
+  "EE403-2.3": {
+   "decision": "accept",
+   "comment": "Line-performance evaluation is analytical, so SO1 PI11–13 fits and SO2 remains in CLO 2.2."
+  },
+  "EE403-3.1": {
+   "decision": "accept",
+   "comment": "Replacing technical communication with ethics aligns the CLO with SO4 PI41–42 and corrects the earlier mismatch."
+  },
+  "EE403-3.2": {
+   "decision": "accept",
+   "comment": "Wording and SO7 mapping are unchanged; the substantive change is reclassification from Values to Skills, to be confirmed in the CLO table."
+  },
+  "EE490-2.3": {
+   "decision": "accept",
+   "comment": "Omission removes a duplicate of CLO 2.4 while SO3 PI31–32 stay assessed through the reports and presentations."
+  },
+  "EE490-2.4": {
+   "decision": "accept",
+   "comment": "One communication CLO covering written, visual and oral methods removes duplication and keeps SO3 PI31–33."
+  },
+  "EE492-1.1": {
+   "decision": "accept",
+   "comment": "Reducing to SO1 is right because the CLO states academic understanding, while self-directed learning now sits in N1."
+  },
+  "EE492-1.2": {
+   "decision": "accept",
+   "comment": "\"Solve engineering problems in the workplace\" is more measurable than \"identify… and propose innovative solutions\" and fits SO1."
+  },
+  "EE492-2.2": {
+   "decision": "accept",
+   "comment": "Omission is acceptable because the \"advanced skills\" statement overlapped CLO 1.2 and SO6 is not demonstrable in every co-op placement."
+  },
+  "EE492-2.3": {
+   "decision": "accept",
+   "comment": "Omission is acceptable because teamwork is carried by revised CLO 3.1 (SO5); the stated SO4 reason is a slip, as teamwork is SO5."
+  },
+  "EE492-3.1": {
+   "decision": "accept",
+   "comment": "Mapping the previously unmapped teamwork CLO to SO5 PI51–52 closes an assessment gap, and the wording is measurable through employer assessment."
+  },
+  "EE492-3.2": {
+   "decision": "accept",
+   "comment": "The wording is effectively unchanged, so this confirms the existing SO4 PI41–42 mapping, which the employer assessment can evidence."
+  },
+  "EE492-N1": {
+   "decision": "accept",
+   "comment": "A dedicated SO7 CLO on self-directed learning during the placement supplies the PI71–72 evidence dropped from CLO 1.1."
+  }
+ },
+ "notes": {
+  "EE351-3.2": "Resolved as a split: communication becomes final CLO 2.6 (SO3) and teamwork becomes final CLO 2.5 (SO5), so approved CLO 3.2 is retired.",
+  "EE351-P7": "Adopted as final CLO 2.5 (SO5 PI51); PI52 only if the project rubric assesses planning or leadership roles.",
+  "EE351-P8": "Adopted as final CLO 2.6 (SO3 PI31–33), with wording extended to cover design and experimental results.",
+  "EE351-2.1": "Merged with approved CLO 2.3 into final CLO 2.1 (SO1 PI12, PI13); the retained mapping is not lost.",
+  "EE351-2.2": "Replaced by final CLO 2.2 on AM and FM system analysis (SO1), the AM/FM radio-systems content of the course.",
+  "EE351-P2": "Becomes final CLO 2.1 (signal and channel analysis, SO1), merged with approved 2.3 and row 4 which describe the same competency.",
+  "EE351-P3": "Becomes final CLO 2.2 with SO1 PI11, PI13; this mapping is proposed, not inferred from the submission, and needs confirmation."
+ },
+ "resolution": {
+  "EE 351": {
+   "title": "Chair’s recommended resolution — seven single-SO CLOs",
+   "intro": "Not part of the QAC submission. This is the Chair’s reconciliation of the approved CLOs and the eight QAC rows (row order is not used as numbering). Each CLO maps to one SO.",
+   "final": [
+    {
+     "num": "1.1",
+     "text": "Explain communication-system principles, including signal representations, transmission characteristics, and modulation and demodulation techniques.",
+     "nqf": "Knowledge",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11"
+     ],
+     "cond": [],
+     "status": "Modified",
+     "source": "Approved 1.1; QAC row 1 (QAC wording; PI13 not adopted)",
+     "evidence": "Quizzes, homework, exams"
+    },
+    {
+     "num": "2.1",
+     "text": "Model and analyze signal transmission through communication channels, including distortion and bandwidth effects, using Fourier methods, filtering, and simulation.",
+     "nqf": "Skills",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI12",
+      "PI13"
+     ],
+     "cond": [],
+     "status": "Merged",
+     "source": "Approved 2.1 + 2.3; QAC rows 2 + 4",
+     "evidence": "Exams, homework, simulation assignments"
+    },
+    {
+     "num": "2.2",
+     "text": "Analyze AM and FM communication systems, including modulation, demodulation, multiplexing, and reception.",
+     "nqf": "Skills",
+     "so": [
+      "SO1"
+     ],
+     "pi": [
+      "PI11",
+      "PI13"
+     ],
+     "cond": [],
+     "status": "Modified",
+     "source": "Approved 2.2 (replaced); QAC row 3 (mapping proposed)",
+     "evidence": "Exams, quizzes, homework; receiver-chain analysis in the project"
+    },
+    {
+     "num": "2.3",
+     "text": "Evaluate the characteristics of modulation techniques through simulation and laboratory (including SDR) measurements, and interpret the results.",
+     "nqf": "Skills",
+     "so": [
+      "SO6"
+     ],
+     "pi": [
+      "PI61",
+      "PI62",
+      "PI63",
+      "PI64"
+     ],
+     "cond": [],
+     "status": "Modified",
+     "source": "Approved 2.4; QAC row 5 (\"analytical\" removed)",
+     "evidence": "Lab practical, lab reports, simulation assignments, project measurements"
+    },
+    {
+     "num": "2.4",
+     "text": "Design and implement a software-defined-radio communication system that meets specified requirements, constraints and applicable standards.",
+     "nqf": "Skills",
+     "so": [
+      "SO2"
+     ],
+     "pi": [
+      "PI21",
+      "PI22",
+      "PI23",
+      "PI24"
+     ],
+     "cond": [],
+     "status": "Modified (split)",
+     "source": "Approved 3.1; QAC row 6 (SO2 PI21–24 as proposed)",
+     "evidence": "Major design project and demonstration: FM receiver (reception, demodulation, stereo, RDS decoding) and FM stereo + RDS transmitter on SDR, with design-constraint (safety, societal, cultural), constraint and standards criteria"
+    },
+    {
+     "num": "2.5",
+     "text": "Work effectively as a team member to plan and carry out communication-system laboratory and design-project tasks.",
+     "nqf": "Skills",
+     "so": [
+      "SO5"
+     ],
+     "pi": [
+      "PI51"
+     ],
+     "cond": [],
+     "status": "Split (new)",
+     "source": "Teamwork element of approved 3.1 and 3.2; QAC row 7",
+     "evidence": "Needs individual-contribution evidence (peer or team evaluation, role-based deliverables); none in the approved assessment list"
+    },
+    {
+     "num": "2.6",
+     "text": "Communicate the design and experimental results of communication systems in written and oral form, using appropriate engineering representations adapted to the audience.",
+     "nqf": "Skills",
+     "so": [
+      "SO3"
+     ],
+     "pi": [
+      "PI31",
+      "PI32",
+      "PI33"
+     ],
+     "cond": [],
+     "status": "Modified",
+     "source": "Approved 3.2 (teamwork element moved to 2.5); QAC row 8",
+     "evidence": "Project report, oral presentation, lab reports, demonstration"
+    }
+   ],
+   "flags": [
+    "CLO 2.5 needs an individual-contribution instrument before SO5 stands on its own; PI52 is adopted only if planning or leadership roles are assessed.",
+    "CLO 2.3: confirm that students plan their own measurements (PI61).",
+    "CLO 2.2: PI11 and PI13 are proposed, not stated by the QAC.",
+    "Coding moves design, teamwork and communication to Skills (NQF 2026 areas), so approved 3.1 and 3.2 are renumbered and there is no 3.x CLO."
+   ]
+  }
+ },
+ "position": "For this revision the CC adopts the QAC's one-to-one principle: each CLO is mapped to one Student Outcome, which simplifies mapping and assessment. All 56 QAC proposals already follow it, so no revision is requested merely to keep an extra SO.",
+ "positionNote": "Limitation for the future: restricting each CLO to a single Student Outcome may limit the flexibility to use the same CLO as evidence in different Student Outcome assessment cycles. The CC recommends that this be considered in future assessment planning and curriculum reviews. This is an observation, not a reason to reject the current proposals.",
+ "levelAssignments": {
+  "EE 101": {
+   "PI33": {
+    "level": "I",
+    "reason": "EE101 is an Introduced-level course (all approved PIs are I), and PI33 sits under SO3, whose approved PI31–PI32 are I."
+   }
+  },
+  "EE 332": {
+   "PI23": {
+    "level": "P",
+    "reason": "SO2 is already Practiced in EE332 (PI21 = P); stating stability and performance requirements is a guided design-constraint exercise."
+   }
+  },
+  "EE 351": {
+   "PI22": {
+    "level": "P",
+    "reason": "EE351 is a Practiced-level course (SO2 PI21 = P); the design project applies safety, societal and cultural factors through guided laboratory design, not an independent capstone."
+   },
+   "PI23": {
+    "level": "P",
+    "reason": "Inherits the Practiced level of SO2 PI21 in EE351; constraints are applied in the guided SDR design project."
+   },
+   "PI24": {
+    "level": "P",
+    "reason": "Inherits the Practiced level of SO2 PI21 in EE351; standards are applied in the guided SDR design project."
+   },
+   "PI52": {
+    "level": "P",
+    "reason": "SO5 is Practiced in EE351 (PI51 = P); used only in the QAC proposal scenario (row 7), not in the Chair’s resolution."
+   }
+  }
+ }
+}
