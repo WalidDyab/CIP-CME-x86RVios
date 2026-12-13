@@ -35,7 +35,7 @@
 .review-secondary { background: rgba(255,255,255,.06); color: var(--cyan); }
 .review-primary { background: linear-gradient(135deg,var(--orange),#ffd56e); color: #101522; border-color: transparent; }
 .review-remove { padding: 7px 12px; background: transparent; color: var(--muted); }
-.review-footer { display: flex; justify-content: flex-end; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.review-footer { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .review-error { color: #ffb4a8; font-size: 12px; font-weight: 600; min-height: 15px; }
 .review-invalid { border-color: #ff8978 !important; }
 .review-new-empty { color: var(--muted); font-size: 13px; }
@@ -46,6 +46,21 @@
 .review-method-option { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 8px; align-items: start; color: var(--text); font-size: 12px; line-height: 1.4; cursor: pointer; }
 .review-method-option input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--orange); }
 .review-justification { margin-top: 12px; }
+.review-domain { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; margin-top: 12px; }
+.review-domain .review-field { flex: 0 1 280px; }
+.review-domain select option { background: #162235; color: var(--text); }
+.review-suggested { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.review-suggested strong { color: var(--cyan); }
+.review-domain-change { margin: 10px 0 0; color: #ffd56e; font-size: 13px; }
+.review-note { color: var(--muted); font-size: 13px; }
+.review-comparison-wrap { overflow-x: auto; }
+.review-comparison { width: 100%; border-collapse: collapse; font-size: 12px; }
+.review-comparison th, .review-comparison td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.review-comparison th { color: var(--cyan); }
+.review-status { min-height: 18px; margin: 12px 0 0; color: #ffd56e; font-size: 13px; }
+.review-file { position: relative; display: inline-flex; align-items: center; }
+.review-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.review-file:focus-within { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .so-mapping-definitions { margin-bottom: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.035); }
 .so-mapping-definitions > p { margin: 7px 0 13px; line-height: 1.55; }
 .so-mapping-definitions ul { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; }
