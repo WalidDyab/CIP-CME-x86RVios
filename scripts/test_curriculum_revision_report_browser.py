@@ -195,7 +195,9 @@ def check_mapping(page, base, out, name):
     page.goto(f'{base}/curriculum-revision-summary-term-261-to-262.html')
     page.wait_for_selector('[data-chart="mapping"] table')
     order = page.eval_on_selector_all('#summary [data-chart]', 'els => els.map(e => e.dataset.chart)')
-    assert order == ['changes', 'mapping', 'coverage'], order
+    assert order == ['changes', 'mapping', 'coverage', 'proposals'], order
+    listed = page.eval_on_selector_all('table.proposals tbody tr', 'els => els.map(r => [r.cells[0].textContent, r.cells[1].textContent, r.cells[3].textContent])')
+    assert listed == [[x['course'], x['proposal'], x['reason']] for x in RECORD['not_as_proposed']]
     for electives_on in (False, True):
         page.set_checked('#showElectives', electives_on)
         codes = core + (electives if electives_on else [])
@@ -253,8 +255,9 @@ def main():
             assert page.locator('a[href="clo-revision-report-term-251-to-261.html"]').count() == 1
             page.click('text=View Term 261–262 Revision Report')
             page.wait_for_selector('table.chg-clos')
-            assert len(page.locator('#changeReport h2').all_inner_texts()) == 11
+            assert len(page.locator('#changeReport h2').all_inner_texts()) == 12
             assert page.locator('table.chg-clos').count() == 12
+            assert page.locator('table.chg-proposals tbody tr').count() == len(RECORD['not_as_proposed'])
             summary = dict(page.evaluate("[...document.querySelectorAll('table.chg-summary tbody tr')].map(r => [r.cells[0].textContent, r.cells[1].textContent])"))
             assert summary['Term 261 CLOs in revised courses'] == str(sum(c['clos_before'] for c in RECORD['courses'])), summary
             assert summary['Term 262 CLOs in revised courses'] == str(sum(c['clos_after'] for c in RECORD['courses'])), summary

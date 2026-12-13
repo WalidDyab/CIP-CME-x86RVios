@@ -11,6 +11,9 @@
 .chg-scope th:first-child{width:15%!important}
 .chg-scope th:nth-child(2){width:53%!important}
 .chg-unchanged th:first-child{width:24%!important}
+.chg-proposals th:first-child{width:10%!important}
+.chg-proposals th:nth-child(2){width:31%!important}
+.chg-proposals th:nth-child(3){width:24%!important}
 .report-generator select{min-width:0;width:310px}
 .report-generator label{max-width:100%}
 .report-generator-controls select:disabled,#downloadWord:disabled{opacity:.65}

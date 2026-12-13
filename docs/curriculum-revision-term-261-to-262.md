@@ -2,7 +2,7 @@
 
 Page: `curriculum-vision/curriculum-revision-report-term-261-to-262.html`, linked from Curriculum Vision, with Word export for all revised courses or one course.
 
-The page reads only `data/curriculum_revision_term_261_to_262.json`. The record compares the frozen Term 261 snapshot (`data/ee_curriculum_term261_approved_baseline.json`) with the Term 262 snapshot (`data/ee_curriculum_term262_approved.json`), so later releases do not change it. Justifications (`JUSTIFICATIONS` in the builder) restate the Curriculum Committee review comments in formal wording with final CLO numbers. `FOLLOW_UP` holds the instructor follow-up items.
+The page reads only `data/curriculum_revision_term_261_to_262.json`. The record compares the frozen Term 261 snapshot (`data/ee_curriculum_term261_approved_baseline.json`) with the Term 262 snapshot (`data/ee_curriculum_term262_approved.json`), so later releases do not change it. Justifications (`JUSTIFICATIONS` in the builder) restate the Curriculum Committee review comments in formal wording with final CLO numbers. `FOLLOW_UP` holds the instructor follow-up items, and `NOT_AS_PROPOSED` the QAC proposals not implemented exactly as proposed.
 
 Two corrections made after the first issue are included: PI23 and PI24 on EE 403 CLO 2.2 (instructor confirmation), and the EE 403 SO7 outcome kept in the Values domain as CLO 3.2.
 

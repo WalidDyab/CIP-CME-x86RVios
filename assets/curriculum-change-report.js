@@ -67,6 +67,12 @@
         { p: 'The following are implementation and verification matters for course instructors. They are not conditions on, and do not invalidate, the approval of the Department Curriculum Committee.' },
         { list: record.follow_up }]);
     }
+    const altered = record.not_as_proposed.filter(x => courses.some(c => c.code === x.course));
+    if (altered.length) {
+      add('QAC Proposals Not Implemented Exactly as Proposed', [
+        { p: 'These were not adopted, or were adopted with changes. Other QAC proposals were implemented exactly as proposed, apart from a spelling correction in EE 312 and two indicators later added to EE 403 CLO 2.2 on the instructor’s confirmation.' },
+        { table: { kind: 'proposals', head: ['Course', 'QAC proposal', 'Decision', 'Reason'], rows: altered.map(x => [x.course, x.proposal, [{ text: x.decision, bold: true }, { text: x.result }], x.reason]), widths: [900, 2900, 2300, 3300] } }]);
+    }
     add('Approval Status', [
       { table: { kind: 'approval', head: ['Item', 'Status'], rows: [['Program', 'B.Sc. Electrical Engineering'], ['Curriculum term', to], ['Review status', record.status.review], ['College Curriculum Committee', ''], ['Approval date', ''], ['Institutional Curriculum Committee, if required', ''], ['Approval date', '']], widths: [3800, 5600] } },
       { p: record.status.note }]);

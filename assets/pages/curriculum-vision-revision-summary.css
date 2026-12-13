@@ -72,3 +72,8 @@
 .mapgrid .cell-modified::after { content: '\0394'; color: #7a5b00; }
 .map-totals { margin: 12px 0 0; font-size: 13px; }
 @media (max-width: 900px) { .mapgrid.so { grid-template-columns: minmax(0, 1fr); } }
+table.proposals { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13px; }
+table.proposals th, table.proposals td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; }
+table.proposals th { color: var(--cyan); }
+table.proposals td { vertical-align: top; line-height: 1.5; }
+table.proposals td:first-child { white-space: nowrap; }

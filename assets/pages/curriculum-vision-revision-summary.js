@@ -149,7 +149,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   ];
 
   const [changes, outcomes] = charts.map(c => c.section);
-  root.replaceChildren(tiles(), element('p', `${record.status.review}.`, 'approval'), changes, window.programMappingComparison.section(record, reportFor), outcomes);
+  function proposals() {
+    const section = element('section', undefined, 'panel chart-card');
+    section.dataset.chart = 'proposals';
+    section.append(element('h2', 'QAC Proposals Not Implemented Exactly as Proposed'), element('p', 'These were not adopted, or were adopted with changes. Other QAC proposals were implemented exactly as proposed, apart from a spelling correction in EE 312 and two indicators later added to EE 403 CLO 2.2 on the instructor’s confirmation.', 'chart-lead'));
+    const wrap = element('div', undefined, 'table-scroll'), node = element('table', undefined, 'proposals');
+    const header = node.createTHead().insertRow();
+    ['Course', 'QAC proposal', 'Decision', 'Reason'].forEach(text => header.appendChild(element('th', text)));
+    const body = node.createTBody();
+    record.not_as_proposed.forEach(item => {
+      const tr = body.insertRow();
+      tr.insertCell().appendChild(element('strong', item.course));
+      tr.insertCell().textContent = item.proposal;
+      const decision = tr.insertCell();
+      decision.append(element('strong', item.decision), element('div', item.result));
+      tr.insertCell().textContent = item.reason;
+    });
+    wrap.appendChild(node);
+    section.appendChild(wrap);
+    return section;
+  }
+
+  root.replaceChildren(tiles(), element('p', `${record.status.review}.`, 'approval'), changes, window.programMappingComparison.section(record, reportFor), outcomes, proposals());
   let drawn = 0;
   const redraw = () => {
     const width = Math.floor(charts[0].host.clientWidth);

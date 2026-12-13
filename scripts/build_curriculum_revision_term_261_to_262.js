@@ -111,6 +111,27 @@ const JUSTIFICATIONS = {
     '3.2': 'Wording is effectively unchanged; the SO4 mapping (PI41, PI42) is confirmed and assessed through employer evaluation.'
   }
 };
+// QAC proposals that were not implemented exactly as proposed, with the reason. CLO numbers are Term 262 unless marked.
+const NOT_AS_PROPOSED = [
+  { course: 'EE 403', proposal: 'Omit CLO 1.1.', decision: 'Not adopted', result: 'CLO 1.1 is retained.',
+    reason: 'Without it, fundamental power-system concepts would lose all Knowledge-domain coverage.' },
+  { course: 'EE 403', proposal: 'Move the independent-learning outcome (Term 261 CLO 3.2) from Values to Skills.', decision: 'Not adopted', result: 'It remains in Values as CLO 3.2.',
+    reason: 'The outcome assesses independent, self-directed learning, which belongs to the Values, autonomy and responsibility domain.' },
+  { course: 'EE 351', proposal: 'Reduce the SO1 outcomes to two.', decision: 'Not adopted', result: 'Three outcomes map to SO1 (CLOs 1.1, 2.1 and 2.2).',
+    reason: 'Communication principles, signal and channel analysis, and AM and FM system analysis are distinct competencies.' },
+  { course: 'EE 351', proposal: 'Map the teamwork outcome to PI51 and PI52.', decision: 'Not adopted (PI52)', result: 'CLO 2.5 maps to PI51 only.',
+    reason: 'PI52 applies only if the project rubric assesses planning or leadership roles.' },
+  { course: 'EE 304', proposal: 'CLO 2.1: "Analyze the parameters of various DC and AC machines."', decision: 'Adopted with changes', result: 'Transformers are added to the wording.',
+    reason: 'Transformers would otherwise lose all coverage once Term 261 CLO 1.2 was omitted.' },
+  { course: 'EE 351', proposal: 'Map the communication-principles outcome (CLO 1.1) to PI13.', decision: 'Adopted with changes', result: 'It is mapped to PI11.',
+    reason: 'A Knowledge outcome explains rather than solves; PI13 is carried by CLOs 2.1 and 2.2.' },
+  { course: 'EE 351', proposal: 'Keep two separate outcomes for signal analysis and for channel effects.', decision: 'Adopted with changes', result: 'They are combined into CLO 2.1.',
+    reason: 'Both describe the same competency.' },
+  { course: 'EE 351', proposal: 'Evaluate modulation techniques by "analytical, simulation, or laboratory methods".', decision: 'Adopted with changes', result: 'CLO 2.3 specifies simulation and laboratory (including SDR) measurements.',
+    reason: 'SO6 requires experimental evidence; analytical evaluation belongs to the SO1 outcomes.' },
+  { course: 'EE 351', proposal: 'The wording of the design and communication outcomes.', decision: 'Adopted with changes', result: 'CLOs 2.4 and 2.6 are expanded, with the proposed mappings.',
+    reason: 'The design outcome now states requirements, constraints and standards; the communication outcome covers design and experimental results.' }
+];
 // Follow-up items for course instructors, in final CLO numbers.
 const FOLLOW_UP = [
   'EE 322, CLO 3.1: confirm the teaching strategy and assessment methods, proposed from earlier records, including an explicit ethics case.',
@@ -197,6 +218,7 @@ function build() {
     unchanged_courses: after.curriculum.courses.filter(c => !codes.includes(c.course_code)).map(c => ({ code: c.course_code, title: c.course_title })),
     so_coverage: Object.keys({ ...was, ...now }).sort().map(so => ({ so, before: was[so] || 0, after: now[so] || 0 })),
     follow_up: FOLLOW_UP,
+    not_as_proposed: NOT_AS_PROPOSED,
     // approved course-level PI proficiency levels of both terms, for the program heatmaps
     program_mapping: {
       student_outcomes: Object.fromEntries(Object.entries(after.abet.student_outcomes).map(([so, v]) => [so, v.pis])),
