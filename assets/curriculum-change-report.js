@@ -50,7 +50,7 @@
       : `This report records the revisions from the Term ${from} curriculum to the Term ${to} curriculum of the Undergraduate Electrical Engineering Program: the Course Learning Outcomes (CLOs), their Student Outcome (SO) and Performance Indicator (PI) mappings.` }]);
     if (!one) {
       add('Background', [{ p: `The Term ${from} CLOs were reviewed course by course by the Quality Assurance Committee. The Department Curriculum Committee reviewed each proposal and approved the resulting CLOs.` }]);
-      add('Rationale', [{ p: 'The revisions aim at single, measurable action verbs; clearer alignment of each CLO with one Student Outcome; and removal of duplicated outcomes.' }]);
+      add('Rationale', [{ p: "The curriculum revision was guided by the principle that Course Learning Outcomes (CLOs) should be clearly formulated, measurable, and directly aligned with Student Outcomes (SOs) and Performance Indicators (PIs). The Quality Assurance Committee's review emphasized the use of a single measurable action verb, the consolidation of overlapping outcomes, and the adoption of a one-to-one CLO–SO mapping approach. These revisions aim to simplify assessment, improve the traceability of evidence, and strengthen the consistency between course outcomes and program-level assessment. While one-to-one mapping improves clarity and accountability, it may also limit flexibility in using individual CLOs to assess multiple Student Outcomes across different assessment cycles." }]);
       add('Scope', [{ p: `${courses.length} of ${totals.courses} courses were revised. The other courses have no CLO changes.` },
         { table: { kind: 'scope', head: ['Course', 'Title', `Term ${from} CLOs`, `Term ${to} CLOs`], rows: courses.map(c => [c.code, c.title, String(c.clos_before), String(c.clos_after)]), widths: [1400, 5000, 1500, 1500] } }]);
     }
@@ -182,18 +182,29 @@
     if (!root) return;
     const select = document.getElementById('reportScope'), button = document.getElementById('downloadWord'), status = document.getElementById('reportStatus');
     const report = (text, kind) => { status.textContent = text; status.className = `report-generator-status ${kind}`; };
+    /* Keeps the chosen course in the address and in the link back to the charts. */
+    function showScope(scope) {
+      const link = document.getElementById('summaryLink'), query = scope === 'all' ? '' : `?course=${encodeURIComponent(scope)}`;
+      history.replaceState(null, '', `${location.pathname}${query}`);
+      link.href = `${link.href.split('?')[0]}${query}`;
+      link.textContent = query ? 'Back to Summary and Charts' : 'View Summary and Charts';
+    }
     document.getElementById('printReport').addEventListener('click', () => window.print());
     let record;
     try {
       record = await load(root.dataset.record, 'The revision record');
       checkRecord(record).courses.forEach(c => select.appendChild(new Option(`${c.code} — ${c.title}`, c.code)));
-      render(record, root, 'all');
+      const asked = new URLSearchParams(location.search).get('course');
+      if (record.courses.some(c => c.code === asked)) select.value = asked;
+      render(record, root, select.value);
+      showScope(select.value);
       button.disabled = select.disabled = false;
+      if (select.value !== 'all') [...root.querySelectorAll('h2')].find(h => h.textContent.includes('Detailed CLO Comparison'))?.scrollIntoView();
     } catch (error) {
       report(error.message || 'The report could not be shown.', 'error');
       return;
     }
-    select.addEventListener('change', () => { render(record, root, select.value); report('', ''); });
+    select.addEventListener('change', () => { render(record, root, select.value); showScope(select.value); report('', ''); });
     button.addEventListener('click', async () => {
       button.disabled = true;
       report('Generating Word report...', 'muted');

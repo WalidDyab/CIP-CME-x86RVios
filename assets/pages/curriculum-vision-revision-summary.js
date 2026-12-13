@@ -74,7 +74,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     ].forEach(([id, label, value, note]) => {
       const tile = element('div', undefined, 'tile');
       tile.dataset.tile = id;
-      tile.append(element('span', label, 'tile-label'), element('strong', value), element('span', note, 'tile-note'));
+      const shown = { modified: 'Modified / Renumbered', new: 'New / Split' }[id] || label;
+      tile.append(element('span', shown, 'tile-label'), element('strong', value), element('span', note, 'tile-note'));
       box.appendChild(tile);
     });
     return box;
@@ -84,23 +85,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     .map(c => Object.assign(c, { changed: c.values.slice(0, 4).reduce((a, b) => a + b, 0), total: c.values.reduce((a, b) => a + b, 0) }))
     .sort((a, b) => b.changed - a.changed || a.code.localeCompare(b.code));
 
+  const reportFor = code => `curriculum-revision-report-term-261-to-262.html?course=${encodeURIComponent(code)}`;
+  const selected = new URLSearchParams(location.search).get('course');
+
   function drawChanges(host, width) {
     const left = 58, right = 80, row = 28, height = 16;
     const max = Math.max(...perCourse.map(c => c.total)), unit = (width - left - right) / max;
-    const chart = svg('svg', { width, height: perCourse.length * row, role: 'img', 'aria-label': 'CLO changes in each revised course' });
+    const chart = svg('svg', { width, height: perCourse.length * row, role: 'group', 'aria-label': 'CLO changes in each revised course; each course opens its comparison' });
     perCourse.forEach((course, i) => {
       const y = i * row + (row - height) / 2, middle = y + height / 2 + 4;
-      chart.appendChild(svg('text', { x: 0, y: middle, class: 'axis' }, course.code));
+      // the whole row is the link to that course in the full report
+      const link = svg('a', { href: reportFor(course.code), class: `course-row${course.code === selected ? ' selected' : ''}`, 'data-course': course.code,
+        'aria-label': `${course.code} ${course.title}: ${course.changed} changed. Open the CLO comparison` });
+      chart.appendChild(link);
+      link.appendChild(svg('rect', { x: 0, y: i * row + 1, width, height: row - 2, rx: 6, class: 'hit' }));
+      link.appendChild(svg('text', { x: 0, y: middle, class: 'axis' }, course.code));
       let x = left;
       const last = course.values.reduce((at, v, k) => (v ? k : at), 0);
       course.values.forEach((value, k) => {
         if (!value) return;
         const w = value * unit - (k === last ? 0 : 2);   // 2px of surface between segments
-        chart.appendChild(bar(x, y, w, height, `series-${k}`, k === last, `${course.code}: ${value} ${KINDS[k][0].toLowerCase()}`));
-        if (w >= 16) chart.appendChild(svg('text', { x: x + w / 2, y: middle, class: 'in-bar', 'text-anchor': 'middle' }, value));
+        link.appendChild(bar(x, y, w, height, `series-${k}`, k === last, `${course.code}: ${value} ${KINDS[k][0].toLowerCase()}`));
+        if (w >= 16) link.appendChild(svg('text', { x: x + w / 2, y: middle, class: 'in-bar', 'text-anchor': 'middle' }, value));
         x += value * unit;
       });
-      chart.appendChild(svg('text', { x: x + 6, y: middle, class: 'value' }, `${course.changed} changed`));
+      link.appendChild(svg('text', { x: x + 6, y: middle, class: 'value' }, `${course.changed} changed`));
     });
     host.replaceChildren(chart);
   }
@@ -131,7 +140,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const charts = [
-    card('Where the changes are', 'CLOs in each revised course by type of change, most changed first.', 'changes', drawChanges,
+    card('Where the changes are', 'CLOs in each revised course by type of change, most changed first. Select a course to open its CLO comparison.', 'changes', drawChanges,
       'Counts are comparison rows: a merged or split relationship is counted once. A renumbered CLO is shown as modified and a split CLO as new.',
       table('Show as a table', ['Course', 'Title', ...KINDS.map(([label]) => label)], perCourse.map(c => [c.code, c.title, ...c.values]))),
     card('Coverage of Student Outcomes', `CLOs mapped to each Student Outcome across all ${totals.courses} courses.`, 'coverage', drawCoverage,
@@ -147,4 +156,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   redraw();
   window.addEventListener('resize', redraw);
+  // returning from a course: bring its row back into view
+  const current = root.querySelector('.course-row.selected');
+  if (current) { current.scrollIntoView({ block: 'center' }); current.focus({ preventScroll: true }); }
 });

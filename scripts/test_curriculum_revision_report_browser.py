@@ -96,7 +96,9 @@ def check_summary(page, base, out, name):
     page.goto(f'{base}/index.html')
     page.click('text=View Summary and Charts')
     page.wait_for_selector('[data-chart="coverage"] svg')
-    assert 'one-to-one principle' in page.inner_text('[aria-labelledby="philosophy-title"]')
+    rationale = squash(page.inner_text('.philosophy'))
+    assert rationale.startswith('The curriculum revision was guided') and rationale.endswith('different assessment cycles.')
+    assert page.locator('.tile-label').all_inner_texts()[2::3] == ['Modified / Renumbered', 'New / Split']
     rows_all = [r for c in RECORD['courses'] for r in c['rows']]
     count = lambda rows, *kinds: sum(r['kind'] in kinds for r in rows)
     kinds = [('modified', 'renumbered'), ('merged',), ('omitted',), ('new', 'split'), ('unchanged',)]
@@ -115,6 +117,40 @@ def check_summary(page, base, out, name):
     page.locator('.data-view summary').nth(0).click()
     page.locator('.data-view summary').nth(1).click()
     page.screenshot(path=str(out / f'{name}_summary.png'), full_page=True)
+
+    # every course bar opens that course's comparison in the full report, and the way back keeps the course
+    summary = f'{base}/curriculum-revision-summary-term-261-to-262.html'
+    for i, course in enumerate(RECORD['courses']):
+        code = course['code']
+        page.goto(summary)
+        row = page.locator(f'.course-row[data-course="{code}"]')
+        if i % 2:
+            row.focus()
+            page.keyboard.press('Enter')
+        else:
+            row.click()
+        page.wait_for_selector('table.chg-clos')
+        assert page.input_value('#reportScope') == code and page.locator('table.chg-clos').count() == 1, code
+        assert page.locator('#changeReport h3').inner_text().startswith(code)
+        assert page.evaluate("Math.abs([...document.querySelectorAll('#changeReport h2')].find(h => h.textContent.includes('Detailed')).getBoundingClientRect().top) < 80"), code
+        assert page.inner_text('#summaryLink') == 'Back to Summary and Charts'
+        page.reload()
+        page.wait_for_selector('table.chg-clos')
+        assert page.input_value('#reportScope') == code
+        page.click('#summaryLink')
+        page.wait_for_selector('.course-row.selected')
+        assert page.get_attribute('.course-row.selected', 'data-course') == code
+        assert page.evaluate("document.activeElement.getAttribute('data-course')") == code
+    page.goto(f'{base}/curriculum-revision-report-term-261-to-262.html?course=EE%20999')
+    page.wait_for_selector('table.chg-clos')
+    assert page.input_value('#reportScope') == 'all' and page.locator('table.chg-clos').count() == 12
+    assert page.inner_text('#summaryLink') == 'View Summary and Charts'
+    assert rationale in page_prose(page)                                    # section 3 matches the summary page (and Word, checked above)
+    page.select_option('#reportScope', 'EE 101')
+    assert page.url.endswith('?course=EE%20101')
+    page.go_back()
+    page.goto(summary)
+    page.wait_for_selector('[data-chart="coverage"] svg')
     page.set_viewport_size({'width': 375, 'height': 800})
     page.wait_for_timeout(300)
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'summary scrolls sideways on a phone'

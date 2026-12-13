@@ -19,6 +19,12 @@
 .plot text.value { fill: var(--text); }
 .plot text.in-bar { fill: #08111e; font-weight: 800; }
 .plot path:hover { opacity: .8; }
+.course-row { cursor: pointer; }
+.course-row .hit { fill: transparent; }
+.course-row:hover .hit, .course-row.selected .hit { fill: rgba(255, 255, 255, .07); }
+.course-row:focus { outline: none; }
+.course-row:focus-visible .hit { stroke: var(--cyan); stroke-width: 2; }
+.course-row:hover text.axis { fill: var(--cyan); }
 .series-0 { fill: #338ced; }
 .series-1 { fill: #e76624; }
 .series-2 { fill: #00a888; }
