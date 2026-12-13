@@ -1,0 +1,112 @@
+"""Checks the Term 261 to 262 curriculum revision report and its Word file in Chrome and Edge.
+Run: python scripts/test_curriculum_revision_report_browser.py [folder-for-sample-docx-and-screenshots]
+Uses Playwright and a local static server; no network."""
+import functools
+import json
+import subprocess
+import sys
+import tempfile
+import threading
+import zipfile
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from lxml import etree
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+load = lambda path: json.loads((ROOT / path).read_text(encoding='utf-8'))
+RECORD = load('data/curriculum_revision_term_261_to_262.json')
+BEFORE = load('data/ee_curriculum_term261_approved_baseline.json')['curriculum']['courses']
+AFTER = load('data/ee_curriculum.json')['curriculum']['courses']
+squash = lambda text: ' '.join(text.split())
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def check_record():
+    """Every CLO of every revised course appears exactly once on each side; other courses really are unchanged."""
+    subprocess.run(['node', str(ROOT / 'scripts' / 'build_curriculum_revision_term_261_to_262.js'), '--check'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    revised = {c['code']: c for c in RECORD['courses']}
+    for old, new in zip(BEFORE, AFTER):
+        code = new['course_code']
+        if code not in revised:
+            assert old['clos'] == new['clos'], code
+            continue
+        for side, data in (('before', old), ('after', new)):
+            got = sorted((c['number'], c['text'], tuple(c['so']), tuple(c['pi'])) for r in revised[code]['rows'] for c in r[side])
+            want = sorted((f"{c['clo_number']:.1f}", squash(c['clo_text']), tuple(c['mapped_sos']), tuple(c['pi_codes'])) for c in data['clos'])
+            assert got == want, (code, side)
+    assert len(revised) == 12 and len(RECORD['unchanged_courses']) == 20
+
+
+def docx_tables(path):
+    with zipfile.ZipFile(path) as z:
+        assert z.testzip() is None
+        root = etree.fromstring(z.read('word/document.xml'))
+    text = lambda el: squash(' '.join(''.join(t.text or '' for t in p.iter(W + 't')) for p in el.iter(W + 'p')))
+    return [[[text(c) for c in r.findall(W + 'tc')] for r in t.findall(W + 'tr')] for t in root.iter(W + 'tbl')]
+
+
+def page_tables(page):
+    return page.evaluate("""() => [...document.querySelectorAll('#changeReport table')].map(t => [...t.rows].map(r =>
+        [...r.cells].map(c => (c.children.length ? [...c.children].map(d => d.textContent).join(' ') : c.textContent).replace(/\\s+/g, ' ').trim())))""")
+
+
+def download(page, out, name):
+    with page.expect_download() as got:
+        page.click('#downloadWord')
+    target = out / f'{name}_{got.value.suggested_filename}'
+    got.value.save_as(target)
+    return got.value.suggested_filename, target
+
+
+def main():
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
+    out.mkdir(parents=True, exist_ok=True)
+    check_record()
+    server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f'http://127.0.0.1:{server.server_address[1]}/curriculum-vision'
+    with sync_playwright() as p:
+        for name, channel in (('Chrome', 'chrome'), ('Edge', 'msedge')):
+            browser = p.chromium.launch(channel=channel)
+            page = browser.new_page(accept_downloads=True, viewport={'width': 1280, 'height': 900})
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and 'favicon' not in m.location.get('url', '') else None)
+            page.goto(f'{base}/index.html')
+            assert page.locator('a[href="clo-revision-report-term-251-to-261.html"]').count() == 1
+            page.click('text=View Term 261–262 Revision Report')
+            page.wait_for_selector('table.chg-clos')
+            assert len(page.locator('#changeReport h2').all_inner_texts()) == 11
+            assert page.locator('table.chg-clos').count() == 12
+            summary = dict(page.evaluate("[...document.querySelectorAll('table.chg-summary tbody tr')].map(r => [r.cells[0].textContent, r.cells[1].textContent])"))
+            assert summary['Term 261 CLOs in revised courses'] == str(sum(c['clos_before'] for c in RECORD['courses'])), summary
+            assert summary['Term 262 CLOs in revised courses'] == str(sum(c['clos_after'] for c in RECORD['courses'])), summary
+
+            suggested, target = download(page, out, name)
+            assert suggested == 'Curriculum_Revision_Report_Term_261_to_262.docx'
+            assert docx_tables(target) == [t for t in page_tables(page)], 'Word tables differ from the page'
+            page.screenshot(path=str(out / f'{name}_revision.png'), full_page=True)
+
+            page.select_option('#reportScope', 'EE 351')
+            assert page.locator('table.chg-clos').count() == 1
+            suggested, target = download(page, out, name)
+            assert suggested.startswith('EE351_') and docx_tables(target) == page_tables(page)
+            page.select_option('#reportScope', 'all')
+            page.set_viewport_size({'width': 375, 'height': 800})
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'page scrolls sideways on a phone'
+            browser.close()
+            assert not errors, (name, errors)
+            print(f'{name}: passed')
+    server.shutdown()
+    print(f'outputs: {out}')
+
+
+if __name__ == '__main__':
+    main()

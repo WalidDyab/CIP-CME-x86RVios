@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const G = window.psuSyllabusGenerator, esc = portal.esc, $ = byId;
   const STORE = 'cip.syllabus.v1', LAST_TERM = 'cip.syllabus.lastTerm';
   const TEMPLATE = '../templates/PSU-Course-Syllabus-Template.docx';
-  let data, course, config, suggestions = null;
+  let data, course, config;
   const open = new Set([1]);
   let shown = [];
   const SECTIONS = ['Course and instructor information', 'Curriculum information (read-only)', 'Weekly teaching schedule', 'Assessment schedule', 'Course requirements and policies'];
@@ -19,8 +19,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('main').innerHTML = '<div class="alert">The curriculum data could not be loaded.</div>';
     return;
   }
-  // suggested topic-CLO ticks; without the file the page works as before, with nothing pre-ticked
-  try { suggestions = await portal.loadJSON('../data/topic_clo_suggestions.json'); } catch (e) { suggestions = null; }
   const courses = data.curriculum.courses || [];
   const wanted = portal.getParam('course');
   course = courses.find(c => c.course_code === wanted) || courses[0];
@@ -38,14 +36,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     // a saved schedule is always loaded as saved; only a new one is filled from the curriculum
     if (!saved || !Array.isArray(saved.topics)) {
       const old = saved && saved.schedule_source !== 'suggested' ? fromWeeks(saved.weekly) : [];
-      config.topics = old.length ? old : G.suggestSchedule(course, config.teaching_weeks, suggestions);
+      config.topics = old.length ? old : G.suggestSchedule(course, config.teaching_weeks);
       config.schedule_source = old.length ? 'custom' : 'curriculum';
     }
     config.topics = config.topics.map(r => Object.assign(G.blankTopic(), r, { clos: Array.isArray(r.clos) ? r.clos : [] }));
     delete config.weekly;
   }
   function resetSchedule() {
-    config.topics = G.suggestSchedule(course, config.teaching_weeks, suggestions);
+    config.topics = G.suggestSchedule(course, config.teaching_weeks);
     config.schedule_source = 'curriculum';
     config.curriculum = G.curriculumSnapshot(course);
     save(); render(); status('The schedule was reset to the curriculum topics.');
@@ -113,11 +111,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const codes = (course.clos || []).map(c => G.cloCode(c.clo_number));
     const catalogue = course.course_topics || [];
     const canAllocate = !!G.allocateWeeks(G.suggestSchedule(course, config.teaching_weeks), config.teaching_weeks);
-    const suggested = G.suggestSchedule(course, config.teaching_weeks, suggestions).some(r => r.clos.length)
-      || config.topics.some(r => G.suggestedClos(course, r.title, suggestions).length);
+    const suggested = (course.course_topics || []).some(t => G.suggestedClos(course, t.topic_title).length);
     const intro = !catalogue.length ? 'No curriculum-derived schedule is available: CIP records no course topics for this course. Add your own topics.'
       : (canAllocate ? 'Filled from the curriculum: one row per topic, with suggested weeks.' : 'Filled from the curriculum topics. CIP does not record contact hours for all of them, so no weeks are suggested.')
-        + (suggested ? ' CLO alignment starts from a suggestion to check: it is not an approved mapping. Every field is yours to change.'
+        + (suggested ? ' CLO alignment starts from the mapping recorded in the curriculum. Every field is yours to change.'
           : ' Every field is yours to change; CLO alignment and student tasks are yours to choose.');
     const input = (row, i, key, label, extra) => `<input class="input" data-t="${key}" aria-label="Row ${i + 1} ${label}" value="${esc(row[key])}" ${extra || ''}>`;
     const rows = config.topics.map((r, i) => `<tr data-row="${i}">
@@ -131,8 +128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `<p class="muted">${intro}</p>
       <div class="syl-row syl-plan">${choice('teaching_weeks', 'Teaching weeks', [['14', '14'], ['15', '15'], ['16', '16']])}
         <button type="button" class="btn" id="recalcWeeks"${canAllocate ? '' : ' disabled'}>Recalculate Week Ranges</button>
-        <button type="button" class="btn" id="resetTopics"${catalogue.length ? '' : ' disabled'}>Reset to Curriculum Topics</button>
-        <button type="button" class="btn" id="resetClos"${suggested ? '' : ' disabled'}>Reset Suggested CLO Alignment</button></div>
+        <button type="button" class="btn" id="resetTopics"${catalogue.length ? '' : ' disabled'}>Reset to Curriculum Topics</button>${suggested ? '\n        <button type="button" class="btn" id="resetClos">Reset Suggested CLO Alignment</button>' : ''}</div>
       <div class="table-wrap"><table class="syl-table" id="schedule"><thead><tr><th class="w-weeks">Week(s)</th><th class="w-no">Topic No.</th><th>Course Topic</th><th class="w-hours">Contact Hours</th><th class="w-clos">CLO Alignment</th><th>Student Tasks</th><th class="w-actions"></th></tr></thead><tbody>${rows}</tbody></table></div>
       <button type="button" class="btn" id="addTopic">Add topic row</button>
       <p class="syl-total" id="hoursTotal"></p>`;
@@ -240,12 +236,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   /* ---------- schedule actions ---------- */
   function confirmReset() {
-    if (!confirm('Replace your customised topic schedule with the curriculum topics? Topic numbers, titles, order and contact hours are reloaded from the curriculum, week ranges are recalculated, student tasks are cleared, and CLO selections return to the suggested alignment where CIP has one.')) return;
+    if (!confirm('Replace your customised topic schedule with the curriculum topics? Topic numbers, titles, order and contact hours are reloaded from the curriculum, week ranges are recalculated, student tasks are cleared, and CLO selections return to any alignment recorded in the curriculum.')) return;
     resetSchedule();
   }
   function resetClos() {
     if (!confirm('Replace the CLO selections with the suggested alignment? Rows with no suggestion (for example topics you renamed or added) keep their selections. Everything else is unchanged.')) return;
-    const count = G.applySuggestions(config.topics, course, suggestions);
+    const count = G.applySuggestions(config.topics, course);
     config.schedule_source = 'custom';
     save(); render(); status(`Suggested CLO alignment applied to ${count} of ${config.topics.length} rows.`);
   }

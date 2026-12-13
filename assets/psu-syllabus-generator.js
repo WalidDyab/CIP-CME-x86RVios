@@ -67,32 +67,28 @@
     });
   }
 
-  /* ---------- suggested topic-CLO alignment ----------
-   * A topic's own `clos` in the curriculum wins. Otherwise data/topic_clo_suggestions.json is consulted, by exact topic
-   * title, and only for CLOs whose wording is still the one the suggestion was reviewed against. Nothing else is inferred. */
-  function suggestedClos(course, title, table) {
-    const current = new Map(curriculumSnapshot(course).clos.map(c => [c.code, c.text]));
+  /* ---------- topic-CLO alignment ----------
+   * Only a `clos` list recorded on a curriculum topic is pre-ticked; nothing is inferred. */
+  function suggestedClos(course, title) {
+    const known = new Set(curriculumSnapshot(course).clos.map(c => c.code));
     const topic = (course.course_topics || []).find(t => String(t.topic_title) === title);
-    if (topic && Array.isArray(topic.clos)) return topic.clos.map(cloCode).filter(code => current.has(code));
-    const entry = table && table.courses && table.courses[course.course_code];
-    const match = entry && (entry.topics || []).find(t => t.title === title);
-    return match ? match.clos.filter(code => current.has(code) && current.get(code) === norm(entry.clos[code])) : [];
+    return topic && Array.isArray(topic.clos) ? topic.clos.map(cloCode).filter(code => known.has(code)) : [];
   }
 
-  /** Put the suggestion on every row that has one; rows without one are left as they are. Returns how many had one. */
-  function applySuggestions(rows, course, table) {
+  /** Put the recorded alignment on every row that has one; other rows are left as they are. Returns how many had one. */
+  function applySuggestions(rows, course) {
     let count = 0;
     (rows || []).forEach(row => {
-      const clos = suggestedClos(course, row.title, table);
+      const clos = suggestedClos(course, row.title);
       if (clos.length) { row.clos = clos.slice().sort(); count += 1; }
     });
     return count;
   }
 
-  /** One row per catalogue topic, exactly as recorded, with suggested weeks and CLO alignment where CIP has them. */
-  function suggestSchedule(course, weeks, table) {
+  /** One row per catalogue topic, exactly as recorded, with suggested week ranges where the hours allow it. */
+  function suggestSchedule(course, weeks) {
     const rows = catalogueTopics(course).map(t => Object.assign(blankTopic(), t));
-    applySuggestions(rows, course, table);
+    applySuggestions(rows, course);
     const labels = allocateWeeks(rows, weeks);
     if (labels) rows.forEach((row, i) => { row.weeks = labels[i]; });
     return rows;
