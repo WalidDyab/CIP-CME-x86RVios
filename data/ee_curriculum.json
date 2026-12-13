@@ -2378,53 +2378,53 @@
         "course_topics": [
           {
             "topic_number": 1,
-            "topic_title": "Introduction to communication systems, analog and digital messages, channel effect, modulation and detection",
-            "contact_hours": 9
+            "topic_title": "Introduction to Communication Systems and Signal Representations",
+            "contact_hours": 8
           },
           {
             "topic_number": 2,
-            "topic_title": "Signals and Signal Space",
-            "contact_hours": 9
+            "topic_title": "Fourier Analysis, Signal Transmission, Filtering, and Bandwidth",
+            "contact_hours": 8
           },
           {
             "topic_number": 3,
-            "topic_title": "Signals classification, some important signals, Fourier Series, Fourier Transform, properties of Fourier transform",
-            "contact_hours": 9
+            "topic_title": "Amplitude Modulation: AM, DSB-SC, SSB, and VSB",
+            "contact_hours": 14
           },
           {
             "topic_number": 4,
-            "topic_title": "Analysis and transmission of signals",
-            "contact_hours": 9
+            "topic_title": "Angle Modulation: FM and PM, Generation, Detection, and Bandwidth",
+            "contact_hours": 10
           },
           {
             "topic_number": 5,
-            "topic_title": "signal transmission, signal distortion, ideal versus practical filters, essential bandwidth",
-            "contact_hours": 9
+            "topic_title": "FM Broadcasting Systems: Stereo Multiplexing, RDS, and Receivers",
+            "contact_hours": 10
           },
           {
             "topic_number": 6,
-            "topic_title": "Amplitude modulations and demodulations",
-            "contact_hours": 9
+            "topic_title": "Television Broadcasting: Analog and Digital Television",
+            "contact_hours": 10
           },
           {
             "topic_number": 7,
-            "topic_title": "Baseband vs passband, double-sideband suppressed carrier modulation",
-            "contact_hours": 9
+            "topic_title": "Digital Modulation: BPSK, QPSK, QAM, and Signal Detection",
+            "contact_hours": 6
           },
           {
             "topic_number": 8,
-            "topic_title": "Ordinary AM modulation, single-sideband AM, Quadrature AM, vestigial sideband",
-            "contact_hours": 9
+            "topic_title": "Noise in Communication Systems and Performance Analysis",
+            "contact_hours": 6
           },
           {
             "topic_number": 9,
-            "topic_title": "FDM, Synchronization, superheterodyne receiver",
-            "contact_hours": 9
+            "topic_title": "Software-Defined Radio: Communication-System Simulation and Measurement",
+            "contact_hours": 8
           },
           {
             "topic_number": 10,
-            "topic_title": "False true, relation between FM and PM, bandwidth of angle-modulated waves",
-            "contact_hours": 9
+            "topic_title": "SDR Communication-System Design, Implementation, and Verification",
+            "contact_hours": 10
           }
         ],
         "total_topic_contact_hours": 90,

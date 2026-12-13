@@ -67,9 +67,32 @@
     });
   }
 
-  /** One row per catalogue topic, exactly as recorded, with suggested week ranges where the hours allow it. */
-  function suggestSchedule(course, weeks) {
+  /* ---------- suggested topic-CLO alignment ----------
+   * A topic's own `clos` in the curriculum wins. Otherwise data/topic_clo_suggestions.json is consulted, by exact topic
+   * title, and only for CLOs whose wording is still the one the suggestion was reviewed against. Nothing else is inferred. */
+  function suggestedClos(course, title, table) {
+    const current = new Map(curriculumSnapshot(course).clos.map(c => [c.code, c.text]));
+    const topic = (course.course_topics || []).find(t => String(t.topic_title) === title);
+    if (topic && Array.isArray(topic.clos)) return topic.clos.map(cloCode).filter(code => current.has(code));
+    const entry = table && table.courses && table.courses[course.course_code];
+    const match = entry && (entry.topics || []).find(t => t.title === title);
+    return match ? match.clos.filter(code => current.has(code) && current.get(code) === norm(entry.clos[code])) : [];
+  }
+
+  /** Put the suggestion on every row that has one; rows without one are left as they are. Returns how many had one. */
+  function applySuggestions(rows, course, table) {
+    let count = 0;
+    (rows || []).forEach(row => {
+      const clos = suggestedClos(course, row.title, table);
+      if (clos.length) { row.clos = clos.slice().sort(); count += 1; }
+    });
+    return count;
+  }
+
+  /** One row per catalogue topic, exactly as recorded, with suggested weeks and CLO alignment where CIP has them. */
+  function suggestSchedule(course, weeks, table) {
     const rows = catalogueTopics(course).map(t => Object.assign(blankTopic(), t));
+    applySuggestions(rows, course, table);
     const labels = allocateWeeks(rows, weeks);
     if (labels) rows.forEach((row, i) => { row.weeks = labels[i]; });
     return rows;
@@ -348,8 +371,59 @@
     for (let i = children.length - 2; i >= 0 && emptySpacer(children[i]); i -= 1) body.removeChild(children[i]);
   }
 
+  /** [{ so, pis }] for one CLO: each mapped SO with its own indicators, so the pairing survives layout. */
+  function outcomeMapping(clo, indicators) {
+    const owner = pi => (indicators && indicators[pi] && indicators[pi].so) || `SO${String(pi).charAt(2)}`;
+    const pis = list(clo.pi_codes), sos = list(clo.mapped_sos);
+    const groups = sos.map(so => ({ so, pis: pis.filter(pi => owner(pi) === so) }));
+    const unmatched = pis.filter(pi => !sos.includes(owner(pi)));
+    if (unmatched.length) groups.push({ so: '', pis: unmatched });
+    return groups.length ? groups : [{ so: '', pis: [] }];
+  }
+
+  const OUTCOME_COLUMNS = [['CLO', 700], ['NQF Domain', 1250], ['Course Learning Outcomes', 4600], ['SO', 800], ['Performance Indicator(s)', 2000]];
+
+  /** Section II: the template's two-column domain table becomes CLO / domain / wording / SO / PI, one row per CLO and SO;
+   * a CLO mapped to several SOs spans its rows. The template's borders and header cell formatting are kept. */
+  function outcomesTable(doc, table, clos, indicators) {
+    const [header, ...template] = kids(table, 'tr');
+    template.forEach(row => table.removeChild(row));
+    const grid = kids(table, 'tblGrid')[0];
+    kids(grid).forEach(col => grid.removeChild(col));
+    OUTCOME_COLUMNS.forEach(([, width]) => grid.appendChild(make(doc, 'gridCol', { w: width })));
+    const headerCell = kids(header, 'tc')[0];
+    kids(header, 'tc').forEach(cell => header.removeChild(cell));
+    const setWidth = (cell, width) => all(cell, 'tcW')[0].setAttributeNS(W_NS, 'w:w', String(width));
+    OUTCOME_COLUMNS.forEach(([label, width]) => {
+      const cell = headerCell.cloneNode(true);
+      setWidth(cell, width);
+      setCell(cell, [paragraph(doc, [run(doc, label, { bold: true, size: 20 })], { after: 0 })]);
+      header.appendChild(cell);
+    });
+    const body = (text, column, merge) => {
+      const cell = make(doc, 'tc'), properties = make(doc, 'tcPr');
+      properties.appendChild(make(doc, 'tcW', { w: OUTCOME_COLUMNS[column][1], type: 'dxa' }));
+      if (merge) properties.appendChild(make(doc, 'vMerge', merge === 'start' ? { val: 'restart' } : {}));
+      cell.appendChild(properties);
+      cell.appendChild(paragraph(doc, text ? [run(doc, text, { size: 20, bold: column === 0 })] : [], { after: 0, align: column === 3 ? 'center' : 'left' }));
+      return cell;
+    };
+    clos.forEach(clo => {
+      outcomeMapping(clo, indicators).forEach((group, i, groups) => {
+        const merge = groups.length > 1 ? (i ? 'continue' : 'start') : '';
+        const row = make(doc, 'tr');
+        [cloCode(clo.clo_number), clo.nqf_domain, norm(clo.clo_text)].forEach((text, column) => row.appendChild(body(i ? '' : text, column, merge)));
+        row.appendChild(body(group.so || '\u2014', 3));
+        row.appendChild(body(group.pis.join(', ') || '\u2014', 4));
+        table.appendChild(row);
+      });
+    });
+    repeatHeader(doc, table);
+    keepRowsWhole(doc, table);
+  }
+
   /* ---------- document patching ---------- */
-  function patchBody(doc, course, program, config, final) {
+  function patchBody(doc, course, program, config, final, indicators) {
     const body = all(doc, 'body')[0];
     const small = { size: 20 };
 
@@ -382,17 +456,10 @@
     const description = findParagraph(body, 'I. Course Description');
     insertAfter(description, textBlock(doc, course.course_description, 'Course description', { indent: 567, align: 'both' }));
 
-    // II. course learning outcomes by domain
-    const outcomes = findTable(body, 'Course Learning Outcomes');
+    // II. course learning outcomes with their SO and PI mappings
     const clos = course.clos || [];
-    kids(outcomes, 'tr').slice(1).forEach((row, index) => {
-      const domain = DOMAINS[index];
-      const inDomain = clos.filter(c => c.nqf_domain === domain);
-      setCell(kids(row, 'tc')[1], inDomain.length
-        ? inDomain.map(c => paragraph(doc, [run(doc, `${cloCode(c.clo_number)}  `, { bold: true, size: 22 }), run(doc, norm(c.clo_text), { size: 22 })]))
-        : [paragraph(doc, [run(doc, 'No course learning outcome in this domain.', { size: 22 })])]);
-    });
-    keepRowsWhole(doc, outcomes);
+    outcomesTable(doc, findTable(body, 'Course Learning Outcomes'), clos, indicators);
+    keepWithNext(doc, findParagraph(body, 'II. Course Learning Outcomes'));
 
     // III. topic-based schedule: the template's week table gains a topic-number column and one row per topic
     const schedule = findTable(body, 'UNIT/ TOPIC');
@@ -552,7 +619,7 @@
   }
   const serialize = doc => new XMLSerializer().serializeToString(doc);
 
-  async function generateDocxBlob(course, program, config, templateUrl, mode = 'draft') {
+  async function generateDocxBlob(course, program, config, templateUrl, mode = 'draft', indicators = {}) {
     if (!global.JSZip) throw new ValidationError('the local DOCX ZIP library is unavailable');
     const final = mode === 'final';
     const check = validateConfig(config, course, { mode, program });
@@ -561,7 +628,7 @@
     if (!response.ok) throw new ValidationError(`could not load the syllabus template (${response.status})`);
     const zip = await global.JSZip.loadAsync(await response.arrayBuffer());
     const documentXml = parse(await zip.file('word/document.xml').async('string'));
-    patchBody(documentXml, course, program, config, final);
+    patchBody(documentXml, course, program, config, final, indicators);
     const unfinished = doc => all(doc, 'highlight').length > 0;
     if (final && unfinished(documentXml)) throw new ValidationError('the final syllabus still contains unfilled placeholders');
     zip.file('word/document.xml', serialize(documentXml));
@@ -577,7 +644,7 @@
     return { blob, filename: `${String(course.course_code).replace(/[^A-Za-z0-9]/g, '')}_Course_Syllabus${term}${final ? '' : '_Draft'}.docx`, warnings: check.warnings };
   }
 
-  const api = { CONFIG_SCHEMA, WEEKS, DOMAINS, ValidationError, defaultConfig, curriculumSnapshot, staleReferences, validateConfig, finalIssues, suggestSchedule, allocateWeeks, validWeeks, topicChanges, blankTopic, curriculumHours, scheduleHasContent, teachingWeeks, textbooksOf, referencesOf, generateDocxBlob, cloCode };
+  const api = { CONFIG_SCHEMA, WEEKS, DOMAINS, ValidationError, defaultConfig, curriculumSnapshot, staleReferences, validateConfig, finalIssues, suggestSchedule, suggestedClos, applySuggestions, outcomeMapping, allocateWeeks, validWeeks, topicChanges, blankTopic, curriculumHours, scheduleHasContent, teachingWeeks, textbooksOf, referencesOf, generateDocxBlob, cloCode };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.psuSyllabusGenerator = api;
 }(typeof window !== 'undefined' ? window : globalThis));

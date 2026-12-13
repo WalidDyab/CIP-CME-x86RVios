@@ -1,0 +1,178 @@
+{
+  "schema": "cip-topic-clo-suggestions",
+  "schema_version": 1,
+  "note": "Suggested topic-CLO alignment for instructors to edit. Not an approved curriculum mapping.",
+  "courses": {
+    "EE 351": {
+      "clos": {
+        "1.1": "Explain communication-system principles, including signal representations, transmission characteristics, and modulation and demodulation techniques.",
+        "2.1": "Model and analyze signal transmission through communication channels, including distortion and bandwidth effects, using Fourier methods, filtering, and simulation.",
+        "2.2": "Analyze AM and FM communication systems, including modulation, demodulation, multiplexing, and reception.",
+        "2.3": "Evaluate the characteristics of modulation techniques through simulation and laboratory (including SDR) measurements, and interpret the results.",
+        "2.4": "Design and implement a software-defined-radio communication system that meets specified requirements, constraints and applicable standards.",
+        "2.5": "Work effectively as a team member to plan and carry out communication-system laboratory and design-project tasks.",
+        "2.6": "Communicate the design and experimental results of communication systems in written and oral form, using appropriate engineering representations adapted to the audience."
+      },
+      "topics": [
+        {
+          "title": "Introduction to communication systems, analog and digital messages, channel effect, modulation and detection",
+          "clos": [
+            "1.1"
+          ]
+        },
+        {
+          "title": "Signals and Signal Space",
+          "clos": [
+            "1.1"
+          ]
+        },
+        {
+          "title": "Signals classification, some important signals, Fourier Series, Fourier Transform, properties of Fourier transform",
+          "clos": [
+            "1.1",
+            "2.1"
+          ]
+        },
+        {
+          "title": "Analysis and transmission of signals",
+          "clos": [
+            "2.1"
+          ]
+        },
+        {
+          "title": "signal transmission, signal distortion, ideal versus practical filters, essential bandwidth",
+          "clos": [
+            "2.1"
+          ]
+        },
+        {
+          "title": "Amplitude modulations and demodulations",
+          "clos": [
+            "1.1",
+            "2.2",
+            "2.3",
+            "2.5",
+            "2.6"
+          ]
+        },
+        {
+          "title": "Baseband vs passband, double-sideband suppressed carrier modulation",
+          "clos": [
+            "1.1",
+            "2.2"
+          ]
+        },
+        {
+          "title": "Ordinary AM modulation, single-sideband AM, Quadrature AM, vestigial sideband",
+          "clos": [
+            "1.1",
+            "2.2",
+            "2.3"
+          ]
+        },
+        {
+          "title": "FDM, Synchronization, superheterodyne receiver",
+          "clos": [
+            "2.2"
+          ]
+        },
+        {
+          "title": "False true, relation between FM and PM, bandwidth of angle-modulated waves",
+          "clos": [
+            "1.1",
+            "2.2",
+            "2.3",
+            "2.5",
+            "2.6"
+          ]
+        },
+        {
+          "title": "Introduction to Communication Systems and Signal Representations",
+          "clos": [
+            "1.1"
+          ]
+        },
+        {
+          "title": "Fourier Analysis, Signal Transmission, Filtering, and Bandwidth",
+          "clos": [
+            "1.1",
+            "2.1"
+          ]
+        },
+        {
+          "title": "Amplitude Modulation: AM, DSB-SC, SSB, and VSB",
+          "clos": [
+            "1.1",
+            "2.2",
+            "2.3",
+            "2.5",
+            "2.6"
+          ]
+        },
+        {
+          "title": "Angle Modulation: FM and PM, Generation, Detection, and Bandwidth",
+          "clos": [
+            "1.1",
+            "2.2",
+            "2.3",
+            "2.5",
+            "2.6"
+          ]
+        },
+        {
+          "title": "FM Broadcasting Systems: Stereo Multiplexing, RDS, and Receivers",
+          "clos": [
+            "1.1",
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6"
+          ]
+        },
+        {
+          "title": "Television Broadcasting: Analog and Digital Television",
+          "clos": [
+            "1.1",
+            "2.1",
+            "2.2"
+          ]
+        },
+        {
+          "title": "Digital Modulation: BPSK, QPSK, QAM, and Signal Detection",
+          "clos": [
+            "1.1",
+            "2.3"
+          ]
+        },
+        {
+          "title": "Noise in Communication Systems and Performance Analysis",
+          "clos": [
+            "1.1",
+            "2.1",
+            "2.3"
+          ]
+        },
+        {
+          "title": "Software-Defined Radio: Communication-System Simulation and Measurement",
+          "clos": [
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6"
+          ]
+        },
+        {
+          "title": "SDR Communication-System Design, Implementation, and Verification",
+          "clos": [
+            "2.3",
+            "2.4",
+            "2.5",
+            "2.6"
+          ]
+        }
+      ]
+    }
+  }
+}

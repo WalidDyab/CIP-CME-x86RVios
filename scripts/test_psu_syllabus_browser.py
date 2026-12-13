@@ -25,6 +25,8 @@ if '--curriculum' in ARGS:
     del ARGS[i:i + 2]
 DATA = json.loads(CURRICULUM.read_text(encoding='utf-8'))
 COURSES = {c['course_code']: c for c in DATA['curriculum']['courses']}
+INDICATORS = DATA['abet']['performance_indicators']
+SUGGESTIONS = json.loads((ROOT / 'data' / 'topic_clo_suggestions.json').read_text(encoding='utf-8'))['courses']
 SECTIONS = ['I. Course Description', 'II. Course Learning Outcomes', 'III. Tentative Weekly Course Schedule', 'IV. Student Assessment & Teaching Strategies',
             'V. Course Requirements', 'VI. Schedule of Assessment', 'VII. Learning Resources', 'VIII. Classroom Policies', 'IX. My Assumptions']
 
@@ -74,11 +76,11 @@ def check_common(docx, course, label):
     assert rows(table(root, 'Stakeholder')) == rows(table(template, 'Stakeholder')), (label, 'AI usage table changed')
     info = ' '.join(' '.join(r) for r in rows(table(root, 'Course Code:')))
     assert course['course_code'] in info and course['course_title'] in info, (label, info)
-    # every CLO appears once in its domain row
+    # Section II: one row per CLO and mapped SO, each SO beside its own indicators, wording only on a CLO's first row
     outcome = rows(table(root, 'Course Learning Outcomes'))
-    for clo in course['clos']:
-        row = {'Knowledge': 1, 'Skills': 2, 'Values': 3}[clo['nqf_domain']]
-        assert f"{clo['clo_number']:.1f}" in outcome[row][1] and ' '.join(clo['clo_text'].split()) in outcome[row][1], (label, clo['clo_number'])
+    assert outcome[0] == ['CLO', 'NQF Domain', 'Course Learning Outcomes', 'SO', 'Performance Indicator(s)'], (label, outcome[0])
+    assert outcome[1:] == outcome_rows(course), (label, outcome[1:], outcome_rows(course))
+    assert table(root, 'Course Learning Outcomes').find(f'{W}tr/{W}trPr/{W}tblHeader') is not None, (label, 'header does not repeat')
     methods = rows(table(root, 'Teaching Strategy'))
     for clo in course['clos']:
         row = {'Knowledge': 1, 'Skills': 2, 'Values': 3}[clo['nqf_domain']]
@@ -98,6 +100,27 @@ def check_common(docx, course, label):
         headers = ' '.join(flat(etree.fromstring(z.read(n))) for n in z.namelist() if n.startswith('word/header') and n.endswith('.xml'))
     assert 'Prince Sultan University' in headers
     return root, headers
+
+
+def outcome_rows(course):
+    out = []
+    for clo in course['clos']:
+        sos = clo.get('mapped_sos') or []
+        for i, so in enumerate(sos or ['']):
+            pis = [p for p in clo.get('pi_codes') or [] if INDICATORS[p]['so'] == so]
+            first = [f"{clo['clo_number']:.1f}", clo['nqf_domain'], ' '.join(clo['clo_text'].split())] if i == 0 else ['', '', '']
+            out.append(first + [so or '\u2014', ', '.join(pis) or '\u2014'])
+    return out
+
+
+def suggested(code, title):
+    """The suggestion for a topic, from the data file, while the CLO wording still matches it."""
+    entry = SUGGESTIONS.get(code)
+    if not entry:
+        return []
+    wording = {f"{c['clo_number']:.1f}": ' '.join(c['clo_text'].split()) for c in COURSES[code]['clos']}
+    match = next((t for t in entry['topics'] if t['title'] == title), None)
+    return sorted(c for c in match['clos'] if wording.get(c) == ' '.join(entry['clos'][c].split())) if match else []
 
 
 FILL = {'year_from': '2026', 'year_to': '2027', 'email': 'instructor@example.edu', 'office': 'Office E-000 (test)', 'office_hours': 'Sun 10-11 (test)',
@@ -134,7 +157,7 @@ def expected_rows(code, weeks=15, courses=None):
         if u:
             taken = last
         out.append({'weeks': str(first) if first == last else f'{first}\u2013{last}', 'number': str(t['topic_number']), 'title': t['topic_title'],
-                    'hours': str(t['contact_hours']), 'tasks': '', 'clos': []})
+                    'hours': str(t['contact_hours']), 'tasks': '', 'clos': suggested(code, t['topic_title']) if courses is None else []})
     return out
 
 
@@ -275,8 +298,28 @@ def main():
                 assert schedule(page)[0]['title'] == 'My own wording'
                 weeks_select.select_option('15')
 
-                # reset asks first, then restores the curriculum rows and clears CLOs and tasks
-                page.locator('#schedule tr[data-row="1"] [data-clo]').first.check()
+                # suggested CLO alignment: pre-ticked for EE 351, editable, restored only after confirmation
+                original = expected_rows('EE 351')
+                assert all(r['clos'] for r in original) and schedule(page)[5]['clos'] == original[5]['clos']
+                page.locator('#schedule tr[data-row="2"] [data-clo="2.4"]').check()
+                cell(page, 1, 'title').fill('A topic of my own')
+                page.locator('#schedule tr[data-row="1"] [data-clo="2.2"]').check()
+                edited = schedule(page)
+                page.reload(); page.wait_for_selector('#done1'); open_all(page)
+                assert schedule(page) == edited, 'edited alignment did not survive reopening'
+                dialogs.clear(); answer[0] = False
+                page.click('#resetClos')
+                assert len(dialogs) == 1 and schedule(page) == edited
+                answer[0] = True
+                page.click('#resetClos')
+                now = schedule(page)
+                # suggestion restored on an unrenamed topic; renamed topics (rows 0 and 1) keep the instructor's ticks
+                assert now[2]['clos'] == original[2]['clos'] != edited[2]['clos'] and now[0] == edited[0] and now[1] == edited[1]
+                assert [r['weeks'] for r in now] == [r['weeks'] for r in edited]
+                cell(page, 1, 'title').fill(original[1]['title'])
+
+                # reset asks first, then restores the curriculum rows with suggested CLOs and no tasks
+                page.locator('#schedule tr[data-row="1"] [data-clo="2.2"]').check()
                 cell(page, 1, 'tasks').fill('to be cleared')
                 before = schedule(page)
                 dialogs.clear(); answer[0] = False
@@ -306,12 +349,15 @@ def main():
                 # preview identifies what is missing and jumps to it
                 page.click('#previewOpen')
                 preview = page.inner_text('#previewBody')
-                assert 'required item(s) missing' in preview and '[Instructor email]' in preview and 'Schedule row 1: CLO alignment' in preview
+                assert 'required item(s) missing' in preview and '[Instructor email]' in preview and 'Schedule row 1: CLO alignment' not in preview
+                assert 'Performance Indicator(s)' in page.inner_text('#previewBody') or 'PERFORMANCE INDICATOR(S)' in preview
                 page.locator('#previewBody .syl-jump', has_text='Instructor email').first.click()
                 assert not page.locator('#preview').evaluate('d => d.open')
                 assert page.evaluate('document.activeElement.dataset.f') == 'email'
 
                 # final is refused while essentials are missing; percentages are checked in both modes
+                for box in page.locator('#schedule tr[data-row="0"] [data-clo]:checked').all():
+                    box.uncheck()
                 message = refused(page, 'final')
                 assert 'Semester' in message and 'Schedule row 1: CLO alignment' in message and 'At least one assessment' in message
                 fill_details(page)
@@ -439,7 +485,7 @@ def main():
                 served[0] = revision
                 page.reload(); page.wait_for_selector('#done1'); open_all(page)
                 notice = page.inner_text('#topicsChanged')
-                for wanted in ('title changed', 'Revised first topic', 'contact hours changed from 9 to 12', 'was added', 'Brand new topic'):
+                for wanted in ('title changed', 'Revised first topic', 'contact hours changed from 8 to 12', 'was added', 'Brand new topic'):
                     assert wanted in notice, (wanted, notice)
                 assert schedule(page) == mine
                 page.fill('[data-f="office"]', 'still pending')
@@ -500,8 +546,9 @@ def main():
                     for (const course of data.curriculum.courses) {
                         try {
                             const config = g.defaultConfig(course, '261');
-                            config.topics = g.suggestSchedule(course, '15');
-                            const r = await g.generateDocxBlob(course, data.program_identity, config, '../templates/PSU-Course-Syllabus-Template.docx');
+                            const table = await (await fetch('../data/topic_clo_suggestions.json')).json();
+                            config.topics = g.suggestSchedule(course, '15', table);
+                            const r = await g.generateDocxBlob(course, data.program_identity, config, '../templates/PSU-Course-Syllabus-Template.docx', 'draft', data.abet.performance_indicators);
                             const bytes = new Uint8Array(await r.blob.arrayBuffer()); let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
                             out[course.course_code] = btoa(s);
                         } catch (e) { out[course.course_code] = 'ERROR ' + e.message; }

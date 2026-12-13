@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const G = window.psuSyllabusGenerator, esc = portal.esc, $ = byId;
   const STORE = 'cip.syllabus.v1', LAST_TERM = 'cip.syllabus.lastTerm';
   const TEMPLATE = '../templates/PSU-Course-Syllabus-Template.docx';
-  let data, course, config;
+  let data, course, config, suggestions = null;
   const open = new Set([1]);
   let shown = [];
   const SECTIONS = ['Course and instructor information', 'Curriculum information (read-only)', 'Weekly teaching schedule', 'Assessment schedule', 'Course requirements and policies'];
@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('main').innerHTML = '<div class="alert">The curriculum data could not be loaded.</div>';
     return;
   }
+  // suggested topic-CLO ticks; without the file the page works as before, with nothing pre-ticked
+  try { suggestions = await portal.loadJSON('../data/topic_clo_suggestions.json'); } catch (e) { suggestions = null; }
   const courses = data.curriculum.courses || [];
   const wanted = portal.getParam('course');
   course = courses.find(c => c.course_code === wanted) || courses[0];
@@ -36,14 +38,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     // a saved schedule is always loaded as saved; only a new one is filled from the curriculum
     if (!saved || !Array.isArray(saved.topics)) {
       const old = saved && saved.schedule_source !== 'suggested' ? fromWeeks(saved.weekly) : [];
-      config.topics = old.length ? old : G.suggestSchedule(course, config.teaching_weeks);
+      config.topics = old.length ? old : G.suggestSchedule(course, config.teaching_weeks, suggestions);
       config.schedule_source = old.length ? 'custom' : 'curriculum';
     }
     config.topics = config.topics.map(r => Object.assign(G.blankTopic(), r, { clos: Array.isArray(r.clos) ? r.clos : [] }));
     delete config.weekly;
   }
   function resetSchedule() {
-    config.topics = G.suggestSchedule(course, config.teaching_weeks);
+    config.topics = G.suggestSchedule(course, config.teaching_weeks, suggestions);
     config.schedule_source = 'curriculum';
     config.curriculum = G.curriculumSnapshot(course);
     save(); render(); status('The schedule was reset to the curriculum topics.');
@@ -65,6 +67,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   /* ---------- rendering ---------- */
   const methods = values => (values && values.length ? values.map(esc).join('; ') : '<span class="muted">Not specified in CIP</span>');
+  const indicators = () => (data.abet || {}).performance_indicators || {};
+  /** One line per mapped SO, in the same order in both columns. */
+  const mappingHtml = (clo, key) => G.outcomeMapping(clo, indicators()).map(g => esc((key === 'so' ? g.so : g.pis.join(', ')) || '\u2014')).join('<br>');
   function readonlyHtml() {
     const rows = [
       ['Course', `${course.course_code} — ${course.course_title}`], ['Credit hours', course.credit_hours],
@@ -72,10 +77,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       ['Co-requisite', course.corequisite_text || (course.corequisites || []).join(', ') || 'None'],
       ['Program mission', (data.program_identity || {}).mission || ''], ['Course description', course.course_description || 'Not available in CIP']
     ].map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
-    const clos = (course.clos || []).map(c => `<tr><td data-h="CLO">${esc(G.cloCode(c.clo_number))}</td><td data-h="Domain">${esc(c.nqf_domain)}</td><td data-h="Outcome">${esc(c.clo_text)}</td><td data-h="Teaching">${methods(c.teaching_strategy)}</td><td data-h="Assessment">${methods(c.assessment_methods)}</td></tr>`).join('');
+    const clos = (course.clos || []).map(c => `<tr><td data-h="CLO">${esc(G.cloCode(c.clo_number))}</td><td data-h="Domain">${esc(c.nqf_domain)}</td><td data-h="Outcome">${esc(c.clo_text)}</td><td data-h="SO">${mappingHtml(c, 'so')}</td><td data-h="PI">${mappingHtml(c, 'pis')}</td><td data-h="Teaching">${methods(c.teaching_strategy)}</td><td data-h="Assessment">${methods(c.assessment_methods)}</td></tr>`).join('');
     const books = [...(course.textbooks || []), ...(course.references || [])].map(t => `<li>${esc(t)}</li>`).join('');
     return `<table class="syl-table syl-readonly"><tbody>${rows}</tbody></table>
-      <h3>Course learning outcomes</h3><div class="table-wrap"><table class="syl-table"><thead><tr><th>CLO</th><th>Domain</th><th>Outcome</th><th>Teaching strategies</th><th>Assessment methods</th></tr></thead><tbody>${clos}</tbody></table></div>
+      <h3>Course learning outcomes</h3><div class="table-wrap"><table class="syl-table"><thead><tr><th>CLO</th><th>Domain</th><th>Outcome</th><th>SO</th><th>PI</th><th>Teaching strategies</th><th>Assessment methods</th></tr></thead><tbody>${clos}</tbody></table></div>
       <h3>Textbook and references</h3><ul>${books || '<li class="muted">None recorded</li>'}</ul>`;
   }
   const field = (name, label, attrs) => `<label>${esc(label)}<input class="input" data-f="${name}" autocomplete="off" value="${esc(config[name] || '')}" ${attrs || ''}></label>`;
@@ -108,9 +113,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const codes = (course.clos || []).map(c => G.cloCode(c.clo_number));
     const catalogue = course.course_topics || [];
     const canAllocate = !!G.allocateWeeks(G.suggestSchedule(course, config.teaching_weeks), config.teaching_weeks);
+    const suggested = G.suggestSchedule(course, config.teaching_weeks, suggestions).some(r => r.clos.length)
+      || config.topics.some(r => G.suggestedClos(course, r.title, suggestions).length);
     const intro = !catalogue.length ? 'No curriculum-derived schedule is available: CIP records no course topics for this course. Add your own topics.'
-      : canAllocate ? 'Filled from the curriculum: one row per topic, with suggested weeks. Every field is yours to change; CLO alignment and student tasks are yours to choose.'
-        : 'Filled from the curriculum topics. CIP does not record contact hours for all of them, so no weeks are suggested.';
+      : (canAllocate ? 'Filled from the curriculum: one row per topic, with suggested weeks.' : 'Filled from the curriculum topics. CIP does not record contact hours for all of them, so no weeks are suggested.')
+        + (suggested ? ' CLO alignment starts from a suggestion to check: it is not an approved mapping. Every field is yours to change.'
+          : ' Every field is yours to change; CLO alignment and student tasks are yours to choose.');
     const input = (row, i, key, label, extra) => `<input class="input" data-t="${key}" aria-label="Row ${i + 1} ${label}" value="${esc(row[key])}" ${extra || ''}>`;
     const rows = config.topics.map((r, i) => `<tr data-row="${i}">
       <td class="w-weeks" data-h="Week(s)">${input(r, i, 'weeks', 'weeks')}</td>
@@ -123,7 +131,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `<p class="muted">${intro}</p>
       <div class="syl-row syl-plan">${choice('teaching_weeks', 'Teaching weeks', [['14', '14'], ['15', '15'], ['16', '16']])}
         <button type="button" class="btn" id="recalcWeeks"${canAllocate ? '' : ' disabled'}>Recalculate Week Ranges</button>
-        <button type="button" class="btn" id="resetTopics"${catalogue.length ? '' : ' disabled'}>Reset to Curriculum Topics</button></div>
+        <button type="button" class="btn" id="resetTopics"${catalogue.length ? '' : ' disabled'}>Reset to Curriculum Topics</button>
+        <button type="button" class="btn" id="resetClos"${suggested ? '' : ' disabled'}>Reset Suggested CLO Alignment</button></div>
       <div class="table-wrap"><table class="syl-table" id="schedule"><thead><tr><th class="w-weeks">Week(s)</th><th class="w-no">Topic No.</th><th>Course Topic</th><th class="w-hours">Contact Hours</th><th class="w-clos">CLO Alignment</th><th>Student Tasks</th><th class="w-actions"></th></tr></thead><tbody>${rows}</tbody></table></div>
       <button type="button" class="btn" id="addTopic">Add topic row</button>
       <p class="syl-total" id="hoursTotal"></p>`;
@@ -218,7 +227,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ['Pre-requisite', esc(course.prerequisite_text || (course.prerequisites || []).join(', ') || 'None')], ['Co-requisite', esc(course.corequisite_text || (course.corequisites || []).join(', ') || 'None')], ['On campus or online', val(config.delivery, 'On campus or online')]], 'syl-readonly')}
       <h3>Mission Statement</h3><p>${val(config.mission_source === 'psu' ? config.psu_mission : (data.program_identity || {}).mission, 'Mission statement')}</p>
       <h3>I. Course Description</h3><p>${val(course.course_description, 'Course description')}</p>
-      <h3>II. Course Learning Outcomes</h3>${table(['Domain', 'Outcomes'], G.DOMAINS.map(d => [d, clos.filter(c => c.nqf_domain === d).map(c => esc(`${G.cloCode(c.clo_number)} ${c.clo_text}`)).join('<br>') || 'None in this domain']))}
+      <h3>II. Course Learning Outcomes</h3>${table(['CLO', 'NQF Domain', 'Course Learning Outcomes', 'SO', 'Performance Indicator(s)'], clos.map(c => [esc(G.cloCode(c.clo_number)), esc(c.nqf_domain), esc(c.clo_text), mappingHtml(c, 'so'), mappingHtml(c, 'pis')]))}
       <h3>III. Weekly Course Schedule</h3>${config.topics.length ? table(['Week(s)', 'Topic No.', 'Unit / topic', 'CLOs', 'Student tasks', 'Hours'], config.topics.map(r => [val(r.weeks, 'Week(s)'), esc(r.number), val(r.title, 'Topic'), esc(r.clos.join(', ')), esc(r.tasks).replace(/\n/g, '<br>'), esc(r.hours)])) : `<p>${hl('No topics entered')}</p>`}
       <h3>IV. Student Assessment &amp; Teaching Strategies</h3>${table(['Domain', 'Assessment task', 'Teaching strategy'], G.DOMAINS.map(d => [d, joined(d, 'assessment_methods'), joined(d, 'teaching_strategy')]))}
       <h3>V. Course Requirements</h3><p>${val(config.requirements, 'Course requirements')}</p>
@@ -231,8 +240,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   /* ---------- schedule actions ---------- */
   function confirmReset() {
-    if (!confirm('Replace your customised topic schedule with the curriculum topics? Topic numbers, titles, order and contact hours are reloaded from the curriculum, week ranges are recalculated, and CLO selections and student tasks are cleared.')) return;
+    if (!confirm('Replace your customised topic schedule with the curriculum topics? Topic numbers, titles, order and contact hours are reloaded from the curriculum, week ranges are recalculated, student tasks are cleared, and CLO selections return to the suggested alignment where CIP has one.')) return;
     resetSchedule();
+  }
+  function resetClos() {
+    if (!confirm('Replace the CLO selections with the suggested alignment? Rows with no suggestion (for example topics you renamed or added) keep their selections. Everything else is unchanged.')) return;
+    const count = G.applySuggestions(config.topics, course, suggestions);
+    config.schedule_source = 'custom';
+    save(); render(); status(`Suggested CLO alignment applied to ${count} of ${config.topics.length} rows.`);
   }
   const weeksDiffer = labels => config.topics.some((r, i) => r.weeks !== labels[i]);
   function recalculate() {
@@ -289,6 +304,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const id = e.target.id, rowOf = () => Number(e.target.closest('tr').dataset.row);
     const changed = message => { config.schedule_source = 'custom'; save(); render(); status(message || ''); };
     if (id === 'resetTopics') { confirmReset(); return; }
+    if (id === 'resetClos') { resetClos(); return; }
     if (id === 'recalcWeeks') { recalculate(); return; }
     if (id === 'addTopic') { config.topics.push(G.blankTopic()); changed(); return; }
     if (e.target.dataset.move !== undefined) {
@@ -338,7 +354,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           throw new Error(`a final syllabus still needs ${shown.length} item(s), listed below. Choose Draft to download it with placeholders.`);
         }
       }
-      const result = await G.generateDocxBlob(course, data.program_identity, config, TEMPLATE, mode);
+      const result = await G.generateDocxBlob(course, data.program_identity, config, TEMPLATE, mode, indicators());
       const link = document.createElement('a');
       link.href = URL.createObjectURL(result.blob); link.download = result.filename; link.hidden = true;
       document.body.appendChild(link); link.click(); link.remove();
