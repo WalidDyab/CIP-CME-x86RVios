@@ -9,7 +9,7 @@
  },
  "source": {
   "from": "data/ee_curriculum_term261_approved_baseline.json",
-  "to_commit": "768bed8"
+  "to": "data/ee_curriculum_term262_approved.json"
  },
  "totals": {
   "courses": 32,
@@ -1882,7 +1882,7 @@
      "comment": "A single SO1 mapping reflects the analytical nature of per-phase and per-unit analysis; design is addressed by CLO 2.2."
     },
     {
-     "kind": "unchanged",
+     "kind": "modified",
      "before": [
       {
        "number": "2.2",
@@ -1907,12 +1907,14 @@
        ],
        "pi": [
         "PI21",
-        "PI22"
+        "PI22",
+        "PI23",
+        "PI24"
        ]
       }
      ],
      "from": [],
-     "comment": ""
+     "comment": "PI23 and PI24 are added, the course instructor having confirmed that the assessment covers design constraints and engineering standards."
     },
     {
      "kind": "modified",
@@ -1954,39 +1956,6 @@
      "kind": "modified",
      "before": [
       {
-       "number": "3.2",
-       "domain": "Values",
-       "text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
-       "so": [
-        "SO7"
-       ],
-       "pi": [
-        "PI71",
-        "PI72"
-       ]
-      }
-     ],
-     "after": [
-      {
-       "number": "2.4",
-       "domain": "Skills",
-       "text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
-       "so": [
-        "SO7"
-       ],
-       "pi": [
-        "PI71",
-        "PI72"
-       ]
-      }
-     ],
-     "from": [],
-     "comment": "Wording and SO7 mapping are unchanged; the outcome is reclassified from the Values domain to the Skills domain."
-    },
-    {
-     "kind": "modified",
-     "before": [
-      {
        "number": "3.1",
        "domain": "Values",
        "text": "Demonstrate effective technical communication of power system analysis and results.",
@@ -2015,6 +1984,39 @@
      ],
      "from": [],
      "comment": "Replaces technical communication with ethical and professional responsibility, consistent with the SO4 mapping (PI41, PI42)."
+    },
+    {
+     "kind": "unchanged",
+     "before": [
+      {
+       "number": "3.2",
+       "domain": "Values",
+       "text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
+       "so": [
+        "SO7"
+       ],
+       "pi": [
+        "PI71",
+        "PI72"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "number": "3.2",
+       "domain": "Values",
+       "text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
+       "so": [
+        "SO7"
+       ],
+       "pi": [
+        "PI71",
+        "PI72"
+       ]
+      }
+     ],
+     "from": [],
+     "comment": ""
     }
    ]
   },
@@ -2681,10 +2683,909 @@
  ],
  "follow_up": [
   "EE 322, CLO 3.1: confirm the teaching strategy and assessment methods, proposed from earlier records, including an explicit ethics case.",
-  "EE 403, CLO 2.4: verify that teaching and assessment reflect its classification in the Skills domain.",
   "EE 231 (CLO 2.5), EE 305 (CLOs 2.5 and 2.6) and EE 492 (CLO 2.2): verify the NQF domain of each new CLO.",
   "EE 351, CLOs 2.1 and 2.5: confirm the combined teaching and assessment methods, and apply an individual-contribution assessment for CLO 2.5.",
   "EE 351: verify the performance-indicator selections during implementation (PI61; PI11 and PI13 for CLO 2.2; and PI52, to be added only if planning or leadership roles are assessed).",
   "EE 305, CLO 1.1: the outcome still maps to two Student Outcomes; review the mapping in the next assessment cycle."
- ]
+ ],
+ "program_mapping": {
+  "student_outcomes": {
+   "SO1": [
+    "PI11",
+    "PI12",
+    "PI13"
+   ],
+   "SO2": [
+    "PI21",
+    "PI22",
+    "PI23",
+    "PI24"
+   ],
+   "SO3": [
+    "PI31",
+    "PI32",
+    "PI33"
+   ],
+   "SO4": [
+    "PI41",
+    "PI42"
+   ],
+   "SO5": [
+    "PI51",
+    "PI52"
+   ],
+   "SO6": [
+    "PI61",
+    "PI62",
+    "PI63",
+    "PI64"
+   ],
+   "SO7": [
+    "PI71",
+    "PI72"
+   ]
+  },
+  "courses": [
+   {
+    "code": "EE 101",
+    "title": "Computer Programming for Engineering",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "I",
+     "PI12": "I",
+     "PI31": "I",
+     "PI32": "I"
+    },
+    "after": {
+     "PI11": "I",
+     "PI12": "I",
+     "PI31": "I",
+     "PI32": "I",
+     "PI33": "I"
+    }
+   },
+   {
+    "code": "EE 201",
+    "title": "Introduction to Circuits",
+    "required_or_elective": "Required",
+    "before": {
+     "PI13": "I",
+     "PI41": "I",
+     "PI42": "I",
+     "PI51": "I",
+     "PI62": "I",
+     "PI63": "I",
+     "PI64": "I"
+    },
+    "after": {
+     "PI13": "I",
+     "PI41": "I",
+     "PI42": "I",
+     "PI51": "I",
+     "PI62": "I",
+     "PI63": "I",
+     "PI64": "I"
+    }
+   },
+   {
+    "code": "EE 211",
+    "title": "Electronic Fundamentals",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "I",
+     "PI22": "I",
+     "PI23": "I",
+     "PI24": "I",
+     "PI31": "I",
+     "PI32": "I",
+     "PI33": "I",
+     "PI51": "I",
+     "PI62": "I",
+     "PI63": "I",
+     "PI64": "I"
+    },
+    "after": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "I",
+     "PI22": "I",
+     "PI23": "I",
+     "PI24": "I",
+     "PI51": "I",
+     "PI63": "I",
+     "PI64": "I"
+    }
+   },
+   {
+    "code": "EE 221",
+    "title": "Logic Design",
+    "required_or_elective": "Required",
+    "before": {
+     "PI13": "I",
+     "PI22": "I",
+     "PI23": "I",
+     "PI24": "I",
+     "PI51": "I",
+     "PI62": "I",
+     "PI63": "I"
+    },
+    "after": {
+     "PI13": "I",
+     "PI22": "I",
+     "PI23": "I",
+     "PI24": "I",
+     "PI51": "I",
+     "PI62": "I",
+     "PI63": "I"
+    }
+   },
+   {
+    "code": "EE 231",
+    "title": "Signals and Systems",
+    "required_or_elective": "Required",
+    "before": {
+     "PI13": "I",
+     "PI63": "I",
+     "PI64": "I",
+     "PI71": "I"
+    },
+    "after": {
+     "PI13": "I",
+     "PI63": "I",
+     "PI64": "I",
+     "PI71": "I"
+    }
+   },
+   {
+    "code": "EE 202",
+    "title": "Circuit Analysis",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "I",
+     "PI12": "I",
+     "PI13": "I",
+     "PI63": "I",
+     "PI64": "I",
+     "PI71": "I"
+    },
+    "after": {
+     "PI11": "I",
+     "PI12": "I",
+     "PI13": "I",
+     "PI63": "I",
+     "PI64": "I",
+     "PI71": "I"
+    }
+   },
+   {
+    "code": "EE 312",
+    "title": "Electronic Engineering",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "I",
+     "PI22": "I",
+     "PI63": "P",
+     "PI64": "P"
+    },
+    "after": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "I",
+     "PI22": "I",
+     "PI63": "P",
+     "PI64": "P"
+    }
+   },
+   {
+    "code": "EE 322",
+    "title": "Microprocessors Design",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI31": "P",
+     "PI32": "P",
+     "PI33": "P",
+     "PI41": "I",
+     "PI42": "I",
+     "PI51": "P",
+     "PI52": "P",
+     "PI61": "P",
+     "PI62": "P",
+     "PI63": "P",
+     "PI64": "P",
+     "PI71": "P",
+     "PI72": "P"
+    },
+    "after": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI41": "I",
+     "PI42": "I",
+     "PI61": "P",
+     "PI62": "P",
+     "PI63": "P",
+     "PI64": "P"
+    }
+   },
+   {
+    "code": "EE 341",
+    "title": "Electromagnetics Fundamental",
+    "required_or_elective": "Required",
+    "before": {
+     "PI13": "P",
+     "PI31": "P",
+     "PI32": "P",
+     "PI33": "P",
+     "PI71": "P"
+    },
+    "after": {
+     "PI13": "P",
+     "PI31": "P",
+     "PI32": "P",
+     "PI33": "P",
+     "PI71": "P"
+    }
+   },
+   {
+    "code": "EE 332",
+    "title": "Control Systems",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI63": "P",
+     "PI64": "P"
+    },
+    "after": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI23": "P",
+     "PI63": "P",
+     "PI64": "P"
+    }
+   },
+   {
+    "code": "EE 351",
+    "title": "Communication Systems",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI31": "P",
+     "PI32": "P",
+     "PI33": "P",
+     "PI51": "P",
+     "PI61": "P",
+     "PI62": "P",
+     "PI63": "P",
+     "PI64": "P"
+    },
+    "after": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI31": "P",
+     "PI32": "P",
+     "PI33": "P",
+     "PI51": "P",
+     "PI61": "P",
+     "PI62": "P",
+     "PI63": "P",
+     "PI64": "P"
+    }
+   },
+   {
+    "code": "EE 305",
+    "title": "Power Electronics",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI31": "P",
+     "PI32": "P",
+     "PI33": "P",
+     "PI41": "I",
+     "PI42": "I",
+     "PI51": "P",
+     "PI52": "I",
+     "PI61": "P",
+     "PI62": "P",
+     "PI63": "P",
+     "PI64": "P",
+     "PI71": "P",
+     "PI72": "P"
+    },
+    "after": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI31": "P",
+     "PI32": "P",
+     "PI33": "P",
+     "PI51": "P",
+     "PI52": "I",
+     "PI61": "P",
+     "PI62": "P",
+     "PI63": "P",
+     "PI64": "P"
+    }
+   },
+   {
+    "code": "EE 304",
+    "title": "Electrical Machines",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI71": "P",
+     "PI72": "P"
+    },
+    "after": {
+     "PI11": "P",
+     "PI12": "P",
+     "PI13": "P",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI71": "P",
+     "PI72": "P"
+    }
+   },
+   {
+    "code": "EE 403",
+    "title": "Power Systems",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI41": "P",
+     "PI42": "P",
+     "PI71": "P",
+     "PI72": "P"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "P",
+     "PI22": "P",
+     "PI23": "P",
+     "PI24": "P",
+     "PI41": "P",
+     "PI42": "P",
+     "PI71": "P",
+     "PI72": "P"
+    }
+   },
+   {
+    "code": "EE 490",
+    "title": "Senior Design Project",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI22": "M",
+     "PI23": "M",
+     "PI24": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "M",
+     "PI42": "M",
+     "PI51": "M",
+     "PI52": "M",
+     "PI61": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI22": "M",
+     "PI23": "M",
+     "PI24": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "M",
+     "PI42": "M",
+     "PI51": "M",
+     "PI52": "M",
+     "PI61": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 492",
+    "title": "Cooperative Training",
+    "required_or_elective": "Required",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "M",
+     "PI42": "M",
+     "PI51": "M",
+     "PI52": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "M",
+     "PI42": "M",
+     "PI51": "M",
+     "PI52": "M",
+     "PI71": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 414",
+    "title": "Electrical and Electronic Measurements",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI13": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M"
+    },
+    "after": {
+     "PI13": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M"
+    }
+   },
+   {
+    "code": "EE 415",
+    "title": "Opto-Electronics",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI13": "M",
+     "PI21": "M"
+    },
+    "after": {
+     "PI13": "M",
+     "PI21": "M"
+    }
+   },
+   {
+    "code": "EE 416",
+    "title": "VLSI Circuits Design",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI22": "M",
+     "PI23": "M",
+     "PI24": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "M",
+     "PI42": "M",
+     "PI71": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI22": "M",
+     "PI23": "M",
+     "PI24": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "M",
+     "PI42": "M",
+     "PI71": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 417",
+    "title": "Communication Electronics",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI13": "M",
+     "PI21": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI13": "M",
+     "PI21": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 423",
+    "title": "Data Communication Networks",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 424",
+    "title": "Digital Communications",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI13": "M",
+     "PI21": "M"
+    },
+    "after": {
+     "PI13": "M",
+     "PI21": "M"
+    }
+   },
+   {
+    "code": "EE 425",
+    "title": "Wireless Communications Systems",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI13": "M",
+     "PI21": "M"
+    },
+    "after": {
+     "PI13": "M",
+     "PI21": "M"
+    }
+   },
+   {
+    "code": "EE 426",
+    "title": "Antenna and wave propagation",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI22": "M",
+     "PI23": "M",
+     "PI24": "M",
+     "PI41": "M",
+     "PI42": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI22": "M",
+     "PI23": "M",
+     "PI24": "M",
+     "PI41": "M",
+     "PI42": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M"
+    }
+   },
+   {
+    "code": "EE 433",
+    "title": "Mechatronics",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI21": "M",
+     "PI31": "M",
+     "PI32": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI21": "M",
+     "PI31": "M",
+     "PI32": "M"
+    }
+   },
+   {
+    "code": "EE 434",
+    "title": "PLC Microcontrollers",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI61": "P",
+     "PI62": "P",
+     "PI63": "P",
+     "PI64": "P",
+     "PI71": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI61": "P",
+     "PI62": "P",
+     "PI63": "P",
+     "PI64": "P",
+     "PI71": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 435",
+    "title": "Robotics and Automation",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "P",
+     "PI42": "P",
+     "PI51": "M",
+     "PI52": "M",
+     "PI61": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "P",
+     "PI42": "P",
+     "PI51": "M",
+     "PI52": "M",
+     "PI61": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 436",
+    "title": "Artifitial Intellegince",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "P",
+     "PI42": "P",
+     "PI61": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI41": "P",
+     "PI42": "P",
+     "PI61": "M",
+     "PI62": "M",
+     "PI63": "M",
+     "PI64": "M",
+     "PI71": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 442",
+    "title": "Digital Signal Processing",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI13": "M",
+     "PI21": "M"
+    },
+    "after": {
+     "PI13": "M",
+     "PI21": "M"
+    }
+   },
+   {
+    "code": "EE 454",
+    "title": "Power System Planning",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI13": "M",
+     "PI21": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI13": "M",
+     "PI21": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI72": "M"
+    }
+   },
+   {
+    "code": "EE 456",
+    "title": "Renewable Energy Engineering",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI71": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI71": "M"
+    }
+   },
+   {
+    "code": "EE 499",
+    "title": "Special Topics In Electrical and Electronics Engineering",
+    "required_or_elective": "Elective",
+    "before": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI71": "M",
+     "PI72": "M"
+    },
+    "after": {
+     "PI11": "M",
+     "PI12": "M",
+     "PI13": "M",
+     "PI21": "M",
+     "PI31": "M",
+     "PI32": "M",
+     "PI33": "M",
+     "PI71": "M",
+     "PI72": "M"
+    }
+   }
+  ]
+ }
 }

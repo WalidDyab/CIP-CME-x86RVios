@@ -148,7 +148,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       table('Show as a table', ['Student Outcome', `Term ${from}`, `Term ${to}`, 'Change'], coverage.map(s => [s.so, s.before, s.after, signed(s.after - s.before)])))
   ];
 
-  root.replaceChildren(tiles(), element('p', `${record.status.review}.`, 'approval'), ...charts.map(c => c.section));
+  const [changes, outcomes] = charts.map(c => c.section);
+  root.replaceChildren(tiles(), element('p', `${record.status.review}.`, 'approval'), changes, window.programMappingComparison.section(record, reportFor), outcomes);
   let drawn = 0;
   const redraw = () => {
     const width = Math.floor(charts[0].host.clientWidth);

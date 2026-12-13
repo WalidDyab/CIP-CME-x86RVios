@@ -2973,7 +2973,9 @@
             ],
             "pi_codes": [
               "PI21",
-              "PI22"
+              "PI22",
+              "PI23",
+              "PI24"
             ],
             "teaching_strategy": [
               "Design- and Project-Based Learning",
@@ -3012,28 +3014,6 @@
             ]
           },
           {
-            "clo_number": 2.4,
-            "nqf_domain": "Skills",
-            "clo_text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
-            "mapped_sos": [
-              "SO7"
-            ],
-            "pi_codes": [
-              "PI71",
-              "PI72"
-            ],
-            "teaching_strategy": [
-              "Independent/Self-Directed Learning",
-              "Guided Problem Solving and Tutorials"
-            ],
-            "assessment_methods": [
-              "Prototype/System Demonstration",
-              "Homework and Classwork Assignments",
-              "Quizzes",
-              "Major and Final Exams"
-            ]
-          },
-          {
             "clo_number": 3.1,
             "nqf_domain": "Values",
             "clo_text": "Evaluate ethical and professional responsibilities in power systems engineering practices.",
@@ -3055,6 +3035,28 @@
               "Oral Technical Presentation",
               "Major and Final Exams",
               "Design Project Assignment"
+            ]
+          },
+          {
+            "clo_number": 3.2,
+            "nqf_domain": "Values",
+            "clo_text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
+            "mapped_sos": [
+              "SO7"
+            ],
+            "pi_codes": [
+              "PI71",
+              "PI72"
+            ],
+            "teaching_strategy": [
+              "Independent/Self-Directed Learning",
+              "Guided Problem Solving and Tutorials"
+            ],
+            "assessment_methods": [
+              "Prototype/System Demonstration",
+              "Homework and Classwork Assignments",
+              "Quizzes",
+              "Major and Final Exams"
             ]
           }
         ],

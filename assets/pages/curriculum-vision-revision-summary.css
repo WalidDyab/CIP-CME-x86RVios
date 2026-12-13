@@ -40,3 +40,35 @@
 .summary-status { color: var(--muted); }
 .philosophy { margin: 10px 0 0; line-height: 1.7; }
 @media (max-width: 600px) { .chart-card { padding: 16px; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Program heatmaps: cell colours come from portal.css; these add the before/after layout and change markers. */
+.mapbar { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin: 4px 0 12px; font-size: 13px; }
+.level-toggle { display: inline-flex; align-items: center; gap: 8px; }
+.level-toggle button { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: 700 12px var(--sans); cursor: pointer; }
+.level-toggle button[aria-pressed="true"] { border-color: var(--orange); background: rgba(242, 162, 58, .18); }
+.electives-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.electives-toggle input { width: 16px; height: 16px; accent-color: var(--orange); }
+.map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--muted); }
+.lg { display: inline-block; min-width: 22px; margin-left: 10px; padding: 0 4px; border: 1px solid #333; background: #fff; color: #111; text-align: center; font-weight: 700; }
+.map-legend .lg:first-child { margin-left: 0; }
+.lg-g { box-shadow: inset 0 0 0 2px #1faa59; }
+.lg-l { box-shadow: inset 0 0 0 2px #e5534b; }
+.lg-m { box-shadow: inset 0 0 0 2px #d9a400; }
+.mapgrid { display: grid; gap: 16px; align-items: start; }
+.mapgrid.so { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mapgrid.pi { grid-template-columns: minmax(0, 1fr); }
+.mapgrid h3 { margin: 0; font-size: 15px; }
+.mapgrid .heatmap-wrap { max-height: none; }
+.mapgrid .heatmap-table th, .mapgrid .heatmap-table td { height: 28px; padding: 3px 4px; }
+.mapgrid .course-column { width: 68px; min-width: 68px; }
+.mapgrid .course-column a { color: #0b4f8a; font-weight: 800; }
+.mapgrid tr.rev td.course-column { box-shadow: inset 4px 0 0 #f2a23a; }
+.mapgrid td { position: relative; }
+.mapgrid .cell-gained { box-shadow: inset 0 0 0 3px #1faa59; }
+.mapgrid .cell-lost { box-shadow: inset 0 0 0 3px #e5534b; background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(229, 83, 75, .28) 5px 7px); }
+.mapgrid .cell-modified { box-shadow: inset 0 0 0 3px #d9a400; }
+.mapgrid .cell-gained::after, .mapgrid .cell-lost::after, .mapgrid .cell-modified::after { position: absolute; top: 0; right: 2px; font-size: 10px; font-weight: 900; line-height: 1; }
+.mapgrid .cell-gained::after { content: '+'; color: #0a5f33; }
+.mapgrid .cell-lost::after { content: '\2212'; color: #a31f19; }
+.mapgrid .cell-modified::after { content: '\0394'; color: #7a5b00; }
+.map-totals { margin: 12px 0 0; font-size: 13px; }
+@media (max-width: 900px) { .mapgrid.so { grid-template-columns: minmax(0, 1fr); } }

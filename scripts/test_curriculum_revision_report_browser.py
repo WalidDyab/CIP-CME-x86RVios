@@ -20,7 +20,8 @@ W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 load = lambda path: json.loads((ROOT / path).read_text(encoding='utf-8'))
 RECORD = load('data/curriculum_revision_term_261_to_262.json')
 BEFORE = load('data/ee_curriculum_term261_approved_baseline.json')['curriculum']['courses']
-AFTER = load('data/ee_curriculum.json')['curriculum']['courses']
+# the report is frozen at this snapshot of the approved Term 262 curriculum
+AFTER = load('data/ee_curriculum_term262_approved.json')['curriculum']['courses']
 squash = lambda text: ' '.join(text.split())
 
 
@@ -158,6 +159,80 @@ def check_summary(page, base, out, name):
     page.set_viewport_size({'width': 1280, 'height': 900})
 
 
+def check_mapping(page, base, out, name):
+    """Both heatmaps against the two approved snapshots, computed here independently of the page."""
+    curriculum = load('data/ee_curriculum_term261_approved_baseline.json')
+    old = {c['course_code']: c for c in curriculum['curriculum']['courses']}
+    released = load('data/ee_curriculum_term262_approved.json')
+    new = {c['course_code']: c for c in released['curriculum']['courses']}
+    so_pis = {k: v['pis'] for k, v in released['abet']['student_outcomes'].items()}
+    core = [c for c in new if new[c]['required_or_elective'] != 'Elective']
+    electives = [c for c in new if c not in core]
+    revised = [c['code'] for c in RECORD['courses']]
+
+    # the levels on the maps are the approved ones, and they agree with the CLO mappings shown in the report
+    for c in RECORD['courses']:
+        for side, source in (('before', old), ('after', new)):
+            mapped = {pi for row in c['rows'] for clo in row[side] for pi in clo['pi']}
+            extra = set(source[c['code']]['pi_levels']) - mapped
+            assert mapped <= set(source[c['code']]['pi_levels']), (c['code'], side)
+            assert not extra or (c['code'] == 'EE 403' and extra <= {'PI13', 'PI23', 'PI24'}), (c['code'], side, extra)
+
+    def expected(level, codes):
+        columns = list(so_pis) if level == 'so' else [p for pis in so_pis.values() for p in pis]
+        def value(course, column):
+            levels = course.get('pi_levels') or {}
+            found = [levels[p] for p in (so_pis[column] if level == 'so' else [column]) if p in levels]
+            return min(found, key='IPM'.index) if found else ''
+        before = {c: [value(old[c], x) for x in columns] for c in codes}
+        after = {c: [value(new[c], x) for x in columns] for c in codes}
+        marks = {c: ['' if a == b else 'gained' if not a else 'lost' if not b else 'modified' for a, b in zip(before[c], after[c])] for c in codes}
+        return columns, before, after, marks
+
+    read_map = """side => Object.fromEntries([...document.querySelectorAll(`table[data-map="${side}"] tbody tr[data-course]`)].map(r => [r.dataset.course,
+        [...r.cells].slice(1).map(td => [td.textContent, (td.className.match(/cell-(gained|lost|modified)/) || [, ''])[1]])]))"""
+
+    page.goto(f'{base}/curriculum-revision-summary-term-261-to-262.html')
+    page.wait_for_selector('[data-chart="mapping"] table')
+    order = page.eval_on_selector_all('#summary [data-chart]', 'els => els.map(e => e.dataset.chart)')
+    assert order == ['changes', 'mapping', 'coverage'], order
+    for electives_on in (False, True):
+        page.set_checked('#showElectives', electives_on)
+        codes = core + (electives if electives_on else [])
+        for level in ('so', 'pi'):
+            page.click(f'[data-level="{level}"]')
+            columns, before, after, marks = expected(level, codes)
+            got_before, got_after = page.evaluate(read_map, 'before'), page.evaluate(read_map, 'after')
+            assert list(got_before) == codes and list(got_after) == codes, (list(got_before), codes)
+            assert {c: [v for v, _ in got_before[c]] for c in codes} == before, level
+            assert {c: [v for v, _ in got_after[c]] for c in codes} == after, level
+            assert {c: [m for _, m in got_after[c]] for c in codes} == marks, level
+            assert not any(m for c in codes for _, m in got_before[c])
+            count = lambda kind: sum(row.count(kind) for row in marks.values())
+            totals = page.inner_text('.map-totals')
+            assert f"{count('gained')} added, {count('lost')} removed, {count('modified')} with a changed level" in totals, totals
+            assert page.locator('.elective-separator').count() == (2 if electives_on else 0)
+            if not electives_on:
+                page.locator('[data-chart="mapping"]').screenshot(path=str(out / f'{name}_mapping_{level}.png'))
+                print(f'  {level}: {totals}')
+    # electives were not revised: no markers on them
+    assert all(not m for c in electives for m in expected('pi', [c])[3][c])
+    page.set_checked('#showElectives', False)
+
+    links = page.eval_on_selector_all('table[data-map="after"] td.course-column a', 'els => els.map(e => e.textContent)')
+    assert sorted(links) == sorted(revised)
+    page.click('table[data-map="after"] a:text("EE 305")')
+    page.wait_for_selector('table.chg-clos')
+    assert page.input_value('#reportScope') == 'EE 305'
+    page.click('#summaryLink')
+    page.wait_for_selector('[data-chart="mapping"] table')
+    page.set_viewport_size({'width': 375, 'height': 800})
+    for level in ('so', 'pi'):
+        page.click(f'[data-level="{level}"]')
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'heatmaps push the page sideways on a phone'
+    page.set_viewport_size({'width': 1280, 'height': 900})
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
     out.mkdir(parents=True, exist_ok=True)
@@ -171,7 +246,9 @@ def main():
             page = browser.new_page(accept_downloads=True, viewport={'width': 1280, 'height': 900})
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
-            page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and 'favicon' not in m.location.get('url', '') else None)
+            # the shared header/footer fetch is cancelled when the test leaves a page at once; that is not a page error
+            page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and 'favicon' not in m.location.get('url', '')
+                    and not re.match(r'Failed to load (header|footer): TypeError: Failed to fetch', m.text) else None)
             page.goto(f'{base}/index.html')
             assert page.locator('a[href="clo-revision-report-term-251-to-261.html"]').count() == 1
             page.click('text=View Term 261–262 Revision Report')
@@ -198,6 +275,7 @@ def main():
             page.set_viewport_size({'width': 375, 'height': 800})
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'page scrolls sideways on a phone'
             check_summary(page, f'http://127.0.0.1:{server.server_address[1]}/curriculum-vision', out, name)
+            check_mapping(page, f'http://127.0.0.1:{server.server_address[1]}/curriculum-vision', out, name)
             browser.close()
             assert not errors, (name, errors)
             print(f'{name}: passed')

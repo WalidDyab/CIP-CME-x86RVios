@@ -2,7 +2,7 @@
 /* Build data/curriculum_revision_term_261_to_262.json, the record behind the Term 261 to Term 262 revision report.
  *
  * Term 261 side: the frozen snapshot data/ee_curriculum_term261_approved_baseline.json.
- * Term 262 side: data/ee_curriculum.json as committed in SOURCE_COMMIT, so later releases do not move the comparison.
+ * Term 262 side: the frozen snapshot data/ee_curriculum_term262_approved.json, so later releases do not move the comparison.
  * Row pairing comes from the change log of build_term261_proposed_curriculum.js; justifications are below.
  * Usage: node scripts/build_curriculum_revision_term_261_to_262.js [--check] */
 const fs = require('fs');
@@ -12,10 +12,10 @@ const { execFileSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
 const OUT = path.join(root, 'data', 'curriculum_revision_term_261_to_262.json');
-const SOURCE_COMMIT = '768bed8';
+const TERM_262 = 'data/ee_curriculum_term262_approved.json';
 const read = p => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const before = read('data/ee_curriculum_term261_approved_baseline.json');
-const after = JSON.parse(execFileSync('git', ['show', `${SOURCE_COMMIT}:data/ee_curriculum.json`], { cwd: root, maxBuffer: 1 << 26 }).toString('utf8'));
+const after = read(TERM_262);
 const qac = read('data/qac_clo_review_term_261.json').courses;
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'revision-'));
@@ -91,9 +91,9 @@ const JUSTIFICATIONS = {
   'EE 403': {
     '1.1': 'Retained to preserve Knowledge-domain coverage of fundamental power-system concepts.',
     '-1.2': 'Equivalent-circuit modelling of transformers and transmission lines is assessed in CLOs 2.1 and 2.3.',
+    '2.2': 'PI23 and PI24 are added, the course instructor having confirmed that the assessment covers design constraints and engineering standards.',
     '2.1': 'A single SO1 mapping reflects the analytical nature of per-phase and per-unit analysis; design is addressed by CLO 2.2.',
     '2.3': 'Line-performance evaluation is analytical and aligns with SO1 (PI11 to PI13); SO2 is addressed by CLO 2.2.',
-    '2.4': 'Wording and SO7 mapping are unchanged; the outcome is reclassified from the Values domain to the Skills domain.',
     '3.1': 'Replaces technical communication with ethical and professional responsibility, consistent with the SO4 mapping (PI41, PI42).'
   },
   'EE 490': {
@@ -114,17 +114,19 @@ const JUSTIFICATIONS = {
 // Follow-up items for course instructors, in final CLO numbers.
 const FOLLOW_UP = [
   'EE 322, CLO 3.1: confirm the teaching strategy and assessment methods, proposed from earlier records, including an explicit ethics case.',
-  'EE 403, CLO 2.4: verify that teaching and assessment reflect its classification in the Skills domain.',
   'EE 231 (CLO 2.5), EE 305 (CLOs 2.5 and 2.6) and EE 492 (CLO 2.2): verify the NQF domain of each new CLO.',
   'EE 351, CLOs 2.1 and 2.5: confirm the combined teaching and assessment methods, and apply an individual-contribution assessment for CLO 2.5.',
   'EE 351: verify the performance-indicator selections during implementation (PI61; PI11 and PI13 for CLO 2.2; and PI52, to be added only if planning or leadership roles are assessed).',
   'EE 305, CLO 1.1: the outcome still maps to two Student Outcomes; review the mapping in the next assessment cycle.'
 ];
 
+// EE 403: the SO7 outcome stays in the Values domain (number 3.2), not Skills (2.4) as first recorded in the change log.
+for (const e of log.courses['EE 403'].new) if (e.n === '2.4') e.n = '3.2';
 const key = n => Number(n).toFixed(1);
 const norm = s => String(s).replace(/\s+/g, ' ').trim();
 const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
 const courseOf = (data, code) => data.curriculum.courses.find(c => c.course_code === code);
+if (JSON.stringify(before.abet.student_outcomes) !== JSON.stringify(after.abet.student_outcomes)) throw new Error('the two terms define different Student Outcomes');
 const clo = c => ({ number: key(c.clo_number), domain: c.nqf_domain, text: norm(c.clo_text), so: c.mapped_sos, pi: c.pi_codes });
 function rowsFor(code) {
   const C = new Map(courseOf(before, code).clos.map(c => [key(c.clo_number), c]));
@@ -189,12 +191,18 @@ function build() {
   return {
     schema: 'cip-curriculum-revision', schema_version: 1, from_term: '261', to_term: '262',
     status: { review: 'Approved by the Department Curriculum Committee', note: 'These revisions are approved by the Department Curriculum Committee. Institutional approval fields are left blank where no formal record exists.' },
-    source: { from: 'data/ee_curriculum_term261_approved_baseline.json', to_commit: SOURCE_COMMIT },
+    source: { from: 'data/ee_curriculum_term261_approved_baseline.json', to: TERM_262 },
     totals: { courses: after.curriculum.courses.length, clos_before: count(before), clos_after: count(after), methods_changed_same_wording: methods },
     courses: codes.map(code => ({ code, title: courseOf(after, code).course_title, clos_before: courseOf(before, code).clos.length, clos_after: courseOf(after, code).clos.length, rows: rowsFor(code) })),
     unchanged_courses: after.curriculum.courses.filter(c => !codes.includes(c.course_code)).map(c => ({ code: c.course_code, title: c.course_title })),
     so_coverage: Object.keys({ ...was, ...now }).sort().map(so => ({ so, before: was[so] || 0, after: now[so] || 0 })),
-    follow_up: FOLLOW_UP
+    follow_up: FOLLOW_UP,
+    // approved course-level PI proficiency levels of both terms, for the program heatmaps
+    program_mapping: {
+      student_outcomes: Object.fromEntries(Object.entries(after.abet.student_outcomes).map(([so, v]) => [so, v.pis])),
+      courses: after.curriculum.courses.map(c => ({ code: c.course_code, title: c.course_title, required_or_elective: c.required_or_elective,
+        before: courseOf(before, c.course_code).pi_levels || {}, after: c.pi_levels || {} }))
+    }
   };
 }
 
