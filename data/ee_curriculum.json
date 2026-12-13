@@ -65,24 +65,24 @@
           {
             "clo_number": 2.1,
             "nqf_domain": "Skills",
-            "clo_text": "Explain the logic of a Python program using an appropriate method.",
+            "clo_text": "Explain the logic of Python programs using appropriate communication methods",
             "mapped_sos": [
               "SO3"
             ],
             "pi_codes": [
               "PI31",
-              "PI32"
+              "PI32",
+              "PI33"
             ],
             "teaching_strategy": [
               "Technical Communication Activities",
-              "Flipped Classroom",
-              "Interactive Lectures"
+              "Independent/Self-Directed Learning"
             ],
             "assessment_methods": [
               "Oral Technical Presentation",
-              "Homework and Classwork Assignments",
-              "Design Project Assignment",
-              "Prototype/System Demonstration"
+              "Prototype/System Demonstration",
+              "Laboratory Practical Assessment",
+              "Laboratory Reports"
             ]
           },
           {
@@ -96,20 +96,25 @@
               "PI12"
             ],
             "teaching_strategy": [
-              "Technical Communication Activities",
-              "Simulation and Computer-Based Learning"
+              "Simulation and Computer-Based Learning",
+              "Guided Problem Solving and Tutorials",
+              "Interactive Lectures",
+              "Laboratory Experimentation",
+              "Case-Based Learning and Technical Discussion",
+              "Independent/Self-Directed Learning"
             ],
             "assessment_methods": [
               "Simulation/Computational Assignments",
-              "Oral Technical Presentation",
               "Homework and Classwork Assignments",
-              "Design Project Assignment"
+              "Major and Final Exams",
+              "Laboratory Practical Assessment",
+              "Laboratory Reports"
             ]
           },
           {
             "clo_number": 2.3,
             "nqf_domain": "Skills",
-            "clo_text": "Examine Python program code for logical and technical errors.",
+            "clo_text": "Identify logical and technical errors in Python program code",
             "mapped_sos": [
               "SO1"
             ],
@@ -118,13 +123,16 @@
             ],
             "teaching_strategy": [
               "Simulation and Computer-Based Learning",
-              "Guided Problem Solving and Tutorials"
+              "Guided Problem Solving and Tutorials",
+              "Case-Based Learning and Technical Discussion",
+              "Independent/Self-Directed Learning"
             ],
             "assessment_methods": [
               "Simulation/Computational Assignments",
               "Quizzes",
               "Homework and Classwork Assignments",
-              "Major and Final Exams"
+              "Major and Final Exams",
+              "Laboratory Practical Assessment"
             ]
           }
         ],
@@ -212,7 +220,8 @@
           "PI11": "I",
           "PI12": "I",
           "PI31": "I",
-          "PI32": "I"
+          "PI32": "I",
+          "PI33": "I"
         }
       },
       {
@@ -470,30 +479,6 @@
             ]
           },
           {
-            "clo_number": 1.2,
-            "nqf_domain": "Knowledge",
-            "clo_text": "Explain the operation and applications of semiconductor devices and amplifiers using appropriate technical language and circuit representations.",
-            "mapped_sos": [
-              "SO3"
-            ],
-            "pi_codes": [
-              "PI31",
-              "PI32",
-              "PI33"
-            ],
-            "teaching_strategy": [
-              "Technical Communication Activities",
-              "Flipped Classroom",
-              "Interactive Lectures"
-            ],
-            "assessment_methods": [
-              "Oral Technical Presentation",
-              "Homework and Classwork Assignments",
-              "Design Project Assignment",
-              "Prototype/System Demonstration"
-            ]
-          },
-          {
             "clo_number": 2.1,
             "nqf_domain": "Skills",
             "clo_text": "Design basic electronic circuits such as rectifiers, transistor amplifiers, and operational-amplifier applications to satisfy given performance requirements.",
@@ -521,12 +506,11 @@
           {
             "clo_number": 2.2,
             "nqf_domain": "Skills",
-            "clo_text": "Perform laboratory experiments on electronic circuits and analyze the resulting data to verify theoretical concepts.",
+            "clo_text": "Verify theoretical electronic circuit behavior through laboratory experiments and data analysis.",
             "mapped_sos": [
               "SO6"
             ],
             "pi_codes": [
-              "PI62",
               "PI63",
               "PI64"
             ],
@@ -649,11 +633,7 @@
           "PI22": "I",
           "PI23": "I",
           "PI24": "I",
-          "PI31": "I",
-          "PI32": "I",
-          "PI33": "I",
           "PI51": "I",
-          "PI62": "I",
           "PI63": "I",
           "PI64": "I"
         }
@@ -905,7 +885,7 @@
           {
             "clo_number": 1.1,
             "nqf_domain": "Knowledge",
-            "clo_text": "Describe continuous- and discrete-time signals and systems using standard properties and classification criteria.",
+            "clo_text": "Describe continuous- and discrete-time signals and systems, their properties, classifications, and sampling principles.",
             "mapped_sos": [
               "SO1"
             ],
@@ -913,133 +893,113 @@
               "PI13"
             ],
             "teaching_strategy": [
-              "Flipped Classroom",
-              "Interactive Lectures"
+              "Interactive Lectures",
+              "Laboratory Experimentation"
             ],
             "assessment_methods": [
               "Quizzes",
               "Homework and Classwork Assignments",
-              "Major and Final Exams",
-              "Simulation/Computational Assignments"
-            ]
-          },
-          {
-            "clo_number": 1.2,
-            "nqf_domain": "Knowledge",
-            "clo_text": "Describe sampling theory principles for converting continuous-time signals to discrete-time signals.",
-            "mapped_sos": [
-              "SO1"
-            ],
-            "pi_codes": [
-              "PI13"
-            ],
-            "teaching_strategy": [
-              "Flipped Classroom",
-              "Interactive Lectures"
-            ],
-            "assessment_methods": [
-              "Quizzes",
-              "Homework and Classwork Assignments",
-              "Major and Final Exams",
-              "Simulation/Computational Assignments"
+              "Major and Final Exams"
             ]
           },
           {
             "clo_number": 2.1,
             "nqf_domain": "Skills",
-            "clo_text": "Analyze continuous and discrete linear time-invariant (LTI) systems.",
+            "clo_text": "Analyze continuous- and discrete-time LTI systems using time-domain methods.",
             "mapped_sos": [
-              "SO1",
-              "SO6"
+              "SO1"
             ],
             "pi_codes": [
-              "PI13",
-              "PI63",
-              "PI64"
+              "PI13"
             ],
             "teaching_strategy": [
-              "Laboratory Experimentation",
-              "Guided Problem Solving and Tutorials"
+              "Guided Problem Solving and Tutorials",
+              "Interactive Lectures"
             ],
             "assessment_methods": [
-              "Laboratory Practical Assessment",
-              "Laboratory Reports",
               "Quizzes",
-              "Homework and Classwork Assignments"
+              "Homework and Classwork Assignments",
+              "Major and Final Exams"
             ]
           },
           {
             "clo_number": 2.2,
             "nqf_domain": "Skills",
-            "clo_text": "Analyze LTI systems using Z-transform concepts to interpret results and draw engineering conclusions.",
+            "clo_text": "Analyze continuous- and discrete-time LTI systems using Fourier-transform methods.",
             "mapped_sos": [
-              "SO1",
-              "SO6"
+              "SO1"
             ],
             "pi_codes": [
-              "PI13",
-              "PI63",
-              "PI64"
+              "PI13"
             ],
             "teaching_strategy": [
-              "Laboratory Experimentation",
-              "Guided Problem Solving and Tutorials"
+              "Guided Problem Solving and Tutorials",
+              "Interactive Lectures"
             ],
             "assessment_methods": [
-              "Laboratory Practical Assessment",
-              "Laboratory Reports",
               "Quizzes",
-              "Homework and Classwork Assignments"
+              "Homework and Classwork Assignments",
+              "Major and Final Exams"
             ]
           },
           {
             "clo_number": 2.3,
             "nqf_domain": "Skills",
-            "clo_text": "Explain Continuous- and Discrete-time Fourier Transform concepts and their applications for LTI systems by interpreting frequency-domain results.",
+            "clo_text": "Analyze discrete-time LTI systems using z-transform methods.",
             "mapped_sos": [
-              "SO1",
-              "SO6"
+              "SO1"
             ],
             "pi_codes": [
-              "PI13",
-              "PI63"
+              "PI13"
             ],
             "teaching_strategy": [
-              "Laboratory Experimentation",
               "Guided Problem Solving and Tutorials",
               "Interactive Lectures"
             ],
             "assessment_methods": [
-              "Laboratory Practical Assessment",
-              "Laboratory Reports",
               "Quizzes",
-              "Homework and Classwork Assignments"
+              "Homework and Classwork Assignments",
+              "Major and Final Exams"
             ]
           },
           {
             "clo_number": 2.4,
             "nqf_domain": "Skills",
-            "clo_text": "Write MATLAB code to implement sampling-based discrete-time systems and evaluate their performance using independently learned tools or functions.",
+            "clo_text": "Investigate continuous- and discrete-time LTI system behavior through simulation-based experimentation and engineering judgment.",
             "mapped_sos": [
-              "SO6",
-              "SO7"
+              "SO6"
             ],
             "pi_codes": [
               "PI63",
-              "PI64",
+              "PI64"
+            ],
+            "teaching_strategy": [
+              "Simulation and Computer-Based Learning",
+              "Laboratory Experimentation"
+            ],
+            "assessment_methods": [
+              "Simulation/Computational Assignments",
+              "Prototype/System Demonstration",
+              "Laboratory Practical Assessment",
+              "Laboratory Reports"
+            ]
+          },
+          {
+            "clo_number": 2.5,
+            "nqf_domain": "Skills",
+            "clo_text": "Apply independently acquired simulation techniques to signals-and-systems analysis.",
+            "mapped_sos": [
+              "SO7"
+            ],
+            "pi_codes": [
               "PI71"
             ],
             "teaching_strategy": [
-              "Independent/Self-Directed Learning",
-              "Laboratory Experimentation",
-              "Simulation and Computer-Based Learning"
+              "Independent/Self-Directed Learning"
             ],
             "assessment_methods": [
-              "Laboratory Practical Assessment",
-              "Laboratory Reports",
-              "Simulation/Computational Assignments",
-              "Prototype/System Demonstration",
-              "Homework and Classwork Assignments"
+              "Oral Technical Presentation",
+              "Laboratory Practical Assessment"
             ]
           }
         ],
@@ -1334,8 +1294,6 @@
               "SO1"
             ],
             "pi_codes": [
-              "PI11",
-              "PI12",
               "PI13"
             ],
             "teaching_strategy": [
@@ -1352,13 +1310,14 @@
           {
             "clo_number": 2.1,
             "nqf_domain": "Skills",
-            "clo_text": "Analyze the model of BJT amplifiers and their frequency response.",
+            "clo_text": "Analyze the DC and AC parameters of BJT, FET, and MOSFET amplifier circuits",
             "mapped_sos": [
-              "SO6"
+              "SO1"
             ],
             "pi_codes": [
-              "PI63",
-              "PI64"
+              "PI11",
+              "PI12",
+              "PI13"
             ],
             "teaching_strategy": [
               "Laboratory Experimentation",
@@ -1375,7 +1334,7 @@
           {
             "clo_number": 2.2,
             "nqf_domain": "Skills",
-            "clo_text": "Analyze the DC and AC model of various FET amplifiers.",
+            "clo_text": "Evaluate the performance of amplifier circuits using simulation tools",
             "mapped_sos": [
               "SO6"
             ],
@@ -1384,21 +1343,18 @@
               "PI64"
             ],
             "teaching_strategy": [
-              "Laboratory Experimentation",
               "Simulation and Computer-Based Learning",
-              "Guided Problem Solving and Tutorials"
+              "Interactive Lectures"
             ],
             "assessment_methods": [
-              "Laboratory Practical Assessment",
-              "Laboratory Reports",
               "Simulation/Computational Assignments",
-              "Quizzes"
+              "Homework and Classwork Assignments"
             ]
           },
           {
             "clo_number": 2.3,
             "nqf_domain": "Skills",
-            "clo_text": "Design CMOS circuit such as NAND Gates, Tranmsission Gates and memory elements",
+            "clo_text": "Design CMOS circuit such as NAND Gates, Transmission Gates and memory elements",
             "mapped_sos": [
               "SO2"
             ],
@@ -1412,10 +1368,9 @@
               "Guided Problem Solving and Tutorials"
             ],
             "assessment_methods": [
-              "Design Project Assignment",
-              "Simulation/Computational Assignments",
               "Homework and Classwork Assignments",
-              "Major and Final Exams"
+              "Major and Final Exams",
+              "Design Project Assignment"
             ]
           }
         ],
@@ -1522,80 +1477,27 @@
           {
             "clo_number": 1.1,
             "nqf_domain": "Knowledge",
-            "clo_text": "Explain the functional organization and operation of microprocessor components including datapath, control unit, registers, ALU, and buses.",
+            "clo_text": "Explain microprocessor architecture, memory organization, and addressing techniques.",
             "mapped_sos": [
-              "SO1",
-              "SO3"
+              "SO1"
             ],
             "pi_codes": [
-              "PI11",
-              "PI12",
-              "PI13",
-              "PI31",
-              "PI32",
-              "PI33"
+              "PI13"
             ],
             "teaching_strategy": [
               "Technical Communication Activities",
-              "Interactive Lectures"
+              "Interactive Lectures",
+              "Independent/Self-Directed Learning",
+              "Flipped Classroom"
             ],
             "assessment_methods": [
               "Oral Technical Presentation",
               "Homework and Classwork Assignments",
               "Design Project Assignment",
-              "Prototype/System Demonstration"
-            ]
-          },
-          {
-            "clo_number": 1.2,
-            "nqf_domain": "Knowledge",
-            "clo_text": "Recognize various memory technologies, cache memories, addressing modes, memory mapping, and composing memories.",
-            "mapped_sos": [
-              "SO1",
-              "SO7"
-            ],
-            "pi_codes": [
-              "PI11",
-              "PI12",
-              "PI13",
-              "PI71",
-              "PI72"
-            ],
-            "teaching_strategy": [
-              "Independent/Self-Directed Learning",
-              "Flipped Classroom",
-              "Interactive Lectures"
-            ],
-            "assessment_methods": [
-              "Homework and Classwork Assignments",
+              "Prototype/System Demonstration",
               "Quizzes",
               "Major and Final Exams",
               "Simulation/Computational Assignments"
-            ]
-          },
-          {
-            "clo_number": 1.3,
-            "nqf_domain": "Knowledge",
-            "clo_text": "Model digital components of microprocessor-based systems using HDL at the RTL level.",
-            "mapped_sos": [
-              "SO1",
-              "SO2"
-            ],
-            "pi_codes": [
-              "PI11",
-              "PI12",
-              "PI13",
-              "PI21"
-            ],
-            "teaching_strategy": [
-              "Design- and Project-Based Learning",
-              "Simulation and Computer-Based Learning"
-            ],
-            "assessment_methods": [
-              "Simulation/Computational Assignments",
-              "Design Project Assignment",
-              "Quizzes",
-              "Homework and Classwork Assignments"
             ]
           },
           {
@@ -1603,27 +1505,13 @@
             "nqf_domain": "Skills",
             "clo_text": "Design arithmetic, logic, and timing components such as ALUs, registers, counters, and clock/timing circuits.",
             "mapped_sos": [
-              "SO2",
-              "SO4",
-              "SO5",
-              "SO6",
-              "SO7"
+              "SO2"
             ],
             "pi_codes": [
               "PI21",
               "PI22",
               "PI23",
-              "PI24",
-              "PI41",
-              "PI42",
-              "PI51",
-              "PI52",
-              "PI61",
-              "PI62",
-              "PI63",
-              "PI64",
-              "PI71",
-              "PI72"
+              "PI24"
             ],
             "teaching_strategy": [
               "Independent/Self-Directed Learning",
@@ -1643,27 +1531,13 @@
             "nqf_domain": "Skills",
             "clo_text": "Design control units and sequential systems using finite state machines for system control applications.",
             "mapped_sos": [
-              "SO2",
-              "SO4",
-              "SO5",
-              "SO6",
-              "SO7"
+              "SO2"
             ],
             "pi_codes": [
               "PI21",
               "PI22",
               "PI23",
-              "PI24",
-              "PI41",
-              "PI42",
-              "PI51",
-              "PI52",
-              "PI61",
-              "PI62",
-              "PI63",
-              "PI64",
-              "PI71",
-              "PI72"
+              "PI24"
             ],
             "teaching_strategy": [
               "Independent/Self-Directed Learning",
@@ -1679,27 +1553,40 @@
             ]
           },
           {
-            "clo_number": 3.1,
-            "nqf_domain": "Values",
-            "clo_text": "Implement and verify an integrated digital system combining datapath and control components on FPGA hardware.",
+            "clo_number": 2.3,
+            "nqf_domain": "Skills",
+            "clo_text": "Model digital components of microprocessor-based systems using HDL at the RTL level.",
             "mapped_sos": [
-              "SO2",
-              "SO5",
-              "SO6",
-              "SO7"
+              "SO1"
             ],
             "pi_codes": [
-              "PI21",
-              "PI22",
-              "PI23",
-              "PI24",
-              "PI52",
+              "PI11",
+              "PI12",
+              "PI13"
+            ],
+            "teaching_strategy": [
+              "Design- and Project-Based Learning",
+              "Simulation and Computer-Based Learning"
+            ],
+            "assessment_methods": [
+              "Simulation/Computational Assignments",
+              "Design Project Assignment",
+              "Quizzes",
+              "Homework and Classwork Assignments"
+            ]
+          },
+          {
+            "clo_number": 2.4,
+            "nqf_domain": "Skills",
+            "clo_text": "Implement an integrated datapath and control system on FPGA hardware through experimental testing.",
+            "mapped_sos": [
+              "SO6"
+            ],
+            "pi_codes": [
               "PI61",
               "PI62",
               "PI63",
-              "PI64",
-              "PI71",
-              "PI72"
+              "PI64"
             ],
             "teaching_strategy": [
               "Independent/Self-Directed Learning",
@@ -1712,6 +1599,26 @@
               "Simulation/Computational Assignments",
               "Design Project Assignment",
               "Prototype/System Demonstration"
+            ]
+          },
+          {
+            "clo_number": 3.1,
+            "nqf_domain": "Values",
+            "clo_text": "Demonstrate ethical and professional responsibility in digital system design",
+            "mapped_sos": [
+              "SO4"
+            ],
+            "pi_codes": [
+              "PI41",
+              "PI42"
+            ],
+            "teaching_strategy": [
+              "Case-Based Learning and Technical Discussion"
+            ],
+            "assessment_methods": [
+              "Design Project Assignment",
+              "Homework and Classwork Assignments",
+              "Major and Final Exams"
             ]
           }
         ],
@@ -1809,19 +1716,12 @@
           "PI22": "P",
           "PI23": "P",
           "PI24": "P",
-          "PI31": "P",
-          "PI32": "P",
-          "PI33": "P",
           "PI41": "I",
           "PI42": "I",
-          "PI51": "P",
-          "PI52": "P",
           "PI61": "P",
           "PI62": "P",
           "PI63": "P",
-          "PI64": "P",
-          "PI71": "P",
-          "PI72": "P"
+          "PI64": "P"
         }
       },
       {
@@ -2059,7 +1959,7 @@
           {
             "clo_number": 1.1,
             "nqf_domain": "Knowledge",
-            "clo_text": "Recognize feedback in control systems and stability concept",
+            "clo_text": "Explain the principles of feedback control systems and stability",
             "mapped_sos": [
               "SO1"
             ],
@@ -2081,7 +1981,7 @@
           {
             "clo_number": 2.1,
             "nqf_domain": "Skills",
-            "clo_text": "Apply the Laplace Transform in modelling the LTI control systems",
+            "clo_text": "Model dynamic systems using transfer functions and block diagrams",
             "mapped_sos": [
               "SO1"
             ],
@@ -2089,11 +1989,10 @@
               "PI13"
             ],
             "teaching_strategy": [
-              "Simulation and Computer-Based Learning",
-              "Guided Problem Solving and Tutorials"
+              "Guided Problem Solving and Tutorials",
+              "Interactive Lectures"
             ],
             "assessment_methods": [
-              "Simulation/Computational Assignments",
               "Quizzes",
               "Homework and Classwork Assignments",
               "Major and Final Exams"
@@ -2102,7 +2001,7 @@
           {
             "clo_number": 2.2,
             "nqf_domain": "Skills",
-            "clo_text": "Evaluate the beahaviour of LTI in time domain",
+            "clo_text": "Evaluate the behavior of dynamic systems using numerical simulation.",
             "mapped_sos": [
               "SO6"
             ],
@@ -2111,12 +2010,11 @@
               "PI64"
             ],
             "teaching_strategy": [
-              "Laboratory Experimentation",
+              "Simulation and Computer-Based Learning",
               "Guided Problem Solving and Tutorials"
             ],
             "assessment_methods": [
-              "Laboratory Practical Assessment",
-              "Laboratory Reports",
+              "Simulation/Computational Assignments",
               "Quizzes",
               "Homework and Classwork Assignments"
             ]
@@ -2124,12 +2022,13 @@
           {
             "clo_number": 2.3,
             "nqf_domain": "Skills",
-            "clo_text": "Design a stable control system according to the required specification",
+            "clo_text": "Design feedback controllers to meet specified stability and performance requirements.",
             "mapped_sos": [
               "SO2"
             ],
             "pi_codes": [
-              "PI21"
+              "PI21",
+              "PI23"
             ],
             "teaching_strategy": [
               "Design- and Project-Based Learning",
@@ -2146,13 +2045,11 @@
           {
             "clo_number": 3.1,
             "nqf_domain": "Values",
-            "clo_text": "Demonstrate the concepts of stable and well-performed control systems",
+            "clo_text": "Analyze the stability and time- and frequency-domain performance of control systems.",
             "mapped_sos": [
               "SO1"
             ],
             "pi_codes": [
-              "PI11",
-              "PI12",
               "PI13"
             ],
             "teaching_strategy": [
@@ -2263,6 +2160,7 @@
           "PI12": "P",
           "PI13": "P",
           "PI21": "P",
+          "PI23": "P",
           "PI63": "P",
           "PI64": "P"
         }
@@ -2279,7 +2177,7 @@
           {
             "clo_number": 1.1,
             "nqf_domain": "Knowledge",
-            "clo_text": "Explain modulation and demodulation techniques using time- and frequency-domain representations.",
+            "clo_text": "Explain communication-system principles, including signal representations, transmission characteristics, and modulation and demodulation techniques.",
             "mapped_sos": [
               "SO1"
             ],
@@ -2301,33 +2199,37 @@
           {
             "clo_number": 2.1,
             "nqf_domain": "Skills",
-            "clo_text": "Formulate mathematical models for signal transmission through various channels.",
+            "clo_text": "Model and analyze signal transmission through communication channels, including distortion and bandwidth effects, using Fourier methods, filtering, and simulation.",
             "mapped_sos": [
               "SO1"
             ],
             "pi_codes": [
-              "PI12"
+              "PI12",
+              "PI13"
             ],
             "teaching_strategy": [
               "Simulation and Computer-Based Learning",
               "Guided Problem Solving and Tutorials",
-              "Interactive Lectures"
+              "Interactive Lectures",
+              "Technical Communication Activities"
             ],
             "assessment_methods": [
               "Simulation/Computational Assignments",
               "Quizzes",
               "Homework and Classwork Assignments",
-              "Major and Final Exams"
+              "Major and Final Exams",
+              "Oral Technical Presentation"
             ]
           },
           {
             "clo_number": 2.2,
             "nqf_domain": "Skills",
-            "clo_text": "Solve communication system problems from specified system parameters and requirements.",
+            "clo_text": "Analyze AM and FM communication systems, including modulation, demodulation, multiplexing, and reception.",
             "mapped_sos": [
               "SO1"
             ],
             "pi_codes": [
+              "PI11",
               "PI13"
             ],
             "teaching_strategy": [
@@ -2345,36 +2247,12 @@
           {
             "clo_number": 2.3,
             "nqf_domain": "Skills",
-            "clo_text": "Evaluate various channel effects on communication system performance using analytical and simulation methods.",
-            "mapped_sos": [
-              "SO1"
-            ],
-            "pi_codes": [
-              "PI11",
-              "PI12",
-              "PI13"
-            ],
-            "teaching_strategy": [
-              "Simulation and Computer-Based Learning",
-              "Guided Problem Solving and Tutorials",
-              "Technical Communication Activities",
-              "Interactive Lectures"
-            ],
-            "assessment_methods": [
-              "Homework and Classwork Assignments",
-              "Oral Technical Presentation",
-              "Quizzes",
-              "Major and Final Exams"
-            ]
-          },
-          {
-            "clo_number": 2.4,
-            "nqf_domain": "Skills",
-            "clo_text": "Apply various modulation techniques and evaluate their characteristics using analytical, simulation, or laboratory methods.",
+            "clo_text": "Evaluate the characteristics of modulation techniques through simulation and laboratory (including SDR) measurements, and interpret the results.",
             "mapped_sos": [
               "SO6"
             ],
             "pi_codes": [
+              "PI61",
               "PI62",
               "PI63",
               "PI64"
@@ -2392,19 +2270,17 @@
             ]
           },
           {
-            "clo_number": 3.1,
-            "nqf_domain": "Values",
-            "clo_text": "Design communication systems through team-based laboratory experiments using software-defined radio.",
+            "clo_number": 2.4,
+            "nqf_domain": "Skills",
+            "clo_text": "Design and implement a software-defined-radio communication system that meets specified requirements, constraints and applicable standards.",
             "mapped_sos": [
-              "SO2",
-              "SO5",
-              "SO6"
+              "SO2"
             ],
             "pi_codes": [
               "PI21",
-              "PI51",
-              "PI61",
-              "PI62"
+              "PI22",
+              "PI23",
+              "PI24"
             ],
             "teaching_strategy": [
               "Technical Communication Activities",
@@ -2420,18 +2296,35 @@
             ]
           },
           {
-            "clo_number": 3.2,
-            "nqf_domain": "Values",
-            "clo_text": "Communicate the experimental results of communication systems as part of a team using appropriate techniques adapted to a range of audiences.",
+            "clo_number": 2.5,
+            "nqf_domain": "Skills",
+            "clo_text": "Work effectively as a team member to plan and carry out communication-system laboratory and design-project tasks.",
             "mapped_sos": [
-              "SO3",
               "SO5"
+            ],
+            "pi_codes": [
+              "PI51"
+            ],
+            "teaching_strategy": [
+              "Design- and Project-Based Learning"
+            ],
+            "assessment_methods": [
+              "Laboratory Reports",
+              "Design Project Assignment",
+              "Oral Technical Presentation"
+            ]
+          },
+          {
+            "clo_number": 2.6,
+            "nqf_domain": "Skills",
+            "clo_text": "Communicate the design and experimental results of communication systems in written and oral form, using appropriate engineering representations adapted to the audience.",
+            "mapped_sos": [
+              "SO3"
             ],
             "pi_codes": [
               "PI31",
               "PI32",
-              "PI33",
-              "PI51"
+              "PI33"
             ],
             "teaching_strategy": [
               "Flipped Classroom",
@@ -2542,6 +2435,9 @@
           "PI12": "P",
           "PI13": "P",
           "PI21": "P",
+          "PI22": "P",
+          "PI23": "P",
+          "PI24": "P",
           "PI31": "P",
           "PI32": "P",
           "PI33": "P",
@@ -2589,15 +2485,14 @@
           {
             "clo_number": 2.1,
             "nqf_domain": "Skills",
-            "clo_text": "Analyze the various configurations of AC-DC converter.",
+            "clo_text": "Analyze the performance of AC–DC and DC–DC converters under different operating conditions.",
             "mapped_sos": [
-              "SO2"
+              "SO1"
             ],
             "pi_codes": [
-              "PI21",
-              "PI22",
-              "PI23",
-              "PI24"
+              "PI11",
+              "PI12",
+              "PI13"
             ],
             "teaching_strategy": [
               "Design- and Project-Based Learning",
@@ -2613,14 +2508,14 @@
           {
             "clo_number": 2.2,
             "nqf_domain": "Skills",
-            "clo_text": "Analyze the various configurations of DC-DC converter.",
+            "clo_text": "Analyze the configurations and operating characteristics of DC–AC and AC–AC converters.",
             "mapped_sos": [
-              "SO2"
+              "SO1"
             ],
             "pi_codes": [
-              "PI21",
-              "PI22",
-              "PI24"
+              "PI11",
+              "PI12",
+              "PI13"
             ],
             "teaching_strategy": [
               "Design- and Project-Based Learning",
@@ -2636,13 +2531,14 @@
           {
             "clo_number": 2.3,
             "nqf_domain": "Skills",
-            "clo_text": "Analyze the various configurations of DC-AC converter.",
+            "clo_text": "Design power converter circuits considering specified constraints.",
             "mapped_sos": [
               "SO2"
             ],
             "pi_codes": [
               "PI21",
               "PI22",
+              "PI23",
               "PI24"
             ],
             "teaching_strategy": [
@@ -2650,72 +2546,92 @@
               "Guided Problem Solving and Tutorials"
             ],
             "assessment_methods": [
-              "Design Project Assignment",
               "Quizzes",
               "Homework and Classwork Assignments",
-              "Major and Final Exams"
+              "Major and Final Exams",
+              "Design Project Assignment",
+              "Prototype/System Demonstration"
             ]
           },
           {
             "clo_number": 2.4,
             "nqf_domain": "Skills",
-            "clo_text": "Analyze the various configurations of AC-AC converter.",
+            "clo_text": "Present power electronics concepts using appropriate engineering representations.",
             "mapped_sos": [
-              "SO2"
-            ],
-            "pi_codes": [
-              "PI21",
-              "PI22",
-              "PI24"
-            ],
-            "teaching_strategy": [
-              "Design- and Project-Based Learning",
-              "Guided Problem Solving and Tutorials"
-            ],
-            "assessment_methods": [
-              "Design Project Assignment",
-              "Quizzes",
-              "Homework and Classwork Assignments",
-              "Major and Final Exams"
-            ]
-          },
-          {
-            "clo_number": 3.1,
-            "nqf_domain": "Values",
-            "clo_text": "Demonstrate various power electronics circuits, application, and analyze the waveform through simulation and experimental work",
-            "mapped_sos": [
-              "SO3",
-              "SO4",
-              "SO5",
-              "SO6",
-              "SO7"
+              "SO3"
             ],
             "pi_codes": [
               "PI31",
               "PI32",
-              "PI33",
-              "PI41",
-              "PI42",
+              "PI33"
+            ],
+            "teaching_strategy": [
+              "Simulation and Computer-Based Learning",
+              "Technical Communication Activities",
+              "Laboratory Experimentation",
+              "Design- and Project-Based Learning"
+            ],
+            "assessment_methods": [
+              "Oral Technical Presentation",
+              "Design Project Assignment",
+              "Prototype/System Demonstration",
+              "Laboratory Practical Assessment",
+              "Laboratory Reports"
+            ]
+          },
+          {
+            "clo_number": 2.5,
+            "nqf_domain": "Skills",
+            "clo_text": "Collaborate effectively in teams to conduct power electronics laboratory experiments and projects.",
+            "mapped_sos": [
+              "SO5"
+            ],
+            "pi_codes": [
               "PI51",
-              "PI52",
-              "PI61",
-              "PI62",
-              "PI63",
-              "PI64",
-              "PI71",
-              "PI72"
+              "PI52"
             ],
             "teaching_strategy": [
               "Technical Communication Activities",
-              "Independent/Self-Directed Learning",
-              "Case-Based Learning and Technical Discussion"
+              "Interactive Lectures",
+              "Collaborative/Team-Based Learning",
+              "Design- and Project-Based Learning"
             ],
             "assessment_methods": [
+              "Oral Technical Presentation",
+              "Design Project Assignment",
+              "Prototype/System Demonstration",
               "Laboratory Practical Assessment",
               "Laboratory Reports",
-              "Simulation/Computational Assignments",
+              "Teamwork/Peer Assessment"
+            ]
+          },
+          {
+            "clo_number": 2.6,
+            "nqf_domain": "Skills",
+            "clo_text": "Investigate the performance of power electronic circuits through simulation and experimental waveform analysis.",
+            "mapped_sos": [
+              "SO6"
+            ],
+            "pi_codes": [
+              "PI61",
+              "PI62",
+              "PI63",
+              "PI64"
+            ],
+            "teaching_strategy": [
+              "Guided Problem Solving and Tutorials",
+              "Technical Communication Activities",
+              "Laboratory Experimentation",
+              "Design- and Project-Based Learning"
+            ],
+            "assessment_methods": [
+              "Quizzes",
+              "Homework and Classwork Assignments",
+              "Major and Final Exams",
+              "Design Project Assignment",
               "Prototype/System Demonstration",
-              "Oral Technical Presentation"
+              "Laboratory Practical Assessment",
+              "Laboratory Reports"
             ]
           }
         ],
@@ -2802,16 +2718,12 @@
           "PI31": "P",
           "PI32": "P",
           "PI33": "P",
-          "PI41": "I",
-          "PI42": "I",
           "PI51": "P",
           "PI52": "I",
           "PI61": "P",
           "PI62": "P",
           "PI63": "P",
-          "PI64": "P",
-          "PI71": "P",
-          "PI72": "P"
+          "PI64": "P"
         }
       },
       {
@@ -2847,9 +2759,9 @@
             ]
           },
           {
-            "clo_number": 1.2,
-            "nqf_domain": "Knowledge",
-            "clo_text": "Describe the construction, principle of operation, and characteristics of dc machines, ac machines and transformers",
+            "clo_number": 2.1,
+            "nqf_domain": "Skills",
+            "clo_text": "Analyze the parameters of DC and AC machines and transformers.",
             "mapped_sos": [
               "SO1"
             ],
@@ -2859,35 +2771,10 @@
               "PI13"
             ],
             "teaching_strategy": [
-              "Flipped Classroom",
+              "Guided Problem Solving and Tutorials",
               "Interactive Lectures"
             ],
             "assessment_methods": [
-              "Prototype/System Demonstration",
-              "Quizzes",
-              "Homework and Classwork Assignments",
-              "Major and Final Exams"
-            ]
-          },
-          {
-            "clo_number": 2.1,
-            "nqf_domain": "Skills",
-            "clo_text": "Design a DC machine and analyze its parameters.",
-            "mapped_sos": [
-              "SO2"
-            ],
-            "pi_codes": [
-              "PI21",
-              "PI22",
-              "PI23",
-              "PI24"
-            ],
-            "teaching_strategy": [
-              "Design- and Project-Based Learning",
-              "Guided Problem Solving and Tutorials"
-            ],
-            "assessment_methods": [
-              "Design Project Assignment",
               "Quizzes",
               "Homework and Classwork Assignments",
               "Major and Final Exams"
@@ -2896,7 +2783,7 @@
           {
             "clo_number": 2.2,
             "nqf_domain": "Skills",
-            "clo_text": "Design an AC machine and analyze its parameters.",
+            "clo_text": "Design DC and AC machines for speed control applications",
             "mapped_sos": [
               "SO2"
             ],
@@ -2907,20 +2794,18 @@
               "PI24"
             ],
             "teaching_strategy": [
-              "Design- and Project-Based Learning",
-              "Guided Problem Solving and Tutorials"
+              "Simulation and Computer-Based Learning",
+              "Design- and Project-Based Learning"
             ],
             "assessment_methods": [
-              "Design Project Assignment",
-              "Quizzes",
-              "Homework and Classwork Assignments",
-              "Major and Final Exams"
+              "Simulation/Computational Assignments",
+              "Design Project Assignment"
             ]
           },
           {
             "clo_number": 3.1,
             "nqf_domain": "Values",
-            "clo_text": "Acquire and apply new knowledge on electrical machines and transformers to engineering tasks.",
+            "clo_text": "Apply newly acquired knowledge of electrical machines and transformers to engineering problems.",
             "mapped_sos": [
               "SO7"
             ],
@@ -2929,14 +2814,11 @@
               "PI72"
             ],
             "teaching_strategy": [
-              "Independent/Self-Directed Learning",
-              "Interactive Lectures",
-              "Guided Problem Solving and Tutorials"
+              "Simulation and Computer-Based Learning",
+              "Independent/Self-Directed Learning"
             ],
             "assessment_methods": [
-              "Homework and Classwork Assignments",
               "Simulation/Computational Assignments",
-              "Design Project Assignment",
               "Oral Technical Presentation"
             ]
           }
@@ -3060,39 +2942,16 @@
             ]
           },
           {
-            "clo_number": 1.2,
-            "nqf_domain": "Knowledge",
-            "clo_text": "Apply transformer and transmission-line equivalent-circuit models to compute system quantities.",
+            "clo_number": 2.1,
+            "nqf_domain": "Skills",
+            "clo_text": "Analyze balanced three-phase and transformer networks using per-phase equivalent circuits and per-unit representation",
             "mapped_sos": [
               "SO1"
             ],
             "pi_codes": [
               "PI11",
-              "PI12"
-            ],
-            "teaching_strategy": [
-              "Design- and Project-Based Learning",
-              "Interactive Lectures"
-            ],
-            "assessment_methods": [
-              "Design Project Assignment",
-              "Quizzes",
-              "Homework and Classwork Assignments",
-              "Major and Final Exams"
-            ]
-          },
-          {
-            "clo_number": 2.1,
-            "nqf_domain": "Skills",
-            "clo_text": "Analyze balanced three-phase and transformer networks using per-phase equivalent circuits and per-unit representation",
-            "mapped_sos": [
-              "SO1",
-              "SO2"
-            ],
-            "pi_codes": [
               "PI12",
-              "PI21",
-              "PI22"
+              "PI13"
             ],
             "teaching_strategy": [
               "Design- and Project-Based Learning",
@@ -3132,13 +2991,12 @@
             "nqf_domain": "Skills",
             "clo_text": "Evaluate the steady-state performance of short, medium, and long transmission lines.",
             "mapped_sos": [
-              "SO1",
-              "SO2"
+              "SO1"
             ],
             "pi_codes": [
+              "PI11",
               "PI12",
-              "PI21",
-              "PI22"
+              "PI13"
             ],
             "teaching_strategy": [
               "Independent/Self-Directed Learning",
@@ -3154,9 +3012,31 @@
             ]
           },
           {
+            "clo_number": 2.4,
+            "nqf_domain": "Skills",
+            "clo_text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
+            "mapped_sos": [
+              "SO7"
+            ],
+            "pi_codes": [
+              "PI71",
+              "PI72"
+            ],
+            "teaching_strategy": [
+              "Independent/Self-Directed Learning",
+              "Guided Problem Solving and Tutorials"
+            ],
+            "assessment_methods": [
+              "Prototype/System Demonstration",
+              "Homework and Classwork Assignments",
+              "Quizzes",
+              "Major and Final Exams"
+            ]
+          },
+          {
             "clo_number": 3.1,
             "nqf_domain": "Values",
-            "clo_text": "Demonstrate effective technical communication of power system analysis and results.",
+            "clo_text": "Evaluate ethical and professional responsibilities in power systems engineering practices.",
             "mapped_sos": [
               "SO4"
             ],
@@ -3175,28 +3055,6 @@
               "Oral Technical Presentation",
               "Major and Final Exams",
               "Design Project Assignment"
-            ]
-          },
-          {
-            "clo_number": 3.2,
-            "nqf_domain": "Values",
-            "clo_text": "Demonstrate the ability to independently acquire and apply new knowledge related to power systems.",
-            "mapped_sos": [
-              "SO7"
-            ],
-            "pi_codes": [
-              "PI71",
-              "PI72"
-            ],
-            "teaching_strategy": [
-              "Independent/Self-Directed Learning",
-              "Guided Problem Solving and Tutorials"
-            ],
-            "assessment_methods": [
-              "Prototype/System Demonstration",
-              "Homework and Classwork Assignments",
-              "Quizzes",
-              "Major and Final Exams"
             ]
           }
         ],
@@ -3376,31 +3234,7 @@
           {
             "clo_number": 2.3,
             "nqf_domain": "Skills",
-            "clo_text": "Communicate design solutions visually using engineering tools and drawings.",
-            "mapped_sos": [
-              "SO3"
-            ],
-            "pi_codes": [
-              "PI31",
-              "PI32"
-            ],
-            "teaching_strategy": [
-              "Flipped Classroom",
-              "Project Studio",
-              "Laboratory Demonstrations",
-              "Oral Discussions",
-              "Team Meetings"
-            ],
-            "assessment_methods": [
-              "Written Reports (Proposal, Interim, and Final)",
-              "Oral Presentations",
-              "Weekly Progress Assessment"
-            ]
-          },
-          {
-            "clo_number": 2.4,
-            "nqf_domain": "Skills",
-            "clo_text": "Communicate design solutions using written, visual, and oral technical methods.",
+            "clo_text": "Communicate engineering design solutions effectively using appropriate methods.",
             "mapped_sos": [
               "SO3"
             ],
@@ -3423,7 +3257,7 @@
             ]
           },
           {
-            "clo_number": 2.5,
+            "clo_number": 2.4,
             "nqf_domain": "Skills",
             "clo_text": "Validate design solutions through experimentation/testing, data collection, analysis, and engineering conclusions.",
             "mapped_sos": [
@@ -3602,13 +3436,12 @@
             "nqf_domain": "Knowledge",
             "clo_text": "Demonstrate a comprehensive understanding of their academic studies through general education and their areas of specializations.",
             "mapped_sos": [
-              "SO1",
-              "SO7"
+              "SO1"
             ],
             "pi_codes": [
-              "PI13",
-              "PI71",
-              "PI72"
+              "PI11",
+              "PI12",
+              "PI13"
             ],
             "teaching_strategy": [
               "Field Experience"
@@ -3622,7 +3455,7 @@
           {
             "clo_number": 1.2,
             "nqf_domain": "Knowledge",
-            "clo_text": "Identify complex electrical engineering problems encountered in industry using theoretical knowledge acquired in academic coursework to propose innovative and effective solutions.",
+            "clo_text": "Solve engineering problems encountered in the workplace using principles of engineering, science, and mathematics",
             "mapped_sos": [
               "SO1"
             ],
@@ -3664,35 +3497,13 @@
           {
             "clo_number": 2.2,
             "nqf_domain": "Skills",
-            "clo_text": "Apply advanced technical electrical engineering skills in design, analysis, and troubleshooting to complete assigned tasks and projects in a cooperative work environment.",
+            "clo_text": "Apply new engineering knowledge and skills acquired through self-directed learning to address workplace challenges.",
             "mapped_sos": [
-              "SO1",
-              "SO6"
+              "SO7"
             ],
             "pi_codes": [
-              "PI13",
-              "PI63",
-              "PI64"
-            ],
-            "teaching_strategy": [
-              "Field Experience"
-            ],
-            "assessment_methods": [
-              "Employer Assessment",
-              "Final Report",
-              "Final Oral Presentation"
-            ]
-          },
-          {
-            "clo_number": 2.3,
-            "nqf_domain": "Skills",
-            "clo_text": "Collaborate effectively within multidisciplinary teams to plan tasks, meet objectives, and support a professional work environment.",
-            "mapped_sos": [
-              "SO5"
-            ],
-            "pi_codes": [
-              "PI51",
-              "PI52"
+              "PI71",
+              "PI72"
             ],
             "teaching_strategy": [
               "Field Experience"
@@ -3706,9 +3517,14 @@
           {
             "clo_number": 3.1,
             "nqf_domain": "Values",
-            "clo_text": "Demonstrate the ability to work as an individual and as a part of a multi-disciplinary team",
-            "mapped_sos": [],
-            "pi_codes": [],
+            "clo_text": "Contribute effectively to team performance by sharing responsibilities, coordinating tasks, and achieving common goals.",
+            "mapped_sos": [
+              "SO5"
+            ],
+            "pi_codes": [
+              "PI51",
+              "PI52"
+            ],
             "teaching_strategy": [
               "Field Experience"
             ],
@@ -3766,8 +3582,6 @@
           "PI42": "M",
           "PI51": "M",
           "PI52": "M",
-          "PI63": "M",
-          "PI64": "M",
           "PI71": "M",
           "PI72": "M"
         }

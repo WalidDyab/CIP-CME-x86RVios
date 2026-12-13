@@ -7,7 +7,7 @@
     "pdf_sha256": "0c5bdc5313f7f4a17060a920c7f976ad4af05b8743aa8287ef4b9af056f116ba",
     "identifier_note": "The PDF does not print CLO identifiers. References are derived from NQF-domain order within each course."
   },
-  "current_source": "data/ee_curriculum.json",
+  "current_source": "data/ee_curriculum_term261_approved_baseline.json",
   "scope": {
     "included_courses": [
       "EE 101",

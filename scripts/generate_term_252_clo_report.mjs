@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 
 const auditSource = 'data/clo_revision_audit.json';
-const curriculumSource = 'data/ee_curriculum.json';
+const curriculumSource = 'data/ee_curriculum_term261_approved_baseline.json'; // frozen: historical report
 const auditOutput = 'data/clo_revision_audit_core_courses.json';
 const htmlOutput = 'curriculum-vision/clo-revision-report-term-252.html';
 const scope = ['EE 101','EE 201','EE 202','EE 211','EE 221','EE 231','EE 304','EE 305','EE 312','EE 322','EE 332','EE 341','EE 351','EE 403','EE 490','EE 492'];

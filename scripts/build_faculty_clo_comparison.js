@@ -15,7 +15,7 @@ const { execFileSync } = require('child_process');
 const root = path.join(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(root, 'output', 'qac-clo-review', 'EE_CLO_Comparison_Term261_Faculty.html'));
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
-const current = JSON.parse(read('data/ee_curriculum.json'));
+const current = JSON.parse(read('data/ee_curriculum_term261_approved_baseline.json')); // the pre-revision curriculum
 const proposedText = read('data/ee_curriculum_term261_proposed.json');
 const proposed = JSON.parse(proposedText);
 const qac = JSON.parse(read('data/qac_clo_review_term_261.json')).courses;

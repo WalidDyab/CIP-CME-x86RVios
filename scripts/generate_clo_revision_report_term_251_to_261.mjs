@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 
 const baselinePath = 'data/clo_baseline_term_251_abet.json';
-const curriculumPath = 'data/ee_curriculum.json';
+const curriculumPath = 'data/ee_curriculum_term261_approved_baseline.json'; // the curriculum this historical report compares
 const auditOutput = 'data/clo_revision_audit_term_251_to_261.json';
 const htmlOutput = 'curriculum-vision/clo-revision-report-term-251-to-261.html';
 
@@ -226,7 +226,8 @@ const html = `<!doctype html>
 <div class="toolbar"><a href="index.html">Back to Curriculum Vision</a><button id="printReport" type="button">Print / Save as PDF</button></div>
 <main class="document">
   <header class="title"><p><strong>Undergraduate Electrical Engineering Program</strong></p><h1>CLO Revision Report</h1><h2>Term 251 ABET Submission vs Term 261 Proposed Curriculum</h2></header>
-  <section class="report-generator" id="cloReportGenerator" data-baseline="../data/clo_baseline_term_251_abet.json" data-audit="../data/clo_revision_audit_term_251_to_261.json" data-curriculum="../data/ee_curriculum.json" data-template="../templates/CLO-Revision-Report-Template.docx"><h2>Generate CLO Revision Report</h2><div class="report-generator-controls"><label for="cloReportScope">Report scope<select id="cloReportScope">${reportScopeOptions}</select></label><button id="generateCloReport" type="button">Generate Word Report</button></div><span id="cloReportStatus" class="report-generator-status muted" aria-live="polite"></span></section>
+  <p class="historical-notice" role="note"><strong>Historical comparison.</strong> This report compares the Term 251 ABET submission with the Term 261 proposal as it stood before the Term 261 CLO revisions that followed the QAC review. It does not show those revisions or the current curriculum.</p>
+  <section class="report-generator" id="cloReportGenerator" data-baseline="../data/clo_baseline_term_251_abet.json" data-audit="../data/clo_revision_audit_term_251_to_261.json" data-curriculum="../data/ee_curriculum_term261_approved_baseline.json" data-template="../templates/CLO-Revision-Report-Template.docx"><h2>Generate CLO Revision Report</h2><div class="report-generator-controls"><label for="cloReportScope">Report scope<select id="cloReportScope">${reportScopeOptions}</select></label><button id="generateCloReport" type="button">Generate Word Report</button></div><span id="cloReportStatus" class="report-generator-status muted" aria-live="polite"></span></section>
   <section><h2>1. Purpose</h2><p>This report documents the revision of the CLOs of the Undergraduate Electrical Engineering Program from the Term 251 curriculum submitted to ABET to the proposed Term 261 curriculum. It provides a concise record for curriculum review and approval.</p></section>
   <section><h2>2. Background</h2><p>The CLO review formed part of the program's continuous-improvement process initiated in December 2025 following ABET review and assessment discussions. Faculty review and refinement continued through Term 252 and subsequent stages, resulting in the proposed Term 261 CLO set.</p></section>
   <section><h2>3. Rationale for CLO Review</h2><p>The review was undertaken to improve CLO clarity and measurability and to strengthen alignment with SO assessment and the program's assessment framework. The revisions support assessment improvement; they do not imply that ABET prescribed specific CLO wording.</p></section>

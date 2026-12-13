@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import { FileBlob, SpreadsheetFile } from '@oai/artifact-tool';
 
 const baselinePath = 'data/EE Program Design Full ABET.xlsx';
-const finalPath = 'data/ee_curriculum.json';
+const finalPath = 'data/ee_curriculum_term261_approved_baseline.json'; // frozen: the audit predates the Term 261 revision
 const auditPath = 'data/clo_revision_audit.json';
 const dryRun = process.argv.includes('--dry-run');
 const rationale = 'The Course Learning Outcomes were reviewed as part of the transition to an ABET-aligned curriculum assessment framework. The previous curriculum structure primarily mapped CLOs according to the NCAAA learning domains. The revised framework establishes explicit alignment between CLOs, ABET Student Outcomes, and program Performance Indicators. During this review, selected CLO statements were revised, added, or omitted where necessary to support the updated curriculum structure and ensure appropriate outcome assessment.';

@@ -48,7 +48,7 @@ class RuntimeCompatibilityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'data').mkdir()
-            for name in ['clo_revision_audit.json', 'ee_curriculum.json', 'clo_baseline_term_251_abet.json']:
+            for name in ['clo_revision_audit.json', 'ee_curriculum.json', 'ee_curriculum_term261_approved_baseline.json', 'clo_baseline_term_251_abet.json']:
                 shutil.copyfile(ROOT / 'data' / name, root / 'data' / name)
             # The Term 251-to-261 offline generator has a pre-existing editorial-data
             # validation failure; its template is covered by the static test above.

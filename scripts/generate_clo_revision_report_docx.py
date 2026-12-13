@@ -21,7 +21,7 @@ from docx.shared import Mm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT_PATH = ROOT / "data" / "clo_revision_audit_term_251_to_261.json"
-CURRICULUM_PATH = ROOT / "data" / "ee_curriculum.json"
+CURRICULUM_PATH = ROOT / "data" / "ee_curriculum_term261_approved_baseline.json"  # historical report
 OUTPUT_PATH = ROOT / "output" / "CLO_Revision_Report_Term_251_to_261.docx"
 TEMPLATE_PATH = ROOT / "templates" / "CLO-Revision-Report-Template.docx"
 

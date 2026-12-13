@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'output' / 'qac-clo-review' / 'EE_CLO_Comparison_Term261_Faculty.html'
-CURRENT = json.loads((ROOT / 'data' / 'ee_curriculum.json').read_text(encoding='utf-8'))['curriculum']['courses']
+CURRENT = json.loads((ROOT / 'data' / 'ee_curriculum_term261_approved_baseline.json').read_text(encoding='utf-8'))['curriculum']['courses']
 PROPOSED = json.loads((ROOT / 'data' / 'ee_curriculum_term261_proposed.json').read_text(encoding='utf-8'))['curriculum']['courses']
 COURSES = ['EE 101', 'EE 211', 'EE 231', 'EE 304', 'EE 305', 'EE 312', 'EE 322', 'EE 332', 'EE 351', 'EE 403', 'EE 490', 'EE 492']
 FORBIDDEN = ['Accept', 'Reject', 'Request Revision', 'Chair', 'Reviewer', 'Justification', 'justification', 'Export', 'Save draft', 'Load draft', 'Restore', 'Comment (optional)']
