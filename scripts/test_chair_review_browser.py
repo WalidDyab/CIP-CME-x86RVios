@@ -333,7 +333,7 @@ def main():
             draft = tmp / f'{name}-draft.json'; dl.value.save_as(draft)
             page.click('[data-id="EE101-2.2"] button[data-d="accept"]')  # clear
             page.set_input_files('#loadDraft', str(draft))
-            page.wait_for_function('document.getElementById("status").textContent === "Draft loaded."')
+            page.locator('#status', has_text='Draft loaded.').wait_for()  # no string polling: the page's CSP forbids eval
             T.open_tab(page, 'EE 101')
             assert page.locator('[data-id="EE101-2.2"] button[aria-pressed="true"]').get_attribute('data-d') == 'accept'
 

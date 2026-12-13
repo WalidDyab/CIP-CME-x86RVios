@@ -14,7 +14,7 @@ import glob, json, os, re, sys
 import fitz
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CURR = os.path.join(ROOT, 'data', 'ee_curriculum.json')
+CURR = os.path.join(ROOT, 'data', 'ee_curriculum_term261_approved_baseline.json')  # frozen approved baseline the QAC reviewed
 
 
 def join(s):

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Build the offline, single-file QAC CLO review tool.
  * Usage: node scripts/build_qac_review_standalone.js [out.html]
- * Reads data/ee_curriculum.json, data/qac_clo_review_term_261.json (QAC submissions) and
+ * Reads data/ee_curriculum_term261_approved_baseline.json (frozen), data/qac_clo_review_term_261.json (QAC submissions) and
  * data/additional_clo_review_term_261.json (EE 322 / EE 351), all read-only. */
 const fs = require('fs');
 const path = require('path');
@@ -78,7 +78,7 @@ function chairSection(ds, draft) {
 }
 
 function buildDataset(draft) {
-  const curriculum = JSON.parse(read('data/ee_curriculum.json'));
+  const curriculum = JSON.parse(read('data/ee_curriculum_term261_approved_baseline.json')); // frozen approved baseline the QAC reviewed
   const qac = JSON.parse(read('data/qac_clo_review_term_261.json'));
   const byCode = new Map(curriculum.curriculum.courses.map(c => [c.course_code, c]));
   const courses = Object.entries(qac.courses).map(([code, review]) => {

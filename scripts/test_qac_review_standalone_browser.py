@@ -13,7 +13,7 @@ import tempfile
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [ROOT / 'data/ee_curriculum.json', ROOT / 'data/qac_clo_review_term_261.json', ROOT / 'data/additional_clo_review_term_261.json']
+SOURCES = [ROOT / 'data/ee_curriculum_term261_approved_baseline.json', ROOT / 'data/qac_clo_review_term_261.json', ROOT / 'data/additional_clo_review_term_261.json']
 COURSES = ['EE 101', 'EE 211', 'EE 231', 'EE 304', 'EE 305', 'EE 312', 'EE 322', 'EE 332', 'EE 351', 'EE 403', 'EE 490', 'EE 492']
 
 # EE 322 / EE 351, transcribed by hand from "CLOs_Dr. Walid.docx" (independent of the extractor):
@@ -450,7 +450,7 @@ def main():
                     page.click('#fresh')
                     assert_blank(page)
                     page.set_input_files('#loadDraft', str(draft))
-                    page.wait_for_function('document.getElementById("status").textContent === "Draft loaded."')
+                    page.locator('#status', has_text='Draft loaded.').wait_for()  # no string polling: the page's CSP forbids eval
                     open_tab(page, 'EE 351')
                     assert page.input_value('[data-confirm="EE351-P3"] textarea') == note
                     assert f'{len(plan)} of {len(ids)} completed' in page.inner_text('#progressText')
@@ -516,19 +516,19 @@ def main():
                 other = tmp / 'other.html'
                 other.write_text(a.read_text(encoding='utf-8').replace('"datasetId":"', '"datasetId":"dead', 1), encoding='utf-8')
                 page.set_input_files('#file-b', str(other))
-                page.wait_for_function('document.getElementById("info-b").textContent.includes("Incompatible dataset")')
+                page.locator('#info-b', has_text='Incompatible dataset').wait_for()
                 assert page.locator('#print').is_disabled() and page.locator('[data-count]').count() == 0
                 # a report from the earlier ten-course file is refused
                 stale = tmp / 'stale.html'
                 import re
                 stale.write_text(re.sub(r'"datasetId":"[0-9a-f]+"', '"datasetId":"fbf38a6547e2ead6"', a.read_text(encoding='utf-8')), encoding='utf-8')
                 page.set_input_files('#file-b', str(stale))
-                page.wait_for_function('document.getElementById("info-b").textContent.includes("fbf38a6547e2ead6")')
+                page.locator('#info-b', has_text='fbf38a6547e2ead6').wait_for()
                 assert 'Incompatible dataset' in page.inner_text('#info-b') and page.locator('#print').is_disabled()
                 junk = tmp / 'junk.html'
                 junk.write_text('<html>hello</html>', encoding='utf-8')
                 page.set_input_files('#file-b', str(junk))
-                page.wait_for_function('document.getElementById("info-b").textContent.includes("No reviewer data")')
+                page.locator('#info-b', has_text='No reviewer data').wait_for()
                 page.set_input_files('#file-b', str(b))
                 page.locator('[data-count="agree"]').wait_for()
                 open_tab(page, 'overview')

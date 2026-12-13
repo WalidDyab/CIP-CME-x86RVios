@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head>
+  <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Course Syllabus Generator</title><link rel="stylesheet" href="../assets/portal.css"><link rel="stylesheet" href="../assets/pages/undergraduate-ee-course-syllabus.css"><link rel="stylesheet" href="../assets/runtime-utilities.css"><script defer src="../assets/portal.js"></script><script defer src="../assets/vendor/jszip.min.js"></script><script defer src="../assets/psu-syllabus-generator.js"></script><script defer src="../assets/pages/undergraduate-ee-course-syllabus.js"></script>
+</head><body><div id="header-placeholder"></div><div class="page-inset-top wrap">
+<div class="space-bottom-24 title"><h1>Course Syllabus Generator</h1><p>PSU Institutional Course Syllabus (editable Word document)</p></div>
+<section class="card syl-bar"><div class="syl-row">
+  <label>Course <select id="courseSelect" class="select"></select></label>
+  <label>Academic term code <input id="term" class="input" inputmode="numeric" placeholder="e.g. 261" autocomplete="off"></label>
+  <a id="backLink" class="syl-link" href="course-dashboard.html">Back to Course Dashboard</a>
+</div>
+<p class="muted">Course learning outcomes, their mappings, the mission and the course description come from CIP and cannot be edited here. Everything else is yours to edit here or in the generated Word file. Semester details are saved in this browser, per course and term; use Export to back them up or move them to another computer.</p></section>
+<div id="stale" class="syl-stale" hidden></div>
+<div id="topicsChanged" class="syl-stale" hidden></div>
+<main id="main"></main>
+<section class="card syl-actions">
+  <fieldset class="syl-mode"><legend>Document type</legend>
+    <label><input type="radio" name="mode" value="draft" checked> Draft: missing details are highlighted</label>
+    <label><input type="radio" name="mode" value="final"> Final: all essential details required</label>
+  </fieldset>
+  <div class="syl-row">
+    <button type="button" class="btn" id="saveDraft">Save Draft</button>
+    <button type="button" class="btn" id="previewOpen">Preview Syllabus</button>
+    <button type="button" class="btn primary" id="generate">Generate Word Syllabus</button>
+    <button type="button" class="btn" id="exportConfig">Export Semester Details</button>
+    <label class="btn syl-file">Import Semester Details<input type="file" id="importConfig" accept=".json,application/json"></label>
+    <button type="button" class="btn" id="resetConfig">Clear this term</button>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div><ul id="problems" class="syl-problems"></ul>
+</section>
+<dialog id="preview" class="syl-preview" aria-labelledby="previewTitle">
+  <div class="syl-preview-bar"><h2 id="previewTitle">Syllabus preview</h2><button type="button" class="btn" id="previewClose">Close</button></div>
+  <div id="previewBody"></div>
+</dialog>
+<div class="footer">Undergraduate Electrical Engineering Curriculum Intelligence Portal</div></div>
+<div id="footer-placeholder"></div>
+</body></html>

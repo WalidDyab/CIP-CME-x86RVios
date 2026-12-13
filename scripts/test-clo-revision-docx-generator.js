@@ -9,8 +9,10 @@ const generator = require('../assets/clo-revision-docx-generator.js');
 const root = path.resolve(__dirname, '..');
 const readJson = relative => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
 const baseline = readJson('data/clo_baseline_term_251_abet.json');
-const audit = readJson('data/clo_revision_audit_term_251_to_261.json');
-const curriculum = readJson('data/ee_curriculum.json');
+// Logic test on frozen inputs (the approved curriculum of Term 261 and the audit generated from it), so the expected counts do not
+// depend on later curriculum releases; regenerating the live audit after a release is covered by the release checklist.
+const audit = readJson('scripts/fixtures/clo_revision_audit_term_251_to_261.term261_approved.json');
+const curriculum = readJson('data/ee_curriculum_term261_approved_baseline.json');
 const template = fs.readFileSync(path.join(root, 'templates/CLO-Revision-Report-Template.docx'));
 
 async function main() {

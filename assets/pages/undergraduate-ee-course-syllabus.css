@@ -1,0 +1,63 @@
+/* Course Syllabus Generator page */
+.syl-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
+.syl-row label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.syl-link { margin-left: auto; }
+.syl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 16px; }
+.syl-grid label, .syl-block { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.syl-block { margin-top: 10px; }
+.syl-grid .input, .syl-grid .select, .syl-block textarea, .syl-table textarea, .syl-table .input, .syl-table .select { width: 100%; box-sizing: border-box; }
+.syl-block textarea, .syl-table textarea { min-height: 58px; resize: vertical; font: inherit; padding: 6px 8px; border-radius: 8px; }
+.syl-table { width: 100%; border-collapse: collapse; }
+.syl-table th, .syl-table td { vertical-align: top; padding: 6px; border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; }
+.syl-table .w-week { width: 46px; text-align: center; }
+.syl-table .w-weeks { width: 76px; }
+.syl-table .w-no { width: 56px; }
+.syl-table .w-topic { width: 28%; }
+.syl-table .w-topic textarea { min-height: 76px; }
+.syl-table .w-actions { width: 92px; }
+.syl-move { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.syl-move [data-delete] { grid-column: 1 / -1; }
+.syl-move .btn:disabled { opacity: .35; cursor: default; }
+.syl-table .w-clos { width: 150px; }
+.syl-table .w-hours { width: 90px; }
+.syl-clos { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.syl-clos label { display: inline-flex; gap: 3px; align-items: center; font-size: 12.5px; }
+.syl-readonly td:first-child { width: 180px; font-weight: 700; }
+.syl-total { font-size: 13px; margin-top: 8px; }
+.syl-total.bad { color: #ff8b80; font-weight: 700; }
+.syl-stale { border: 2px solid #d9a400; border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+.syl-stale li { margin: 8px 0; }
+.syl-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#status { margin-top: 10px; }
+#status.error { color: #ff8b80; font-weight: 700; }
+.syl-section { margin: 12px 0; }
+.syl-section > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; list-style: none; }
+.syl-section > summary::-webkit-details-marker { display: none; }
+.syl-name { font-size: 18px; font-weight: 700; }
+.syl-name::before { content: "\25B8  "; }
+.syl-section[open] .syl-name::before { content: "\25BE  "; }
+.syl-body { margin-top: 12px; }
+.syl-done { font-size: 12px; border: 1px solid #d9a400; color: #ffd965; border-radius: 999px; padding: 2px 10px; }
+.syl-done.ok { border-color: var(--green); color: var(--green); }
+.syl-plan { margin: 10px 0; }
+.syl-plan .select { width: auto; }
+.syl-check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 13px; }
+.syl-mode { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 12px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; }
+.syl-problems { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
+.syl-problems:empty { display: none; }
+.syl-jump { background: none; border: 0; padding: 2px 0; color: var(--cyan); text-decoration: underline; cursor: pointer; font: inherit; text-align: left; }
+.syl-preview { width: min(960px, 94vw); max-height: 90vh; box-sizing: border-box; padding: 0 20px 20px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 16px; }
+.syl-preview::backdrop { background: rgba(0, 0, 0, .65); }
+.syl-preview-bar { position: sticky; top: 0; background: var(--bg); display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.syl-preview mark { background: #ffe94d; color: #111; padding: 0 3px; }
+.syl-missing { border: 2px solid #d9a400; border-radius: 12px; padding: 10px 14px; margin: 12px 0; max-height: 220px; overflow: auto; }
+.syl-missing ul { columns: 2 260px; margin: 6px 0 0; }
+@media (max-width: 760px) {
+  .syl-table, .syl-table tbody, .syl-table tr, .syl-table td { display: block; width: 100% !important; }
+  .syl-table thead { display: none; }
+  .syl-table td::before { content: attr(data-h); display: block; font-size: 11px; opacity: .7; }
+}
+/* portal.css gives .input and .select fixed minimum widths; here they follow their container */
+.syl-bar .select, .syl-bar .input, .syl-grid .select, .syl-grid .input, .syl-table .select, .syl-table .input, .syl-stale .select { min-width: 0; max-width: 100%; }
+.syl-row label { max-width: 100%; min-width: 0; }
+.syl-row .select { width: 100%; }

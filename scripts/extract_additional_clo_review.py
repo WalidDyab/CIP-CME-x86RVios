@@ -66,7 +66,7 @@ def codes(cell):
 def main():
     src = sys.argv[1]
     out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'data', 'additional_clo_review_term_261.json')
-    curriculum = json.load(open(os.path.join(ROOT, 'data', 'ee_curriculum.json'), encoding='utf8'))['curriculum']['courses']
+    curriculum = json.load(open(os.path.join(ROOT, 'data', 'ee_curriculum_term261_approved_baseline.json'), encoding='utf8'))['curriculum']['courses']
     base = {c['course_code']: {f'{x["clo_number"]:.1f}': x for x in c['clos']} for c in curriculum}
     d = docx.Document(src)
 

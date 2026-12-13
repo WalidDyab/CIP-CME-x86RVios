@@ -59,6 +59,37 @@ CLO_SLOT_BY_CODE = {
 }
 FES_CLO_SLOT_BY_CODE = {key: value for key, value in CLO_SLOT_BY_CODE.items() if key != "3.3"}
 
+# The official template has a fixed block of rows per NCAAA domain (1.x Knowledge, 2.x Skills, 3.x Values). A course
+# whose CLO numbers run past that block (for example a sixth Skills CLO, 2.6) gets extra rows cloned from the last row
+# of its domain block, so the number of CLOs per domain is not capped. Extra rows use merge-field slots above the
+# template's own slots; the row/slot pairs travel to the patcher inside `values` under this reserved prefix.
+EXTRA_ROW_PREFIX = "__CLO_ROW_"
+MAX_CLOS_PER_DOMAIN = 9  # CLO numbers are JSON numbers (2.1, 2.2, ...); 2.10 would be indistinguishable from 2.1
+
+
+def plan_clo_slots(clos: list[dict[str, Any]], slot_by_code: dict[str, int]) -> tuple[dict[str, int], list[tuple[str, int]]]:
+    """Map each CLO code to a merge-field slot; return extra (code, slot) rows needed beyond the template's rows."""
+    codes: list[str] = []
+    for clo in clos:
+        code_value = clo_code(clo.get("clo_number"))
+        if not re.fullmatch(r"[123]\.[1-9]", code_value):
+            raise ValidationError(f"unsupported CLO code {code_value}; codes must be 1.1-3.{MAX_CLOS_PER_DOMAIN}")
+        if code_value in codes:
+            raise ValidationError(f"duplicate CLO code {code_value}")
+        codes.append(code_value)
+    slots = dict(slot_by_code)
+    extra: list[tuple[str, int]] = []
+    next_slot = max(slot_by_code.values()) + 1
+    for domain in "123":
+        template_max = max(int(c.split(".")[1]) for c in slot_by_code if c.startswith(domain + "."))
+        course_max = max([int(c.split(".")[1]) for c in codes if c.startswith(domain + ".")] or [0])
+        for number in range(template_max + 1, course_max + 1):
+            code_value = f"{domain}.{number}"
+            slots[code_value] = next_slot
+            extra.append((code_value, next_slot))
+            next_slot += 1
+    return slots, extra
+
 REQUIRED_GENERAL_FIELDS = (
     "course_code",
     "course_title",
@@ -213,24 +244,18 @@ def validate_and_build_cs_values(course: dict[str, Any]) -> tuple[dict[str, str]
     for index in range(1, 4):
         values[f"Ref_{index}"] = references[index - 1] if index <= len(references) else ""
 
-    for index in range(1, 12):
+    clos = course.get("clos") or []
+    slots, extra_rows = plan_clo_slots(clos, CLO_SLOT_BY_CODE)
+    for index in range(1, max(slots.values()) + 1):
         values[f"CLO_{index}"] = ""
         values[f"MPLO{index}"] = ""
         values[f"CLO_{index}_TS"] = ""
         values[f"CLO_{index}_AM"] = ""
-
-    clos = course.get("clos") or []
-    if len(clos) > 11:
-        raise ValidationError(f"contains {len(clos)} CLOs; template capacity is 11")
-    seen_codes: set[str] = set()
+    for extra_code, extra_slot in extra_rows:
+        values[f"{EXTRA_ROW_PREFIX}{extra_slot}"] = extra_code
     for clo in clos:
         code_value = clo_code(clo.get("clo_number"))
-        if code_value not in CLO_SLOT_BY_CODE:
-            raise ValidationError(f"unsupported CLO code {code_value}; no matching NCAAA row")
-        if code_value in seen_codes:
-            raise ValidationError(f"duplicate CLO code {code_value}")
-        seen_codes.add(code_value)
-        slot = CLO_SLOT_BY_CODE[code_value]
+        slot = slots[code_value]
         values[f"CLO_{slot}"] = str(clo.get("clo_text") or "")
         values[f"MPLO{slot}"] = ", ".join(clean_list(clo.get("mapped_sos")))
         values[f"CLO_{slot}_TS"] = "; ".join(clean_list(clo.get("teaching_strategy")))
@@ -301,23 +326,18 @@ def validate_and_build_fes_values(course: dict[str, Any]) -> tuple[dict[str, str
         warnings.append(f"{code}: only the first 3 of {len(objectives)} objectives fit the FES template")
     for index in range(1, 4):
         values[f"O{index}"] = objectives[index - 1] if index <= len(objectives) else ""
-    for index in range(1, 11):
+    clos = course.get("clos") or []
+    slots, extra_rows = plan_clo_slots(clos, FES_CLO_SLOT_BY_CODE)
+    for index in range(1, max(slots.values()) + 1):
         values[f"CLO_{index}"] = ""
         values[f"MPLO{index}"] = ""
         values[f"CLO_{index}_TS"] = ""
         values[f"CLO_{index}_AM"] = ""
-    clos = course.get("clos") or []
-    if len(clos) > 10:
-        raise ValidationError(f"contains {len(clos)} CLOs; FES template capacity is 10")
-    seen_codes: set[str] = set()
+    for extra_code, extra_slot in extra_rows:
+        values[f"{EXTRA_ROW_PREFIX}{extra_slot}"] = extra_code
     for clo in clos:
         code_value = clo_code(clo.get("clo_number"))
-        if code_value not in FES_CLO_SLOT_BY_CODE:
-            raise ValidationError(f"unsupported FES CLO code {code_value}; no matching NCAAA row")
-        if code_value in seen_codes:
-            raise ValidationError(f"duplicate CLO code {code_value}")
-        seen_codes.add(code_value)
-        slot = FES_CLO_SLOT_BY_CODE[code_value]
+        slot = slots[code_value]
         values[f"CLO_{slot}"] = str(clo.get("clo_text") or "")
         values[f"MPLO{slot}"] = ", ".join(clean_list(clo.get("mapped_sos")))
         values[f"CLO_{slot}_TS"] = "; ".join(clean_list(clo.get("teaching_strategy")))
@@ -408,6 +428,77 @@ def replace_merge_fields(root: etree._Element, values: dict[str, str]) -> set[st
     return replaced
 
 
+def _row_text(element: etree._Element) -> str:
+    return "".join(element.xpath(".//w:t/text()", namespaces=NS))
+
+
+def _row_slot(row: etree._Element) -> int | None:
+    for instruction in row.xpath(".//w:instrText/text()", namespaces=NS):
+        match = re.search(r"MERGEFIELD\s+CLO_(\d+)\b(?!_)", instruction)
+        if match:
+            return int(match.group(1))
+    return None
+
+
+def _row_fill(row: etree._Element) -> str | None:
+    cell = row.find(f"{W}tc")
+    shading = cell.find(f"{W}tcPr/{W}shd") if cell is not None else None
+    return shading.get(f"{W}fill") if shading is not None else None
+
+
+def extend_clo_table(root: etree._Element, extra_rows: list[tuple[int, str]]) -> None:
+    """Add CLO rows beyond the template's block for a domain, cloned from existing rows so the formatting is the template's."""
+    if not extra_rows:
+        return
+    table = next((t for t in root.xpath(".//w:tbl", namespaces=NS) if any(_row_slot(r) for r in t.findall(f"{W}tr"))), None)
+    if table is None:
+        raise ValidationError("CLO table not found in the template")
+    blocks: dict[str, list[etree._Element]] = {}
+    for row in table.findall(f"{W}tr"):
+        if _row_slot(row) is None:
+            continue
+        match = re.fullmatch(r"([123])\.\d+", _row_text(row.find(f"{W}tc")).strip())
+        if match:
+            blocks.setdefault(match.group(1), []).append(row)
+    used_ids = set(root.xpath("//@w14:paraId", namespaces=NS))
+    counter = [0x1A2B3C00]
+
+    def fresh_id() -> str:
+        while True:
+            counter[0] += 1
+            candidate = f"{counter[0]:08X}"
+            if candidate not in used_ids:
+                used_ids.add(candidate)
+                return candidate
+
+    for slot, code_value in sorted(extra_rows):
+        domain = code_value.split(".")[0]
+        block = blocks.get(domain)
+        if not block:
+            raise ValidationError(f"template has no CLO rows for domain {domain}.x")
+        last = block[-1]
+        wanted_fill = {"D9D9D9": "F2F2F2", "F2F2F2": "D9D9D9"}.get(_row_fill(last) or "", "F2F2F2")
+        # alternate the row shading like the template: clone a row of the wanted shade when the table has one
+        matching = [r for r in reversed(block) if _row_fill(r) == wanted_fill]
+        source = matching[0] if matching else last
+        new_row = copy.deepcopy(source)
+        old_slot = _row_slot(new_row)
+        rename = lambda text: re.sub(rf"\bMPLO{old_slot}(?!\d)", f"MPLO{slot}", re.sub(rf"\bCLO_{old_slot}(?!\d)", f"CLO_{slot}", text))
+        for node in new_row.xpath(".//w:instrText | .//w:t", namespaces=NS):
+            if node.text:
+                node.text = rename(node.text)
+        code_cell = new_row.find(f"{W}tc")
+        code_texts = code_cell.xpath(".//w:t", namespaces=NS)
+        code_texts[0].text = code_value
+        for extra_text in code_texts[1:]:
+            extra_text.text = ""
+        for node in [new_row, *new_row.xpath(".//w:p", namespaces=NS)]:
+            if node.get(f"{W14}paraId"):
+                node.set(f"{W14}paraId", fresh_id())
+        last.addnext(new_row)
+        block.append(new_row)
+
+
 def set_course_type_checkboxes(root: etree._Element, requirement: str) -> None:
     desired = {
         "University": False,
@@ -469,6 +560,9 @@ def keep_approval_rows_together(root: etree._Element) -> None:
 def patch_document_xml(xml_bytes: bytes, values: dict[str, str], requirement: str) -> bytes:
     parser = etree.XMLParser(remove_blank_text=False)
     root = etree.fromstring(xml_bytes, parser)
+    extra_rows = [(int(k[len(EXTRA_ROW_PREFIX):]), v) for k, v in values.items() if k.startswith(EXTRA_ROW_PREFIX)]
+    values = {k: v for k, v in values.items() if not k.startswith(EXTRA_ROW_PREFIX)}
+    extend_clo_table(root, extra_rows)
     replaced = replace_merge_fields(root, values)
     missing = sorted(set(values) - replaced)
     if missing:

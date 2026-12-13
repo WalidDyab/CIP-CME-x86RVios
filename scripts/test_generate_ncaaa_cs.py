@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -62,11 +63,12 @@ class NCAAA_CS_GeneratorTests(unittest.TestCase):
         self.assertEqual(values["COUNCIL_COMMITTEE"], "Department Council")
         self.assertEqual(values["REFERENCE_NO"], "2")
         self.assertEqual(values["Date_of_Approval"], "August 2026")
-        source = next(c for c in course["clos"] if generator.clo_code(c["clo_number"]) == "2.3")
-        self.assertEqual(values["CLO_6"], source["clo_text"])
-        self.assertEqual(values["MPLO6"], ", ".join(source["mapped_sos"]))
-        self.assertEqual(values["CLO_6_TS"], "; ".join(source["teaching_strategy"]))
-        self.assertEqual(values["CLO_6_AM"], "; ".join(source["assessment_methods"]))
+        # CLO 2.1 is the first Skills row (slot 4); the check follows the curriculum data rather than one CLO's wording
+        source = next(c for c in course["clos"] if generator.clo_code(c["clo_number"]) == "2.1")
+        self.assertEqual(values["CLO_4"], source["clo_text"])
+        self.assertEqual(values["MPLO4"], ", ".join(source["mapped_sos"]))
+        self.assertEqual(values["CLO_4_TS"], "; ".join(source["teaching_strategy"]))
+        self.assertEqual(values["CLO_4_AM"], "; ".join(source["assessment_methods"]))
 
     def test_generated_fes_resolves_fields_and_preserves_fixed_sections(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -100,6 +102,65 @@ class NCAAA_CS_GeneratorTests(unittest.TestCase):
                 xml = package.read("word/document.xml")
             self.assertNotIn(b"MERGEFIELD", xml)
             self.assertIn("Communication Systems".encode("utf-8"), xml)
+
+    @staticmethod
+    def clo_table(xml):
+        root = etree.fromstring(xml)
+        rows = []
+        for table in root.iter(generator.W + "tbl"):
+            table_rows = table.findall(generator.W + "tr")
+            if "Course Learning" not in "".join(table_rows[0].itertext()):
+                continue
+            for row in table_rows[1:]:
+                cells = ["".join(cell.itertext()).strip() for cell in row.findall(generator.W + "tc")]
+                if len(cells) == 5:
+                    rows.append(cells)
+        return rows
+
+    def synthetic_course(self, numbers):
+        """A course whose CLO list is exactly `numbers`, independent of the curriculum's own CLOs (general fields come from EE 351)."""
+        course = json.loads(json.dumps(self.course("EE351")))
+        course["clos"] = [{"clo_number": number, "nqf_domain": "Skills", "clo_text": f"Synthetic CLO {number}", "mapped_sos": ["SO1"],
+                           "pi_codes": ["PI11"], "teaching_strategy": ["Interactive Lectures"], "assessment_methods": ["Quizzes"]}
+                          for number in numbers]
+        return course
+
+    def test_clo_rows_beyond_the_template_block_are_added(self):
+        # 2.7 (Skills) and 3.4 (Values) are past the template's 2.5 / 3.3 rows; 2.6 is skipped to prove gap handling
+        course = self.synthetic_course([1.1, 2.1, 2.5, 2.7, 3.1, 3.4])
+        with tempfile.TemporaryDirectory() as directory:
+            result = generator.generate_course(course, Path(directory))
+            self.assertEqual(result.status, "generated", result.errors)
+            output_path = Path(directory) / result.file
+            generator.verify_preserved_parts(output_path)
+            with zipfile.ZipFile(output_path) as package:
+                xml = package.read("word/document.xml")
+        self.assertNotIn(b"MERGEFIELD", xml)
+        rows = self.clo_table(xml)
+        codes = [row[0] for row in rows]
+        self.assertEqual(codes, ["1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "3.1", "3.2", "3.3", "3.4"])
+        by_code = {row[0]: row[1:] for row in rows}
+        self.assertEqual(by_code["2.7"], ["Synthetic CLO 2.7", "SO1", "Interactive Lectures", "Quizzes"])
+        self.assertEqual(by_code["3.4"][0], "Synthetic CLO 3.4")
+        self.assertEqual(by_code["2.6"], ["", "", "", ""])
+
+        def repeated(document_xml):
+            found = etree.fromstring(document_xml).xpath("//@w14:paraId", namespaces=generator.NS)
+            return len(found) - len(set(found))
+
+        with zipfile.ZipFile(generator.TEMPLATE_PATH) as template:
+            template_repeats = repeated(template.read("word/document.xml"))  # the master template already repeats a few ids
+        self.assertEqual(repeated(xml), template_repeats)
+
+    def test_sixth_skills_clo_is_supported(self):
+        values, _, _ = generator.validate_and_build_values(self.synthetic_course([1.1, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6]))
+        self.assertEqual(values["CLO_12"], "Synthetic CLO 2.6")
+        self.assertEqual(values[generator.EXTRA_ROW_PREFIX + "12"], "2.6")
+
+    def test_unsupported_or_duplicate_codes_are_rejected(self):
+        for numbers, message in (([2.1, 4.1], "unsupported CLO code 4.1"), ([0.9], "unsupported CLO code 0.9"), ([2.1, 2.1], "duplicate CLO code 2.1")):
+            with self.assertRaisesRegex(generator.ValidationError, message):
+                generator.validate_and_build_values(self.synthetic_course(numbers))
 
     def test_elective_checkbox_is_selected(self):
         values, _, _ = generator.validate_and_build_values(self.course("EE414"))

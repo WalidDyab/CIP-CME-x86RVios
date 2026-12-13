@@ -1,4 +1,6 @@
 /* CLO Review Dashboard — UI. Calculations live in assets/clo-review-dashboard-engine.js. */
+/* The approved baseline is the frozen Term 261 snapshot (data/ee_curriculum_term261_approved_baseline.json), not the live curriculum:
+   the QAC proposals are modelled against the curriculum they reviewed, so they can never be applied to data that already contains them. */
 document.addEventListener('DOMContentLoaded', async () => {
   const E = window.CLOReviewEngine;
   const esc = portal.esc;
@@ -13,7 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let decisions = {};
 
   try {
-    [data, qac] = await Promise.all([portal.loadJSON('../data/ee_curriculum.json'), portal.loadJSON('../data/qac_clo_review_term_261.json')]);
+    [data, qac] = await Promise.all([portal.loadJSON('../data/ee_curriculum_term261_approved_baseline.json'), portal.loadJSON('../data/qac_clo_review_term_261.json')]);
   } catch (e) {
     $('loadError').textContent = 'The review data could not be loaded: ' + e.message;
     $('loadError').classList.remove('hidden');

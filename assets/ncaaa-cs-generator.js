@@ -24,6 +24,12 @@
     '2.1': 4, '2.2': 5, '2.3': 6, '2.4': 7, '2.5': 8,
     '3.1': 9, '3.2': 10
   });
+  // The official template has a fixed block of rows per NCAAA domain (1.x Knowledge, 2.x Skills, 3.x Values). A course whose
+  // CLO numbers run past that block (for example a sixth Skills CLO, 2.6) gets extra rows cloned from its domain block, so the
+  // number of CLOs per domain is not capped. Extra rows use merge-field slots above the template's own slots; the row/slot
+  // pairs travel to the patcher inside `values` under this reserved prefix.
+  const EXTRA_ROW_PREFIX = '__CLO_ROW_';
+  const MAX_CLOS_PER_DOMAIN = 9; // CLO numbers are JSON numbers (2.1, 2.2, ...); 2.10 would be indistinguishable from 2.1
   const REQUIRED_GENERAL_FIELDS = Object.freeze([
     'course_code', 'course_title', 'required_or_elective', 'level', 'year',
     'credit_hours', 'course_description'
@@ -55,6 +61,30 @@
     if (!Number.isFinite(number)) throw new ValidationError(`invalid CLO code ${JSON.stringify(value)}`);
     return number.toFixed(1);
   };
+
+  function planCloSlots(clos, slotByCode) {
+    const codes = [];
+    clos.forEach(clo => {
+      const codeValue = cloCode(clo.clo_number);
+      if (!/^[123]\.[1-9]$/.test(codeValue)) throw new ValidationError(`unsupported CLO code ${codeValue}; codes must be 1.1-3.${MAX_CLOS_PER_DOMAIN}`);
+      if (codes.includes(codeValue)) throw new ValidationError(`duplicate CLO code ${codeValue}`);
+      codes.push(codeValue);
+    });
+    const slots = Object.assign({}, slotByCode);
+    const extra = [];
+    let nextSlot = Math.max(...Object.values(slotByCode)) + 1;
+    ['1', '2', '3'].forEach(domain => {
+      const templateMax = Math.max(...Object.keys(slotByCode).filter(c => c.startsWith(`${domain}.`)).map(c => Number(c.split('.')[1])));
+      const courseMax = Math.max(0, ...codes.filter(c => c.startsWith(`${domain}.`)).map(c => Number(c.split('.')[1])));
+      for (let number = templateMax + 1; number <= courseMax; number += 1) {
+        const codeValue = `${domain}.${number}`;
+        slots[codeValue] = nextSlot;
+        extra.push([codeValue, nextSlot]);
+        nextSlot += 1;
+      }
+    });
+    return { slots, extra };
+  }
 
   function contactHours(course) {
     const credits = Number(course.credit_hours);
@@ -95,22 +125,18 @@
     for (let index = 1; index <= 3; index += 1) values[`O${index}`] = objectives[index - 1] || '';
     const references = cleanList(course.references);
     for (let index = 1; index <= 3; index += 1) values[`Ref_${index}`] = references[index - 1] || '';
-    for (let index = 1; index <= 11; index += 1) {
+    const clos = course.clos || [];
+    const plan = planCloSlots(clos, CLO_SLOT_BY_CODE);
+    for (let index = 1; index <= Math.max(...Object.values(plan.slots)); index += 1) {
       values[`CLO_${index}`] = '';
       values[`MPLO${index}`] = '';
       values[`CLO_${index}_TS`] = '';
       values[`CLO_${index}_AM`] = '';
     }
-
-    const clos = course.clos || [];
-    if (clos.length > 11) throw new ValidationError(`contains ${clos.length} CLOs; template capacity is 11`);
-    const seenCodes = new Set();
+    plan.extra.forEach(([extraCode, extraSlot]) => { values[`${EXTRA_ROW_PREFIX}${extraSlot}`] = extraCode; });
     clos.forEach(clo => {
       const codeValue = cloCode(clo.clo_number);
-      if (!CLO_SLOT_BY_CODE[codeValue]) throw new ValidationError(`unsupported CLO code ${codeValue}; no matching NCAAA row`);
-      if (seenCodes.has(codeValue)) throw new ValidationError(`duplicate CLO code ${codeValue}`);
-      seenCodes.add(codeValue);
-      const slot = CLO_SLOT_BY_CODE[codeValue];
+      const slot = plan.slots[codeValue];
       values[`CLO_${slot}`] = String(clo.clo_text || '');
       values[`MPLO${slot}`] = cleanList(clo.mapped_sos).join(', ');
       values[`CLO_${slot}_TS`] = cleanList(clo.teaching_strategy).join('; ');
@@ -158,21 +184,18 @@
     const objectives = cleanList(course.course_objectives);
     if (objectives.length > 3) warnings.push(`${code}: only the first 3 of ${objectives.length} objectives fit the FES template`);
     for (let index = 1; index <= 3; index += 1) values[`O${index}`] = objectives[index - 1] || '';
-    for (let index = 1; index <= 10; index += 1) {
+    const clos = course.clos || [];
+    const plan = planCloSlots(clos, FES_CLO_SLOT_BY_CODE);
+    for (let index = 1; index <= Math.max(...Object.values(plan.slots)); index += 1) {
       values[`CLO_${index}`] = '';
       values[`MPLO${index}`] = '';
       values[`CLO_${index}_TS`] = '';
       values[`CLO_${index}_AM`] = '';
     }
-    const clos = course.clos || [];
-    if (clos.length > 10) throw new ValidationError(`contains ${clos.length} CLOs; FES template capacity is 10`);
-    const seenCodes = new Set();
+    plan.extra.forEach(([extraCode, extraSlot]) => { values[`${EXTRA_ROW_PREFIX}${extraSlot}`] = extraCode; });
     clos.forEach(clo => {
       const codeValue = cloCode(clo.clo_number);
-      if (!FES_CLO_SLOT_BY_CODE[codeValue]) throw new ValidationError(`unsupported FES CLO code ${codeValue}; no matching NCAAA row`);
-      if (seenCodes.has(codeValue)) throw new ValidationError(`duplicate CLO code ${codeValue}`);
-      seenCodes.add(codeValue);
-      const slot = FES_CLO_SLOT_BY_CODE[codeValue];
+      const slot = plan.slots[codeValue];
       values[`CLO_${slot}`] = String(clo.clo_text || '');
       values[`MPLO${slot}`] = cleanList(clo.mapped_sos).join(', ');
       values[`CLO_${slot}_TS`] = cleanList(clo.teaching_strategy).join('; ');
@@ -249,6 +272,60 @@
     return replaced;
   }
 
+  const rowText = node => elements(node, W_NS, 't').map(item => item.textContent).join('');
+  function rowSlot(row) {
+    for (const instruction of elements(row, W_NS, 'instrText')) {
+      const match = /MERGEFIELD\s+CLO_(\d+)\b(?!_)/.exec(instruction.textContent);
+      if (match) return Number(match[1]);
+    }
+    return null;
+  }
+  function rowFill(row) {
+    const cell = directChildren(row).find(child => child.namespaceURI === W_NS && child.localName === 'tc');
+    const shading = cell ? elements(cell, W_NS, 'shd')[0] : null;
+    return shading ? shading.getAttributeNS(W_NS, 'fill') : null;
+  }
+
+  /** Add CLO rows beyond the template's block for a domain, cloned from existing rows so the formatting is the template's. */
+  function extendCloTable(root, extraRows) {
+    if (!extraRows.length) return;
+    const table = elements(root, W_NS, 'tbl').find(candidate => directChildren(candidate).some(row => row.localName === 'tr' && rowSlot(row) !== null));
+    if (!table) throw new ValidationError('CLO table not found in the template');
+    const blocks = {};
+    directChildren(table).filter(row => row.namespaceURI === W_NS && row.localName === 'tr' && rowSlot(row) !== null).forEach(row => {
+      const firstCell = directChildren(row).find(child => child.localName === 'tc');
+      const match = /^([123])\.\d+$/.exec(rowText(firstCell).trim());
+      if (match) (blocks[match[1]] = blocks[match[1]] || []).push(row);
+    });
+    const usedIds = new Set(elements(root, '*', 'p').concat(elements(root, '*', 'tr')).map(node => node.getAttributeNS(W14_NS, 'paraId')).filter(Boolean));
+    let counter = 0x1A2B3C00;
+    const freshId = () => {
+      for (;;) {
+        counter += 1;
+        const candidate = counter.toString(16).toUpperCase().padStart(8, '0');
+        if (!usedIds.has(candidate)) { usedIds.add(candidate); return candidate; }
+      }
+    };
+    extraRows.slice().sort((a, b) => a[1] - b[1]).forEach(([codeValue, slot]) => {
+      const block = blocks[codeValue.split('.')[0]];
+      if (!block || !block.length) throw new ValidationError(`template has no CLO rows for domain ${codeValue.split('.')[0]}.x`);
+      const last = block[block.length - 1];
+      const wanted = { D9D9D9: 'F2F2F2', F2F2F2: 'D9D9D9' }[rowFill(last)] || 'F2F2F2';
+      const source = block.slice().reverse().find(row => rowFill(row) === wanted) || last; // alternate the shading like the template
+      const newRow = source.cloneNode(true);
+      const oldSlot = rowSlot(newRow);
+      const rename = text => text.replace(new RegExp(`\\bCLO_${oldSlot}(?!\\d)`, 'g'), `CLO_${slot}`).replace(new RegExp(`\\bMPLO${oldSlot}(?!\\d)`, 'g'), `MPLO${slot}`);
+      elements(newRow, W_NS, 'instrText').concat(elements(newRow, W_NS, 't')).forEach(node => { if (node.textContent) node.textContent = rename(node.textContent); });
+      const codeCell = directChildren(newRow).find(child => child.localName === 'tc');
+      const codeTexts = elements(codeCell, W_NS, 't');
+      codeTexts[0].textContent = codeValue;
+      codeTexts.slice(1).forEach(node => { node.textContent = ''; });
+      [newRow].concat(elements(newRow, W_NS, 'p')).forEach(node => { if (node.getAttributeNS(W14_NS, 'paraId')) node.setAttributeNS(W14_NS, 'w14:paraId', freshId()); });
+      last.parentNode.insertBefore(newRow, last.nextSibling);
+      block.push(newRow);
+    });
+  }
+
   function setCourseTypeCheckboxes(root, requirement) {
     const desired = {
       University: false, College: false, Program: true, Track: false, Others: false,
@@ -298,6 +375,9 @@
     if (elements(root, 'http://www.mozilla.org/newlayout/xml/parsererror.xml', 'parsererror').length || elements(root, '*', 'parsererror').length) {
       throw new ValidationError('The Word template XML could not be parsed');
     }
+    const extraRows = Object.keys(values).filter(name => name.startsWith(EXTRA_ROW_PREFIX)).map(name => [values[name], Number(name.slice(EXTRA_ROW_PREFIX.length))]);
+    values = Object.fromEntries(Object.entries(values).filter(([name]) => !name.startsWith(EXTRA_ROW_PREFIX)));
+    extendCloTable(root, extraRows);
     const replaced = replaceMergeFields(root, values);
     const missing = Object.keys(values).filter(name => !replaced.has(name)).sort();
     if (missing.length) throw new ValidationError(`expected merge field(s) not found: ${missing.join(', ')}`);
@@ -353,7 +433,7 @@
   const api = {
     CLO_SLOT_BY_CODE, FES_CLO_SLOT_BY_CODE, ValidationError, ExcludedCourse, cleanList, cloCode,
     normalizedCourseCode, filenameForCourse, isCoop, documentKindForCourse, contactHours,
-    validateAndBuildValues, validateAndBuildFesValues, fieldName, patchDocumentXml,
+    validateAndBuildValues, validateAndBuildFesValues, fieldName, patchDocumentXml, planCloSlots, EXTRA_ROW_PREFIX,
     templateUrlForCourse, generateDocxBlob, generateAndDownload,
     FIXED_VALUES, DOCX_MIME, downloadBlob
   };

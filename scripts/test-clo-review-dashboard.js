@@ -6,7 +6,9 @@ const crypto = require('crypto');
 const E = require('../assets/clo-review-dashboard-engine.js');
 
 const root = path.join(__dirname, '..');
-const currPath = path.join(root, 'data', 'ee_curriculum.json');
+// The QAC proposals are modelled against the frozen approved baseline, not the live curriculum, so they can never be applied twice.
+const currPath = path.join(root, 'data', 'ee_curriculum_term261_approved_baseline.json');
+const FROZEN_SHA256 = '97307f7a3d75255e8e24917fad19535d49e6a55d4c5f454bf37d6f2e21696152';
 const sha = () => crypto.createHash('sha256').update(fs.readFileSync(currPath)).digest('hex');
 const before = sha();
 const curr = JSON.parse(fs.readFileSync(currPath, 'utf8'));
@@ -106,6 +108,7 @@ check('Totals consistent: existing - omitted + added == final', tot.existing - t
 check('Totals consistent: unchanged + modified + omitted == existing', tot.unchanged + tot.modified + tot.omitted === tot.existing, '');
 
 // Baseline unchanged
+check('Frozen approved baseline is intact (pinned SHA-256)', before === FROZEN_SHA256, before);
 check('Approved baseline data file unchanged by the model', sha() === before && JSON.stringify(curr) === snapshot, '');
 
 // Import validation
