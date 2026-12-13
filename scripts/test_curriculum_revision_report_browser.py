@@ -90,6 +90,38 @@ def download(page, out, name):
     return got.value.suggested_filename, target
 
 
+def check_summary(page, base, out, name):
+    """The summary page shows the record's own numbers, from the second button on the card."""
+    page.set_viewport_size({'width': 1280, 'height': 900})
+    page.goto(f'{base}/index.html')
+    page.click('text=View Summary and Charts')
+    page.wait_for_selector('[data-chart="coverage"] svg')
+    assert 'one-to-one principle' in page.inner_text('[aria-labelledby="philosophy-title"]')
+    rows_all = [r for c in RECORD['courses'] for r in c['rows']]
+    count = lambda rows, *kinds: sum(r['kind'] in kinds for r in rows)
+    kinds = [('modified', 'renumbered'), ('merged',), ('omitted',), ('new', 'split'), ('unchanged',)]
+    tiles = dict(page.eval_on_selector_all('[data-tile]', 'els => els.map(e => [e.dataset.tile, e.querySelector("strong").textContent])'))
+    assert tiles == {'courses': '12', 'clos': str(RECORD['totals']['clos_after']), 'modified': str(count(rows_all, *kinds[0])),
+                     'merged': str(count(rows_all, *kinds[1])), 'omitted': str(count(rows_all, *kinds[2])), 'new': str(count(rows_all, *kinds[3]))}, tiles
+    page.locator('.data-view summary').nth(0).click()
+    page.locator('.data-view summary').nth(1).click()
+    changes, coverage = page.evaluate("() => [...document.querySelectorAll('.data-view table')].map(t => [...t.tBodies[0].rows].map(r => [...r.cells].map(c => c.textContent)))")
+    assert {r[0]: r[2:] for r in changes} == {c['code']: [str(count(c['rows'], *k)) for k in kinds] for c in RECORD['courses']}
+    assert [r[:3] for r in coverage] == [[s['so'], str(s['before']), str(s['after'])] for s in RECORD['so_coverage']]
+    labels = page.eval_on_selector_all('[data-chart="coverage"] path title', 'els => els.map(e => e.textContent)')
+    assert labels == [f"{s['so']}, Term {t}: {s[k]} CLOs" for s in RECORD['so_coverage'] for t, k in (('261', 'before'), ('262', 'after'))]
+    segments = page.locator('[data-chart="changes"] path').count()
+    assert segments == sum(1 for c in RECORD['courses'] for k in kinds if count(c['rows'], *k))
+    page.locator('.data-view summary').nth(0).click()
+    page.locator('.data-view summary').nth(1).click()
+    page.screenshot(path=str(out / f'{name}_summary.png'), full_page=True)
+    page.set_viewport_size({'width': 375, 'height': 800})
+    page.wait_for_timeout(300)
+    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'summary scrolls sideways on a phone'
+    page.screenshot(path=str(out / f'{name}_summary_phone.png'), full_page=True)
+    page.set_viewport_size({'width': 1280, 'height': 900})
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp())
     out.mkdir(parents=True, exist_ok=True)
@@ -129,6 +161,7 @@ def main():
             page.select_option('#reportScope', 'all')
             page.set_viewport_size({'width': 375, 'height': 800})
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'page scrolls sideways on a phone'
+            check_summary(page, f'http://127.0.0.1:{server.server_address[1]}/curriculum-vision', out, name)
             browser.close()
             assert not errors, (name, errors)
             print(f'{name}: passed')

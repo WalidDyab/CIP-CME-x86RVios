@@ -1,0 +1,36 @@
+/* Term 261-262 summary page. Chart colours are validated for this dark surface (colour-blind separation and contrast). */
+.summary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+.tile { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: #141f30; }
+.tile strong { font-size: 34px; line-height: 1.1; }
+.tile-label { font-size: 13px; font-weight: 700; }
+.tile-note { font-size: 12px; color: var(--muted); }
+.approval { margin: 14px 2px 0; color: var(--muted); font-size: 13px; }
+.chart-card { margin-top: 18px; padding: 22px; background: #141f30; }
+.chart-card h2 { margin: 0; }
+.chart-lead, .chart-note { color: var(--muted); line-height: 1.55; }
+.chart-lead { margin: 6px 0 12px; }
+.chart-note { margin: 14px 0 10px; font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.plot svg { display: block; }
+.plot text { font: 12px var(--sans); fill: var(--muted); }
+.plot text.axis { fill: var(--text); font-weight: 700; }
+.plot text.value { fill: var(--text); }
+.plot text.in-bar { fill: #08111e; font-weight: 800; }
+.plot path:hover { opacity: .8; }
+.series-0 { fill: #338ced; }
+.series-1 { fill: #e76624; }
+.series-2 { fill: #00a888; }
+.series-3 { fill: #d28e05; }
+.series-4 { fill: #4a5568; }
+.plot path.series-4 + title + text.in-bar, .plot path.series-4 + text.in-bar { fill: #fff; }
+.term-before { fill: #6b778a; }
+.term-after { fill: #338ced; }
+.data-view summary { cursor: pointer; font-size: 13px; color: var(--cyan); }
+.table-scroll { overflow-x: auto; margin-top: 10px; }
+.data-view table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-view th, .data-view td { padding: 7px 10px; border: 1px solid var(--line); text-align: left; }
+.summary-status { color: var(--muted); }
+.philosophy { margin: 10px 0 0; line-height: 1.7; }
+@media (max-width: 600px) { .chart-card { padding: 16px; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

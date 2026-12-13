@@ -12,3 +12,7 @@ The report states "Approved by the Department Curriculum Committee". Institution
 ## Course syllabus
 
 Section II lists CLO, NQF domain, wording, SO and performance indicators for every course. CLO ticks in the weekly schedule are pre-filled only where a curriculum topic records its own `clos` list; no course does at present.
+
+## Summary page
+
+`curriculum-vision/curriculum-revision-summary-term-261-to-262.html` shows headline figures, changes per course and Student Outcome coverage, computed from the same record.
