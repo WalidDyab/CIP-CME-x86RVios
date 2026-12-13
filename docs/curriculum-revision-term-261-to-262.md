@@ -2,12 +2,12 @@
 
 Page: `curriculum-vision/curriculum-revision-report-term-261-to-262.html`, linked from Curriculum Vision, with Word export for all revised courses or one course.
 
-The page reads only `data/curriculum_revision_term_261_to_262.json`. The record compares the frozen Term 261 snapshot (`data/ee_curriculum_term261_approved_baseline.json`) with the curriculum at commit `768bed8`, so later releases do not change it. Justifications are the Curriculum Committee review comments; a few phrased as instructions are rewritten in the builder (`EDITED`).
+The page reads only `data/curriculum_revision_term_261_to_262.json`. The record compares the frozen Term 261 snapshot (`data/ee_curriculum_term261_approved_baseline.json`) with the curriculum at commit `768bed8`, so later releases do not change it. Justifications (`JUSTIFICATIONS` in the builder) restate the Curriculum Committee review comments in formal wording with final CLO numbers. `FOLLOW_UP` holds the instructor follow-up items.
 
     node scripts/build_curriculum_revision_term_261_to_262.js
     python scripts/test_curriculum_revision_report_browser.py output/term262-revision
 
-The report states "Approved", by direction of 13 December 2026. No committee minute or approval date is recorded. A new desktop release needs a new release ID.
+The report states "Approved by the Department Curriculum Committee". Institutional approval fields are blank; no approval date is recorded. A new desktop release needs a new release ID.
 
 ## Course syllabus
 

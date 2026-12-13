@@ -82,10 +82,10 @@ def browser_checks(copy, port, label):
     from playwright.sync_api import sync_playwright
     pages = ['undergraduate-ee/program-overview.html', 'undergraduate-ee/course-dashboard.html', 'undergraduate-ee/course-syllabus.html', 'undergraduate-ee/so-leader-dashboard.html',
              'undergraduate-ee/clo-methods-review.html', 'undergraduate-ee/teaching-assessment-methods.html', 'curriculum-vision/clo-so-pi-alignment-analysis.html',
-             'curriculum-vision/nqf-2026-transition.html', 'curriculum-vision/clo-review-dashboard.html', 'curriculum-vision/clo-revision-report-term-251-to-261.html']
+             'curriculum-vision/nqf-2026-transition.html', 'curriculum-vision/clo-revision-report-term-251-to-261.html']
     server = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=copy, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1.3)
-    res = {'pages': {}, 'heat': {}, 'dashboard': {}, 'review_dashboard': {}}
+    res = {'pages': {}, 'heat': {}, 'dashboard': {}}
     curriculum = json.loads((copy / 'data' / 'ee_curriculum.json').read_text(encoding='utf-8'))
     try:
         with sync_playwright() as p:
@@ -123,8 +123,6 @@ def browser_checks(copy, port, label):
                         res['dashboard'] = {'ee351_shows_sdr_design': 'software-defined' in text, 'clo_numbers_found': sorted(set(re.findall(r'\b[123]\.\d\b', text)))}
                     except Exception as exc:  # pragma: no cover
                         res['dashboard'] = {'error': str(exc)[:100]}
-                if pg.endswith('clo-review-dashboard.html'):
-                    res['review_dashboard'] = {'courses_in_selector': page.locator('#courseSelect option').count(), 'load_error_visible': page.locator('#loadError').is_visible()}
                 page.close()
             browser.close()
     finally:

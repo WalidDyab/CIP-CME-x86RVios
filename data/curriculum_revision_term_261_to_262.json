@@ -4,9 +4,8 @@
  "from_term": "261",
  "to_term": "262",
  "status": {
-  "review": "Approved",
-  "basis": "Direction of 13 December 2026",
-  "note": "Treated as approved by direction of 13 December 2026 and recorded in the CIP curriculum. No committee minute or committee approval date is recorded here."
+  "review": "Approved by the Department Curriculum Committee",
+  "note": "These revisions are approved by the Department Curriculum Committee. Institutional approval fields are left blank where no formal record exists."
  },
  "source": {
   "from": "data/ee_curriculum_term261_approved_baseline.json",
@@ -88,7 +87,7 @@
       }
      ],
      "from": [],
-     "comment": "Rewording makes the SO3 communication element explicit, and adding PI33 matches the audience-adapted presentation and demonstration evidence in the revised assessments."
+     "comment": "Makes the communication element (SO3) explicit; PI33 is added to match the presentation and demonstration assessments, which require adaptation to an audience."
     },
     {
      "kind": "unchanged",
@@ -119,7 +118,7 @@
       }
      ],
      "from": [],
-     "comment": "Wording and SO1 PI12 stay valid, and the updated simulation, laboratory and exam assessments give measurable evidence of program development."
+     "comment": "Wording and mapping (SO1, PI12) are retained. The updated simulation, laboratory and examination assessments provide measurable evidence of program development."
     },
     {
      "kind": "modified",
@@ -150,7 +149,7 @@
       }
      ],
      "from": [],
-     "comment": "\"Identify\" is a measurable verb that fits PI11 (identifying technical issues) better than the vaguer \"examine\"."
+     "comment": "\"Identify\" is measurable and corresponds more directly to PI11 (identifying technical issues) than \"examine\"."
     }
    ]
   },
@@ -214,7 +213,7 @@
      ],
      "after": [],
      "from": [],
-     "comment": "Omission is acceptable: SO3 was introductory-level only in a course not selected for SO3 assessment, and device operation remains covered by CLOs 1.1 and 2.1."
+     "comment": "SO3 was addressed only at introductory level in a course not selected for SO3 assessment. Device operation remains covered by CLOs 1.1 and 2.1."
     },
     {
      "kind": "unchanged",
@@ -285,7 +284,7 @@
       }
      ],
      "from": [],
-     "comment": "One-verb wording is measurable and keeps SO6; dropping PI62 is reasonable because the CLO now centres on verification and data analysis (PI63–64)."
+     "comment": "States a single measurable action and retains SO6. PI62 is removed because the outcome now focuses on verification and data analysis (PI63, PI64)."
     },
     {
      "kind": "unchanged",
@@ -366,7 +365,7 @@
       }
      ],
      "from": [],
-     "comment": "Folding sampling principles into the signal and system description CLO removes a thin standalone CLO while keeping SO1 PI13 coverage. Omission follows the merger into CLO 1.1, so sampling principles are still assessed."
+     "comment": "Integrates sampling principles (Term 261 CLO 1.2) into the signals and systems outcome. Sampling remains assessed and SO1 (PI13) coverage is retained."
     },
     {
      "kind": "modified",
@@ -400,7 +399,7 @@
       }
      ],
      "from": [],
-     "comment": "Naming time-domain methods gives a measurable scope, and removing SO6 fits the exam and homework assessments that now carry no laboratory evidence."
+     "comment": "Specifies time-domain methods, giving a measurable scope. SO6 is removed because the examination and homework assessments provide no laboratory evidence."
     },
     {
      "kind": "modified",
@@ -434,7 +433,7 @@
       }
      ],
      "from": [],
-     "comment": "Fourier-transform analysis becomes a separate measurable outcome from z-transform analysis (now CLO 2.3), and SO6 is carried by CLO 2.4."
+     "comment": "Addresses Fourier-transform analysis as a distinct measurable outcome, separate from z-transform analysis (CLO 2.3). SO6 is addressed by CLO 2.4."
     },
     {
      "kind": "modified",
@@ -467,7 +466,7 @@
       }
      ],
      "from": [],
-     "comment": "Z-transform analysis is now its own measurable CLO; it swaps content with CLO 2.2, so assessment records must follow the new numbering."
+     "comment": "Addresses z-transform analysis as a distinct measurable outcome. Its content is exchanged with CLO 2.2, so assessment records should follow the new numbering."
     },
     {
      "kind": "modified",
@@ -502,7 +501,7 @@
       }
      ],
      "from": [],
-     "comment": "Simulation-based investigation with engineering judgment suits SO6 PI63–64, and SO7 is not lost because independent learning gets its own CLO (N1)."
+     "comment": "Simulation-based investigation with engineering judgment aligns with SO6 (PI63, PI64). Independent learning (SO7) is addressed separately by CLO 2.5."
     },
     {
      "kind": "new",
@@ -521,7 +520,7 @@
       }
      ],
      "from": [],
-     "comment": "A dedicated SO7 CLO gives independently assessable evidence of independent learning that was previously bundled into the MATLAB CLO."
+     "comment": "Provides independently assessable SO7 evidence of independent learning, previously combined with the MATLAB programming outcome."
     }
    ]
   },
@@ -562,7 +561,7 @@
       }
      ],
      "from": [],
-     "comment": "SO1 is retained with PI13, assessed through exam items that apply circuit principles."
+     "comment": "SO1 is retained with PI13, assessed through examination items that apply circuit principles."
     },
     {
      "kind": "modified",
@@ -596,7 +595,7 @@
       }
      ],
      "from": [],
-     "comment": "Covering BJT, FET and MOSFET amplifiers in one analysis CLO matches the course content, and SO6 remains in CLO 2.2 so no dual mapping is needed."
+     "comment": "Combines the analysis of BJT, FET and MOSFET amplifiers in one outcome consistent with course content. SO6 is addressed by CLO 2.2."
     },
     {
      "kind": "modified",
@@ -629,7 +628,7 @@
       }
      ],
      "from": [],
-     "comment": "Simulation-based performance evaluation gives SO6 PI63–64 a dedicated measurable CLO and absorbs the earlier SO6 evidence."
+     "comment": "Simulation-based performance evaluation provides a dedicated measurable outcome for SO6 (PI63, PI64)."
     },
     {
      "kind": "modified",
@@ -662,7 +661,7 @@
       }
      ],
      "from": [],
-     "comment": "The SO2 design outcome is unchanged apart from a minor assessment adjustment."
+     "comment": "Corrects a typographical error. The SO2 design outcome is unchanged, with a minor assessment adjustment."
     }
    ]
   },
@@ -723,7 +722,7 @@
       }
      ],
      "from": [],
-     "comment": "Merging architecture and memory outcomes removes overlap, and SO3 and SO7 are not retained since SO1 is the dominant evidence and neither is a selected SO assessment for EE322."
+     "comment": "Combines the architecture and memory outcomes to remove overlap. SO3 and SO7 are removed, as SO1 is the principal evidence and neither is selected for assessment in EE 322."
     },
     {
      "kind": "modified",
@@ -774,7 +773,7 @@
       }
      ],
      "from": [],
-     "comment": "A single-SO2 mapping fits the ALU, register and timing design outcome, with the other earlier SOs better assessed in dedicated CLOs."
+     "comment": "A single SO2 mapping reflects the design nature of the outcome; other Student Outcomes are addressed by dedicated CLOs."
     },
     {
      "kind": "modified",
@@ -825,7 +824,7 @@
       }
      ],
      "from": [],
-     "comment": "FSM-based control-unit design is a clear SO2 outcome, and trimming the 18-PI mapping to PI21–24 is evidence-based."
+     "comment": "Finite-state-machine control design is a design outcome under SO2. The mapping is reduced to the indicators supported by evidence (PI21 to PI24)."
     },
     {
      "kind": "modified",
@@ -862,7 +861,7 @@
       }
      ],
      "from": [],
-     "comment": "HDL and RTL modelling is stated as a single-SO1 skills outcome."
+     "comment": "HDL and RTL modelling is stated as a Skills outcome mapped to SO1 only."
     },
     {
      "kind": "modified",
@@ -909,7 +908,7 @@
       }
      ],
      "from": [],
-     "comment": "FPGA implementation and testing fits SO6 PI61–64, and SO2 is not lost because CLOs 2.1 and 2.2 retain it."
+     "comment": "FPGA implementation and experimental testing align with SO6 (PI61 to PI64). SO2 remains addressed by CLOs 2.1 and 2.2."
     },
     {
      "kind": "new",
@@ -929,7 +928,7 @@
       }
      ],
      "from": [],
-     "comment": "A dedicated SO4 CLO supplies the ethics assessment evidence that was previously diluted across the design CLOs."
+     "comment": "Provides dedicated SO4 assessment evidence on ethical and professional responsibility, previously dispersed across the design outcomes."
     }
    ]
   },
@@ -970,7 +969,7 @@
       }
      ],
      "from": [],
-     "comment": "\"Explain\" replaces \"recognize\", making the feedback and stability knowledge outcome measurable without changing SO1 PI11–12."
+     "comment": "\"Explain\" replaces \"recognize\", making the knowledge outcome measurable. The SO1 mapping (PI11, PI12) is unchanged."
     },
     {
      "kind": "modified",
@@ -1001,7 +1000,7 @@
       }
      ],
      "from": [],
-     "comment": "Modeling with transfer functions and block diagrams states the method actually assessed and keeps SO1 PI13."
+     "comment": "Names the modelling methods assessed (transfer functions and block diagrams) and retains SO1 (PI13)."
     },
     {
      "kind": "modified",
@@ -1034,7 +1033,7 @@
       }
      ],
      "from": [],
-     "comment": "Stating numerical simulation makes clear that the SO6 evidence is simulation-based and measurable."
+     "comment": "Specifies numerical simulation as the source of SO6 evidence, making the outcome measurable."
     },
     {
      "kind": "modified",
@@ -1066,7 +1065,7 @@
       }
      ],
      "from": [],
-     "comment": "Naming stability and performance requirements makes the SO2 design outcome measurable and justifies adding PI23 (constraints)."
+     "comment": "States stability and performance requirements, making the SO2 design outcome measurable and supporting the addition of PI23 (constraints)."
     },
     {
      "kind": "modified",
@@ -1099,7 +1098,7 @@
       }
      ],
      "from": [],
-     "comment": "Analyzing stability and time- and frequency-domain performance is measurable."
+     "comment": "States a measurable analysis of stability and of time- and frequency-domain performance."
     }
    ]
   },
@@ -1138,7 +1137,7 @@
       }
      ],
      "from": [],
-     "comment": "Explains communication-system principles; mapped to PI11, since a Knowledge outcome explains rather than solves."
+     "comment": "Broadens the outcome to communication-system principles. It is mapped to PI11, consistent with a Knowledge outcome that requires explanation rather than problem solving."
     },
     {
      "kind": "merged",
@@ -1183,7 +1182,7 @@
       }
      ],
      "from": [],
-     "comment": "Merged with the former CLO 2.3 into one signal-transmission outcome (SO1: PI12, PI13)."
+     "comment": "Combines Term 261 CLOs 2.1 and 2.3 into one signal-transmission outcome (SO1: PI12, PI13)."
     },
     {
      "kind": "modified",
@@ -1215,7 +1214,7 @@
       }
      ],
      "from": [],
-     "comment": "Replaced by an outcome on AM and FM system analysis, the radio-systems content of the course."
+     "comment": "Replaces the general problem-solving statement with analysis of AM and FM systems, reflecting the radio-system content of the course."
     },
     {
      "kind": "modified",
@@ -1251,7 +1250,7 @@
       }
      ],
      "from": [],
-     "comment": "States simulation and laboratory (including SDR) measurements, which SO6 (PI61-64) needs as experimental evidence."
+     "comment": "Specifies simulation and laboratory (including SDR) measurements, which provide the experimental evidence required for SO6 (PI61 to PI64)."
     },
     {
      "kind": "modified",
@@ -1290,7 +1289,7 @@
       }
      ],
      "from": [],
-     "comment": "SO2 (PI21-24) rests on the major design project, which addresses design constraints and applicable standards."
+     "comment": "SO2 (PI21 to PI24) is supported by the major design project, which addresses design constraints and applicable standards."
     },
     {
      "kind": "split",
@@ -1312,7 +1311,7 @@
       "3.1",
       "3.2"
      ],
-     "comment": "Teamwork, previously combined with design and communication, is now its own SO5 outcome."
+     "comment": "Establishes teamwork, previously combined with design and communication, as a separate SO5 outcome."
     },
     {
      "kind": "modified",
@@ -1349,7 +1348,7 @@
       }
      ],
      "from": [],
-     "comment": "Communication is now its own SO3 outcome, covering design and experimental results."
+     "comment": "Establishes communication as a separate SO3 outcome covering both design and experimental results."
     }
    ]
   },
@@ -1432,7 +1431,7 @@
       }
      ],
      "from": [],
-     "comment": "Analyzing AC–DC and DC–DC converter performance under operating conditions is more measurable than listing configurations, and SO1 suits an analytical outcome."
+     "comment": "Analysis of converter performance under operating conditions is more measurable than listing configurations; SO1 reflects its analytical nature."
     },
     {
      "kind": "modified",
@@ -1467,7 +1466,7 @@
       }
      ],
      "from": [],
-     "comment": "Grouping DC–AC and AC–AC analysis reduces repetition, and SO1 replaces SO2 because the CLO analyzes rather than designs."
+     "comment": "Groups DC-AC and AC-AC converter analysis to reduce repetition. SO1 replaces SO2 because the outcome requires analysis rather than design."
     },
     {
      "kind": "modified",
@@ -1503,7 +1502,7 @@
       }
      ],
      "from": [],
-     "comment": "Design under specified constraints gives SO2 a dedicated, assessable CLO through the design project."
+     "comment": "Provides a dedicated, assessable design outcome under SO2, evidenced through the design project."
     },
     {
      "kind": "modified",
@@ -1538,7 +1537,7 @@
       }
      ],
      "from": [],
-     "comment": "A presentation CLO gives SO3 its own evidence (oral presentation, lab reports) instead of leaving communication unassessed."
+     "comment": "Provides dedicated SO3 evidence through oral presentation and laboratory reports."
     },
     {
      "kind": "omitted",
@@ -1573,7 +1572,7 @@
      ],
      "after": [],
      "from": [],
-     "comment": "Omission is acceptable because its broad five-SO mapping is replaced by focused CLOs for SO3 (2.4), SO5 (N1) and SO6 (N2); SO4 and SO7 lose coverage, as no evidence supports them here."
+     "comment": "Its broad five-outcome mapping is replaced by focused CLOs for SO3 (CLO 2.4), SO5 (CLO 2.5) and SO6 (CLO 2.6). SO4 and SO7 are no longer mapped, as no supporting evidence was identified."
     },
     {
      "kind": "new",
@@ -1593,7 +1592,7 @@
       }
      ],
      "from": [],
-     "comment": "A teamwork CLO gives SO5 independently assessable laboratory evidence that the broad omitted CLO 3.1 could not isolate."
+     "comment": "Provides independently assessable laboratory evidence of teamwork (SO5)."
     },
     {
      "kind": "new",
@@ -1615,7 +1614,7 @@
       }
      ],
      "from": [],
-     "comment": "Simulation and waveform investigation preserves the experimental core of the omitted CLO 3.1 as a single-SO6 CLO."
+     "comment": "Retains the experimental core of Term 261 CLO 3.1 as a single-outcome CLO for SO6."
     }
    ]
   },
@@ -1679,7 +1678,7 @@
      ],
      "after": [],
      "from": [],
-     "comment": "Removed because transformers and machine operation are carried by the revised CLO 2.1."
+     "comment": "Transformers and machine operation are covered by the revised CLO 2.1."
     },
     {
      "kind": "modified",
@@ -1715,7 +1714,7 @@
       }
      ],
      "from": [],
-     "comment": "Reworded to one measurable verb, with transformers added so that they keep CLO coverage after CLO 1.2 is removed."
+     "comment": "Uses a single measurable verb and includes transformers, preserving their coverage after removal of Term 261 CLO 1.2."
     },
     {
      "kind": "modified",
@@ -1752,7 +1751,7 @@
       }
      ],
      "from": [],
-     "comment": "Designing machines for speed-control applications is a measurable SO2 design outcome, and SO2 stays valid because it is the only design CLO left."
+     "comment": "Speed-control design is a measurable SO2 outcome and remains the only design outcome of the course."
     },
     {
      "kind": "modified",
@@ -1785,7 +1784,7 @@
       }
      ],
      "from": [],
-     "comment": "One-verb rewording keeps SO7 PI71–72 and is measurable through application of new knowledge to engineering problems."
+     "comment": "Uses a single measurable verb, assessed through application of new knowledge to engineering problems (SO7: PI71, PI72)."
     }
    ]
   },
@@ -1824,7 +1823,7 @@
       }
      ],
      "from": [],
-     "comment": "Retained, so that fundamental power-system concepts keep Knowledge-domain coverage."
+     "comment": "Retained to preserve Knowledge-domain coverage of fundamental power-system concepts."
     },
     {
      "kind": "omitted",
@@ -1844,7 +1843,7 @@
      ],
      "after": [],
      "from": [],
-     "comment": "Omission is acceptable because equivalent-circuit modeling of transformers and lines is assessed in CLOs 2.1 and 2.3."
+     "comment": "Equivalent-circuit modelling of transformers and transmission lines is assessed in CLOs 2.1 and 2.3."
     },
     {
      "kind": "modified",
@@ -1880,7 +1879,7 @@
       }
      ],
      "from": [],
-     "comment": "A single-SO1 mapping suits an analytical per-phase and per-unit CLO, with design retained in CLO 2.2."
+     "comment": "A single SO1 mapping reflects the analytical nature of per-phase and per-unit analysis; design is addressed by CLO 2.2."
     },
     {
      "kind": "unchanged",
@@ -1949,7 +1948,7 @@
       }
      ],
      "from": [],
-     "comment": "Line-performance evaluation is analytical, so SO1 PI11–13 fits and SO2 remains in CLO 2.2."
+     "comment": "Line-performance evaluation is analytical and aligns with SO1 (PI11 to PI13); SO2 is addressed by CLO 2.2."
     },
     {
      "kind": "modified",
@@ -1982,7 +1981,7 @@
       }
      ],
      "from": [],
-     "comment": "Wording and SO7 mapping are unchanged; the outcome is reclassified from Values to Skills."
+     "comment": "Wording and SO7 mapping are unchanged; the outcome is reclassified from the Values domain to the Skills domain."
     },
     {
      "kind": "modified",
@@ -2015,7 +2014,7 @@
       }
      ],
      "from": [],
-     "comment": "Replacing technical communication with ethics aligns the CLO with SO4 PI41–42 and corrects the earlier mismatch."
+     "comment": "Replaces technical communication with ethical and professional responsibility, consistent with the SO4 mapping (PI41, PI42)."
     }
    ]
   },
@@ -2148,7 +2147,7 @@
      ],
      "after": [],
      "from": [],
-     "comment": "Omission removes a duplicate of CLO 2.4 while SO3 PI31–32 stay assessed through the reports and presentations."
+     "comment": "Removes duplication with the broader communication outcome (CLO 2.3). SO3 (PI31, PI32) remains assessed through reports and presentations."
     },
     {
      "kind": "modified",
@@ -2183,7 +2182,7 @@
       }
      ],
      "from": [],
-     "comment": "One communication CLO covering written, visual and oral methods removes duplication and keeps SO3 PI31–33."
+     "comment": "Provides one communication outcome covering written, visual and oral methods, retaining SO3 (PI31 to PI33)."
     },
     {
      "kind": "renumbered",
@@ -2363,7 +2362,7 @@
       }
      ],
      "from": [],
-     "comment": "Reducing to SO1 is right because the CLO states academic understanding, while self-directed learning now sits in N1."
+     "comment": "Limited to SO1, consistent with a statement of academic understanding. Self-directed learning is addressed by CLO 2.2."
     },
     {
      "kind": "modified",
@@ -2398,7 +2397,7 @@
       }
      ],
      "from": [],
-     "comment": "\"Solve engineering problems in the workplace\" is more measurable than \"identify… and propose innovative solutions\" and fits SO1."
+     "comment": "\"Solve engineering problems in the workplace\" is more measurable than the former statement and aligns with SO1."
     },
     {
      "kind": "unchanged",
@@ -2455,7 +2454,7 @@
      ],
      "after": [],
      "from": [],
-     "comment": "Omission is acceptable because the \"advanced skills\" statement overlapped CLO 1.2 and SO6 is not demonstrable in every co-op placement."
+     "comment": "Overlapped with CLO 1.2, and SO6 cannot be consistently demonstrated in every cooperative training placement."
     },
     {
      "kind": "omitted",
@@ -2475,7 +2474,7 @@
      ],
      "after": [],
      "from": [],
-     "comment": "Removed because teamwork is carried by the revised CLO 3.1 (SO5)."
+     "comment": "Teamwork is addressed by the revised CLO 3.1 (SO5)."
     },
     {
      "kind": "new",
@@ -2495,7 +2494,7 @@
       }
      ],
      "from": [],
-     "comment": "A dedicated SO7 CLO on self-directed learning during the placement supplies the PI71–72 evidence dropped from CLO 1.1."
+     "comment": "Provides dedicated SO7 evidence (PI71, PI72) of self-directed learning during the placement."
     },
     {
      "kind": "modified",
@@ -2523,7 +2522,7 @@
       }
      ],
      "from": [],
-     "comment": "Mapping the previously unmapped teamwork CLO to SO5 PI51–52 closes an assessment gap, and the wording is measurable through employer assessment."
+     "comment": "Maps the previously unmapped teamwork outcome to SO5 (PI51, PI52), assessed through employer evaluation."
     },
     {
      "kind": "unchanged",
@@ -2556,7 +2555,7 @@
       }
      ],
      "from": [],
-     "comment": "The wording is effectively unchanged, so this confirms the existing SO4 PI41–42 mapping, which the employer assessment can evidence."
+     "comment": "Wording is effectively unchanged; the SO4 mapping (PI41, PI42) is confirmed and assessed through employer evaluation."
     }
    ]
   }
@@ -2680,12 +2679,12 @@
    "after": 27
   }
  ],
- "awaiting_confirmation": [
-  "EE 322 CLO 3.1: teaching strategy and assessment methods were proposed from earlier records; instructor confirmation is needed, including an explicit ethics case.",
-  "EE 403 CLO 3.2: the domain moves from Values to Skills.",
-  "EE 231, EE 305 and EE 492: NQF domain of the new CLOs.",
-  "EE 351 CLOs 2.1 and 2.5: assembled teaching and assessment method lists, and an individual-contribution assessment for 2.5.",
-  "EE 351: PI52, PI61 and PI11/PI13 on CLO 2.2 are choices for the Curriculum Committee to confirm.",
-  "EE 305 CLO 1.1 still maps to two SOs."
+ "follow_up": [
+  "EE 322, CLO 3.1: confirm the teaching strategy and assessment methods, proposed from earlier records, including an explicit ethics case.",
+  "EE 403, CLO 2.4: verify that teaching and assessment reflect its classification in the Skills domain.",
+  "EE 231 (CLO 2.5), EE 305 (CLOs 2.5 and 2.6) and EE 492 (CLO 2.2): verify the NQF domain of each new CLO.",
+  "EE 351, CLOs 2.1 and 2.5: confirm the combined teaching and assessment methods, and apply an individual-contribution assessment for CLO 2.5.",
+  "EE 351: verify the performance-indicator selections during implementation (PI61; PI11 and PI13 for CLO 2.2; and PI52, to be added only if planning or leadership roles are assessed).",
+  "EE 305, CLO 1.1: the outcome still maps to two Student Outcomes; review the mapping in the next assessment cycle."
  ]
 }

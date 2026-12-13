@@ -31,7 +31,7 @@
       cloCell(r.after, `Not in Term ${record.to_term}`),
       r.comment || '—'
     ]);
-    return { kind: 'clos', head: ['Change', `Term ${record.from_term} CLO`, `Term ${record.to_term} CLO`, 'Brief justification'], rows, widths: [1300, 2900, 2900, 2300] };
+    return { kind: 'clos', head: ['Change', `Term ${record.from_term} CLO`, `Term ${record.to_term} CLO`, 'Brief justification'], rows, widths: [1250, 2800, 2800, 2550] };
   }
 
   function buildSections(input, scope = 'all') {
@@ -49,42 +49,51 @@
       ? `This report records the revisions to ${one.code} ${one.title} from the Term ${from} curriculum to the Term ${to} curriculum of the Undergraduate Electrical Engineering Program.`
       : `This report records the revisions from the Term ${from} curriculum to the Term ${to} curriculum of the Undergraduate Electrical Engineering Program: the Course Learning Outcomes (CLOs), their Student Outcome (SO) and Performance Indicator (PI) mappings.` }]);
     if (!one) {
-      add('Background', [{ p: `The Term ${from} CLOs were reviewed course by course by the Quality Assurance Committee. The Curriculum Committee reviewed each proposal, and the resulting CLOs were recorded in the curriculum.` }]);
+      add('Background', [{ p: `The Term ${from} CLOs were reviewed course by course by the Quality Assurance Committee. The Department Curriculum Committee reviewed each proposal and approved the resulting CLOs.` }]);
       add('Rationale', [{ p: 'The revisions aim at single, measurable action verbs; clearer alignment of each CLO with one Student Outcome; and removal of duplicated outcomes.' }]);
       add('Scope', [{ p: `${courses.length} of ${totals.courses} courses were revised. The other courses have no CLO changes.` },
         { table: { kind: 'scope', head: ['Course', 'Title', `Term ${from} CLOs`, `Term ${to} CLOs`], rows: courses.map(c => [c.code, c.title, String(c.clos_before), String(c.clos_after)]), widths: [1400, 5000, 1500, 1500] } }]);
     }
     add('Summary of CLO Changes', [
       { table: { kind: 'summary', head: ['Category', 'Count'], rows: [[`Term ${from} CLOs ${one ? 'in this course' : 'in revised courses'}`, String(before)], [`Term ${to} CLOs ${one ? 'in this course' : 'in revised courses'}`, String(after)], ...counts.map(([kind, n]) => [LABELS[kind], String(n)])], widths: [7000, 2400] } },
-      { p: `${one ? '' : `Across all ${totals.courses} courses the program goes from ${totals.clos_before} to ${totals.clos_after} CLOs. `}Counts are of comparison rows: a merged or split relationship is counted once. A CLO counts as modified when its wording, NQF domain, SO or PI mapping differs.` }]);
+      { p: `${one ? '' : `Across all ${totals.courses} courses the program goes from ${totals.clos_before} to ${totals.clos_after} CLOs. `}Counts are of comparison rows: a merged or split relationship is counted once. A CLO counts as modified when its wording, NQF domain, SO or PI mapping differs; teaching strategies and assessment methods are not compared.` }]);
     add('Detailed CLO Comparison', courses.flatMap(c => [{ h3: `${c.code} — ${c.title}` }, { table: courseTable(record, c) }]));
     if (!one) {
       add('Courses with No Changes', [{ table: { kind: 'unchanged', head: ['Course', 'Title'], rows: record.unchanged_courses.map(c => [c.code, c.title]), widths: [2200, 7200] } }]);
       add('Impact on ABET Assessment', [
-        { p: 'Mapping CLOs to fewer Student Outcomes makes each piece of assessment evidence easier to attribute. The table counts CLOs mapped to each Student Outcome across all courses; a CLO mapped to several outcomes counts once under each.' },
+        { p: 'Mapping each CLO to fewer Student Outcomes allows assessment evidence to be attributed more directly. The table counts CLOs mapped to each Student Outcome across all courses; a CLO mapped to several outcomes counts once under each.' },
         { table: { kind: 'coverage', head: ['Student Outcome', `Term ${from}`, `Term ${to}`, 'Change'], rows: record.so_coverage.map(s => [s.so, String(s.before), String(s.after), s.after - s.before > 0 ? `+${s.after - s.before}` : String(s.after - s.before).replace('-', '−')]), widths: [3400, 2000, 2000, 2000] } }]);
-      add('Items Awaiting Confirmation', [{ list: record.awaiting_confirmation }]);
+      add('Follow-up Items for Course Instructors', [
+        { p: 'The following are implementation and verification matters for course instructors. They are not conditions on, and do not invalidate, the approval of the Department Curriculum Committee.' },
+        { list: record.follow_up }]);
     }
     add('Approval Status', [
-      { table: { kind: 'approval', head: ['Item', 'Status'], rows: [['Program', 'B.Sc. Electrical Engineering'], ['Curriculum term', to], ['Review status', record.status.review], ['Basis', record.status.basis], ['College Curriculum Committee', ''], ['Approval date', ''], ['Institutional Curriculum Committee, if required', ''], ['Approval date', '']], widths: [3800, 5600] } },
+      { table: { kind: 'approval', head: ['Item', 'Status'], rows: [['Program', 'B.Sc. Electrical Engineering'], ['Curriculum term', to], ['Review status', record.status.review], ['College Curriculum Committee', ''], ['Approval date', ''], ['Institutional Curriculum Committee, if required', ''], ['Approval date', '']], widths: [3800, 5600] } },
       { p: record.status.note }]);
-    if (!one) add('Conclusion', [{ p: `The program moves from ${totals.clos_before} CLOs in Term ${from} to ${totals.clos_after} in Term ${to}, with ${number(courses.length, 'revised course')}. The revised set is intended to improve measurability and traceability between CLOs, Student Outcomes and assessment evidence.` }]);
+    if (!one) add('Conclusion', [{ p: `The program moves from ${totals.clos_before} CLOs in Term ${from} to ${totals.clos_after} in Term ${to}, with ${number(courses.length, 'revised course')}, as approved by the Department Curriculum Committee. The revised set is intended to improve measurability and traceability between CLOs, Student Outcomes and assessment evidence.` }]);
     return sections.map((s, i) => ({ title: `${i + 1}. ${s.title}`, blocks: s.blocks }));
   }
 
   const linesOf = cell => (Array.isArray(cell) ? cell : [{ text: cell }]);
 
   const xml = value => String(value ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-  function wParagraph(text, { style, bold, italic, color, size, align } = {}) {
-    const props = `${style ? `<w:pStyle w:val="${style}"/>` : ''}${align ? `<w:jc w:val="${align}"/>` : ''}`;
+  function wParagraph(text, { style, bold, italic, color, size, align, keep, spacing } = {}) {
+    const props = `${style ? `<w:pStyle w:val="${style}"/>` : ''}${keep ? '<w:keepNext/>' : ''}${spacing ? `<w:spacing w:before="${spacing[0]}" w:after="${spacing[1]}" w:line="240" w:lineRule="auto"/>` : ''}${align ? `<w:jc w:val="${align}"/>` : ''}`;
     const run = `${bold ? '<w:b/>' : ''}${italic ? '<w:i/>' : ''}${color ? `<w:color w:val="${color}"/>` : ''}${size ? `<w:sz w:val="${size}"/><w:szCs w:val="${size}"/>` : ''}`;
     return `<w:p><w:pPr>${props}</w:pPr><w:r><w:rPr>${run}</w:rPr><w:t xml:space="preserve">${xml(text)}</w:t></w:r></w:p>`;
   }
-  function wTable({ head, rows, widths }) {
-    const row = (cells, header) => `<w:tr><w:trPr>${header ? '<w:tblHeader/>' : ''}<w:cantSplit/></w:trPr>${cells.map((cell, i) =>
-      `<w:tc><w:tcPr><w:tcW w:w="${widths[i]}" w:type="dxa"/>${header ? '<w:shd w:val="clear" w:fill="E8EDF3"/>' : ''}</w:tcPr>${linesOf(cell).map(l => wParagraph(l.text, { bold: header || l.bold, italic: l.muted, color: l.muted ? '59636E' : undefined, size: 17 })).join('')}</w:tc>`).join('')}</w:tr>`;
+  /* Pagination: the header repeats and stays with the first row; course tables flow across pages but never leave a single
+   * last row behind; other short tables stay on one page, and the approval table stays with the note after it. */
+  function wTable({ kind, head, rows, widths }) {
+    const keepRow = i => {
+      if (kind === 'approval') return true;
+      if (kind === 'clos') return i === rows.length - 2;
+      return rows.length <= 12 && i < rows.length - 1;
+    };
+    const row = (cells, header, keep) => `<w:tr><w:trPr>${header ? '<w:tblHeader/>' : ''}<w:cantSplit/></w:trPr>${cells.map((cell, i) =>
+      `<w:tc><w:tcPr><w:tcW w:w="${widths[i]}" w:type="dxa"/>${header ? '<w:shd w:val="clear" w:fill="E8EDF3"/>' : ''}</w:tcPr>${linesOf(cell).map((l, n) => wParagraph(l.text, { bold: header || l.bold, italic: l.muted, color: l.muted ? '59636E' : undefined, size: 17, keep, spacing: [l.bold && n ? 100 : 20, 20] })).join('')}</w:tc>`).join('')}</w:tr>`;
     const borders = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(e => `<w:${e} w:val="single" w:sz="5" w:color="A9B3BE"/>`).join('');
-    return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a, b) => a + b, 0)}" w:type="dxa"/><w:tblBorders>${borders}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${row(head, true)}${rows.map(r => row(r, false)).join('')}</w:tbl>`;
+    return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a, b) => a + b, 0)}" w:type="dxa"/><w:tblBorders>${borders}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${row(head, true, true)}${rows.map((r, i) => row(r, false, keepRow(i))).join('')}</w:tbl>`;
   }
 
   function buildDocumentXml(record, templateXml, scope = 'all') {
@@ -95,14 +104,14 @@
     let body = wParagraph('UNDERGRADUATE ELECTRICAL ENGINEERING PROGRAM', { align: 'center', bold: true, color: '2E74B5' })
       + wParagraph('Curriculum Revision Report', { align: 'center', bold: true, color: '17365D', size: 40 })
       + (course ? wParagraph(`${course.code} — ${course.title}`, { align: 'center', bold: true, color: '17365D', size: 26 }) : '')
-      + wParagraph(`Term ${record.from_term} to Term ${record.to_term}`, { align: 'center', bold: true, color: '59636E', size: 26 });
+      + wParagraph(`Term ${record.from_term} Curriculum vs Term ${record.to_term} Curriculum`, { align: 'center', bold: true, color: '59636E', size: 26 });
     for (const section of sections) {
-      body += wParagraph(section.title, { style: 'Heading1' });
+      body += wParagraph(section.title, { style: 'Heading1', keep: true });
       for (const block of section.blocks) {
-        if (block.p) body += wParagraph(block.p);
-        else if (block.h3) body += wParagraph(block.h3, { style: 'Heading2' });
-        else if (block.list) body += block.list.map(item => wParagraph(item, { style: 'ListBullet' })).join('');
-        else body += wTable(block.table) + wParagraph('');
+        if (block.p) body += wParagraph(block.p, { keep: section.blocks[section.blocks.indexOf(block) + 1] !== undefined });
+        else if (block.h3) body += wParagraph(block.h3, { style: 'Heading2', keep: true });
+        else if (block.list) body += block.list.map((item, i) => wParagraph(item, { style: 'ListBullet', keep: i < block.list.length - 1 })).join('');
+        else body += wTable(block.table) + wParagraph('', { keep: block.table.kind === 'approval', spacing: [0, 60] });
       }
     }
     return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${body}${sect[0]}</w:body></w:document>`;

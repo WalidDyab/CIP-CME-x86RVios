@@ -15,4 +15,4 @@
 .report-generator label{max-width:100%}
 .report-generator-controls select:disabled,#downloadWord:disabled{opacity:.65}
 @media(max-width:700px){.document{padding:20px 14px}.table-scroll table{min-width:560px}}
-@media print{.table-scroll{overflow:visible}}
+@media print{.table-scroll{overflow:visible}#changeReport h2,#changeReport h3{break-after:avoid}#changeReport tr{break-inside:avoid}#changeReport thead{display:table-header-group}.chg-summary,.chg-coverage,.chg-approval{break-inside:avoid}#changeReport section:has(.chg-coverage),#changeReport section:has(.chg-approval){break-inside:avoid}#changeReport section:last-child,.footer-note{break-before:avoid}#changeReport section:last-child{break-inside:avoid}}

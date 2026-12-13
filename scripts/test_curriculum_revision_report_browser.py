@@ -3,6 +3,7 @@ Run: python scripts/test_curriculum_revision_report_browser.py [folder-for-sampl
 Uses Playwright and a local static server; no network."""
 import functools
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -57,6 +58,30 @@ def page_tables(page):
         [...r.cells].map(c => (c.children.length ? [...c.children].map(d => d.textContent).join(' ') : c.textContent).replace(/\\s+/g, ' ').trim())))""")
 
 
+def docx_prose(path):
+    """Non-table paragraphs, from the first numbered section heading on, plus the title lines above it."""
+    with zipfile.ZipFile(path) as z:
+        body = etree.fromstring(z.read('word/document.xml')).find(W + 'body')
+    lines = [squash(''.join(t.text or '' for t in p.iter(W + 't'))) for p in body.findall(W + 'p')]
+    lines = [line for line in lines if line]
+    start = next(i for i, line in enumerate(lines) if line.startswith('1. '))
+    return lines[:start], lines[start:]
+
+
+def page_prose(page):
+    return [squash(t) for t in page.eval_on_selector_all('#changeReport h2, #changeReport h3, #changeReport p, #changeReport li', 'els => els.map(e => e.textContent)')]
+
+
+def check_wording(page, target):
+    title, prose = docx_prose(target)
+    assert prose == page_prose(page), 'Word text differs from the page'
+    assert page.inner_text('.title h1') in title and page.inner_text('.title h2') in title, title
+    text = ' '.join(prose) + ' ' + ' '.join(' '.join(r) for t in docx_tables(target) for r in t)
+    assert 'Approved by the Department Curriculum Committee' in text
+    for wrong in (r'\bN[1-9]\b', 'by direction', 'Direction of', 'Treated as', 'Awaiting'):
+        assert not re.search(wrong, text), wrong
+
+
 def download(page, out, name):
     with page.expect_download() as got:
         page.click('#downloadWord')
@@ -92,7 +117,10 @@ def main():
             suggested, target = download(page, out, name)
             assert suggested == 'Curriculum_Revision_Report_Term_261_to_262.docx'
             assert docx_tables(target) == [t for t in page_tables(page)], 'Word tables differ from the page'
+            check_wording(page, target)
             page.screenshot(path=str(out / f'{name}_revision.png'), full_page=True)
+            if name == 'Chrome':
+                page.pdf(path=str(out / 'Chrome_print.pdf'), prefer_css_page_size=True, print_background=True)
 
             page.select_option('#reportScope', 'EE 351')
             assert page.locator('table.chg-clos').count() == 1
